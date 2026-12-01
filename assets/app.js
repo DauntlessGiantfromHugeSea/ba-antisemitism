@@ -26,7 +26,7 @@
     n.setAttribute("aria-hidden", "true");
     return n;
   }
-  /* Zeichen auf einer Scheibe in Rot-Tönung (21.11.2026, mehr Farbe).
+  /* Zeichen auf einer Scheibe (seit 01.12.2026 neutral in Fläche 2).
      Gilt für die großen Zeichen: Kacheln, Codes-Kopf, Werkzeuge,
      Wirkebenen. Die kleinen Zeichen auf den Lexikonkarten bleiben ohne. */
   function discIco(name, cls) {

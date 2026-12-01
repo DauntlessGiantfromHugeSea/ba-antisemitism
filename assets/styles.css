@@ -22,7 +22,8 @@
    über Wörtern im Fließtext flach (mark, .strike). Emojis stehen als
    Text in der Systemschrift, nie als Bilddatei.
    Bewegung: Der Strich wird gezogen, wenn ein Code in den Blick kommt,
-   danach blenden Label und Satz ein (assets/motion.js). Code und Strich
+   danach blenden Label und Satz ein (assets/motion.js mit GSAP 3.12.5
+   und ScrollTrigger, lokal in assets/vendor/). Code und Strich
    erscheinen gleichzeitig, damit der Code nie ungestrichen dasteht. Bei
    prefers-reduced-motion und ohne JavaScript steht alles sofort fertig. */
 
@@ -518,10 +519,12 @@ html:not(.js) .ticker-box { display: none; }
 }
 @supports not (overflow-x: clip) { .sec { overflow-x: hidden; } }
 
-/* Zweite Fläche für den Wechsel der Abschnitte. Seit dem 21.11.2026
-   wechseln Papier und Fläche streng ab: Übersicht Papier, Scan Fläche,
-   Test Papier, Codes Fläche, Werkzeuge Papier, Zahlen Rot-Tönung,
-   Fragen Fläche, Was tun Papier, Melden Fläche, Fuß Papier. */
+/* Zweite Fläche für den Wechsel der Abschnitte. Seit dem 01.12.2026:
+   Kopf und Plakate Seidenweiß, Laufband Fläche, So geht's Seidenweiß,
+   Lexikon Fläche, Test Seidenweiß, Was tun Fläche, Melden Seidenweiß,
+   Mehr Fläche, Scan Seidenweiß, Erzählungen Fläche, Werkzeuge
+   Seidenweiß, Zahlen Fläche, Fragen Seidenweiß, Übersicht Fläche,
+   Fuß Seidenweiß. */
 .sec.alt { background: var(--surface); }
 
 /* Abschnittskopf, gleich für alle Abschnitte, die Übersicht, die
@@ -818,10 +821,9 @@ html:not(.js) .ticker-box { display: none; }
   margin: 0 0 clamp(1.25rem, 3vw, 1.75rem);
 }
 
-/* Kacheln: Zahl oben, Zeichen, Name unten. Seit dem 21.11.2026 (mehr
-   Farbe) beim Überfahren rote Kontur, aktiv in Rot-Tönung mit roter
-   Kontur und roter Scheibe, das Zeichen darauf in Karte. Text bleibt
-   in Schrift (12,56 : 1) und Schrift 2 (5,73 : 1). */
+/* Kacheln: Zahl oben, Zeichen, Name unten. Seit dem 01.12.2026 beim
+   Überfahren schwarze Kontur, aktiv in Fläche 2 mit schwarzer Kontur und
+   schwarzer Scheibe. Text in Schrift (12,5 : 1) und Schrift 2 (5,2 : 1). */
 .glyphs {
   display: grid; gap: var(--gap);
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -965,8 +967,8 @@ html:not(.js) .ticker-box { display: none; }
 .mech-item > .src { margin-top: auto; padding-top: .9rem; }
 
 /* ---------- Zahlen ----------
-   Seit dem 21.11.2026 als helles Band in Rot-Tönung statt auf Schwarz.
-   Zahlen in Schrift (12,56 : 1), Text in Schrift 2 (5,73 : 1). */
+   Seit dem 01.12.2026 als Band auf der Fläche. Zahlen und Text in
+   Schrift (14,0 : 1). */
 
 .facts-band { padding-block: var(--sec-y); background: var(--surface); }
 .facts-band .eyebrow { max-width: none; border-top: 1px solid var(--ink); padding-top: 1rem; margin-bottom: var(--head-gap); }
@@ -1143,10 +1145,8 @@ html:not(.js) .ticker-box { display: none; }
 .matrix-t td { padding: .85rem .6rem 1rem; }
 .matrix-t tbody tr > * { border-bottom: 1px solid var(--line-soft); }
 
-/* Zahl je Feld. Seit dem zweiten Durchgang am 21.11.2026 (mehr Farbe)
-   wieder rot in den Feldern aus Form und Werkzeug (ohne Nullen), immer ab 24 px
-   und fett (4,09 : 1 auf Papier, große Schrift braucht 3 : 1). Randspalte,
-   Randzeile, Summen und Nullen bleiben in Schrift. */
+/* Zahl je Feld in der Schlagzeilenschrift. Seit dem 01.12.2026 alle in
+   Schrift, Nullen klein in Mono und Schrift 2. */
 .mx-v {
   display: block;
   font-family: var(--display); font-weight: var(--display-wt); font-stretch: var(--display-st);

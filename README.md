@@ -21,83 +21,131 @@ ein Code leistet und warum er wirkt.
 
 Gestalterische Leitidee: *Mechanismen entlarven, nicht Codes feiern.*
 
-## Aufbau
+## Plakate und QR-Codes
+
+Die vier A3-Plakate (Druck-PDF vom 01.12.2026) haben je eine eigene Seite.
+Auf diese Adressen sollen die QR-Codes zeigen:
+
+| Plakat | Label | Adresse für den QR-Code |
+|--------|-------|-------------------------|
+| Saftpäckchen 🧃 | Begriffsersetzung | `https://www.zeichenlesen.de/saftpaeckchen/` |
+| Ratte 🐀 | Abwertendes Bild | `https://www.zeichenlesen.de/ratte/` |
+| Geldsack 💰 | Optisches Zeichen | `https://www.zeichenlesen.de/geldsack/` |
+| Schlange 🐍 | Abwertendes Bild | `https://www.zeichenlesen.de/schlange/` |
+
+Die Adressen tragen keine Tracking-Parameter. Jede Seite ist ein Ordner mit
+`index.html` und funktioniert auch ohne JavaScript. Aufbau wie das Plakat:
+Wortmarke links, `www.zeichenlesen.de` rechts, das große gestrichene Emoji,
+darunter Label und Satz wörtlich wie auf dem Plakat. Danach folgen
+„Warum?“ mit Quelle, „Und wann nicht?“ mit der harmlosen Bedeutung,
+„Was tun?“ mit Meldeknopf zu report-antisemitism.de, der Weg zurück zum
+Lexikon, die anderen drei Plakate und die Quellen. Die Texte sind aus den
+Einträgen in `assets/codes.js` abgeleitet, es gibt keine neuen Belege.
+Label, Satz und Belege der Plakate stehen zusätzlich in `PLAKATE` in
+`assets/codes.js`.
+
+## Aufbau der Startseite (seit 01.12.2026)
+
+Die Startseite ist einfacher geworden. Oben stehen die vier Plakat-Codes
+als Einstieg, dann folgt der Hauptteil, die ausführlichen Teile stehen
+unter „Mehr“. Gelöscht wurde nichts.
 
 | # | Abschnitt | Was passiert |
 |---|-----------|--------------|
-| – | **Kopf** | Schlagzeile, dann ein Laufband mit 44 gestrichenen Codes und ihrer Kurzbedeutung und die Codes-Übersicht aus sechs Formen und sechs Werkzeugen, die je Feld nur die Zahl der Einträge zeigt. |
-| 01 | **Scan** | Vier konstruierte Posts im Karussell, je mit Marker-Sweep — zusammen 19 nummerierte Codes mit Sprechblase und Gegenrede. |
-| 02 | **Test** | Acht Aussagen, drei Antwortoptionen. Die dritte — *„Kommt auf den Kontext an“* — ist keine Ausrede, sondern oft die fachlich richtige Antwort. |
-| 03 | **Codes** | Sieben Kacheln (sechs Erzählungen, ein Werkzeugfeld), jede mit einem neutralen Zeichen, das den Mechanismus zeigt und keinen Code. Eine Kachel öffnet ihre Codes als Karten, Antippen klappt Bedeutung und Quelle auf (73 Einträge). Davor der Hinweis, dass Antisemitismus ein Brückennarrativ ist. |
-| 04 | **Werkzeuge** | Sechs Werkzeuge der Umwegkommunikation, jedes mit gestrichenen Beispielen samt Bedeutung, dann die vier Wirkebenen als Grafik, danach drei belegte Zahlen zur Verbreitung auf dunklem Band. |
-| 05 | **Fragen** | Sechs typische Einwände mit Antwort aus der Fachliteratur. |
-| 06 | **Was tun** | Fünf Handlungsschritte als Ablaufgrafik. |
-| 07 | **Melden** | BfV-Hinweistelefon und RIAS-Meldestelle. |
+| Start | **Kopf** | Schlagzeile „HASS SAGT NICHT MEHR, WIE ER HEISST.“, Einstiegssatz mit zwei gestrichenen Codes, „Lies das Zeichen.“, Zahl der Einträge. |
+| Start | **Die vier Plakate** | Vier Kacheln mit gestrichenem Emoji, Label und Satz, jede führt auf ihre Plakatseite. Danach das Laufband. |
+| 01 | **So geht’s** | Drei Schritte, wie ein Code funktioniert, jeder mit Quelle. |
+| 02 | **Lexikon** | Einfaches Lexikon: alle 73 Einträge als Karten mit Werkzeug, einem Satz Bedeutung, Erklärung und Quelle zum Aufklappen. Suche und Filter nach Art (Emoji, Wort, Zahl, Zeichen). Zuerst stehen zwölf Karten da, die Plakat-Codes vorn. |
+| 03 | **Test** | Acht Aussagen, drei Antwortoptionen. |
+| 04 | **Was tun** | Fünf Handlungsschritte als Ablaufgrafik. |
+| 05 | **Melden** | BfV-Hinweistelefon und RIAS-Meldestelle. |
+| Mehr | **Scan** | Vier konstruierte Posts im Karussell mit 19 Codes. |
+| Mehr | **Erzählungen** | Die sieben Kacheln mit Drill-down, der Hinweis zum Brückennarrativ. Früher Abschnitt 03 Codes. |
+| Mehr | **Werkzeuge** | Sechs Werkzeuge, vier Wirkebenen, danach drei Zahlen zur Verbreitung. |
+| Mehr | **Fragen** | Sechs typische Einwände mit Antwort. |
+| Mehr | **Übersicht** | Die Codes-Übersicht als Raster aus Formen und Werkzeugen, früher direkt unter dem Kopf. |
+
+Verschoben wurden der Scan, die Codes nach Erzählungen, die Werkzeuge mit
+Wirkebenen und Zahlen, die Fragen und die Übersicht. Der Hinweis „Das hier
+ist keine vollständige Liste“ steht jetzt beim Lexikon. Die Kurzbedeutungen
+im Lexikon sind die vorhandenen Sätze aus `KURZ` oder der erste Satz der
+Erklärung, bei den vier Plakat-Codes der Plakatsatz. Sie sind nicht neu
+geschrieben.
 
 **Jede Aussage trägt eine Quellenangabe.**
 
 ## Gestaltung
 
+### Stand 01.12.2026: wie die Plakate
+
+Seit dem 01.12.2026 (Branch `claude/plakatdesign-2026-12-01`) übernimmt die
+Website das Design der fertigen Plakate. Referenz ist die Druck-PDF
+„Plakate Saftpäckchen, Ratte, Geldsack, Schlange, A3 (2026-12-01)“ im Vault.
+
+- **Farben:** Grund Seidenweiß `#E2E1DF`, Schrift Tiefschwarz `#00020F`
+  (aus der PDF abgenommen, sehr dunkel und leicht kühl), Schrift 2
+  `#4A4B52`, Fläche `#D5D4D1`, Fläche 2 `#CAC9C6`, Karte `#EEEDEB`, Rot
+  `#D73737`, beim Überfahren roter Knöpfe `#B3282B`. Im CD steht für
+  Seidenweiß `#E3DFDF`, im Export der Plakate liegt es bei etwa `#E2E1DF`.
+  Die Seite nimmt den Exportwert, damit Plakat und Bildschirm gleich wirken.
+- **Kontrast (WCAG AA):** Schrift auf Seidenweiß 15,8 : 1, Schrift 2 auf
+  Seidenweiß 6,6 : 1 und auf Fläche 5,9 : 1, Weiß auf Rot 4,7 : 1. Rot auf
+  Seidenweiß hat nur 3,6 : 1 und steht deshalb nie als Schrift. Alle Werte
+  stehen im Kommentar bei den Farbvariablen in `assets/styles.css`.
+- **Rot-Regel:** Rot steht nur als Strich über einem Code und in der
+  Wortmarke. Als Fläche steht Rot nur dort, wo gehandelt wird: Knöpfe wie
+  „Test starten“ und „Vorfall melden“, die Pfeile bei Melden und der
+  Fokusrahmen. Damit sind „Mehr Farbe“ vom 21.11.2026 (rote Tönungen,
+  rote Zahlen, roter Anstrich an den Kopflinien, rotes „Haltung zeigen.“)
+  und der rote Lesebalken abgelöst.
+- **Schrift:** Schlagzeilen in Acumin Pro Condensed UltraBlack, Versalien,
+  eng gesetzt, wie „HASS SAGT NICHT MEHR, WIE ER HEISST.“ auf den Plakaten.
+  Text und kleine Überschriften in Acumin Pro, die Sätze unter den Emojis
+  in Acumin Pro Bold. Labels, Nummern und Quellen in Source Code Pro,
+  Versalien, gesperrt. Acumin kommt nur über Adobe Fonts (siehe unten),
+  bis dahin springt Archivo ein. Für Schlagzeilen mit Gewicht 900 und
+  Breite 62 %, für Text mit Breite 94 %. Diese Werte kommen der Laufweite
+  von Acumin am nächsten, gemessen an „HASS SAGT NICHT“ und am Satz zum
+  Saftpäckchen. Die Testsätze bleiben in normaler Schreibung.
+- **Wortmarke:** „ZEICHEN LESEN“ in Acumin Pro Black, Versalien, mit einem
+  dünnen roten Strich, leicht steigend, gerade Enden.
+- **Der Strich:** Auf Kampagnenmedien steht jeder Code rot gestrichen und
+  immer mit seiner Bedeutung im selben Blick. Über großen Emojis gilt die
+  Plakatregel: gerade Enden, 32° steigend, deutlich über das Zeichen
+  hinaus (Klasse `.code-x`). Über Wörtern im Fließtext bleibt der flache
+  Strich, jetzt ebenfalls mit geraden Enden. Im Lexikon steht nichts
+  gestrichen, jede Karte zeigt ihre Bedeutung.
+- **Emojis** stehen als normaler Text in der Systemschrift. Es gibt keine
+  Bilddateien der Emojis, weil die hochskalierten Bilder der Plakate mit KI
+  bearbeitet sind und KI-Bilder im Produkt ausgeschlossen sind.
+- **Bewegung:** Kommt ein Code in den Blick, wird der rote Strich darüber
+  gezogen. Code und Strich erscheinen dabei gemeinsam, damit der Code nie
+  ungestrichen dasteht, danach blenden Label und Satz ein. Die drei
+  Schritte bei „So geht’s“ laufen als kleine Folge nacheinander ab.
+  Abschnitte blenden ruhig ein. Das macht `assets/motion.js` mit GSAP und
+  ScrollTrigger. Fehlt GSAP, läuft dieselbe Bewegung mit CSS. Bei
+  `prefers-reduced-motion` und ohne JavaScript steht alles sofort fertig
+  da.
+- **Codes im Kopf:** Der Einstiegssatz nennt zwei auf TikTok belegte Codes
+  mit zweiter Quelle, die Marionette und das Geldsack-Emoji. Beide stehen
+  gestrichen und mit ihrer Bedeutung aus `codes.js` direkt im Satz. Danach
+  steht der Claim „Lies das Zeichen.“
+- **Infografiken statt Bilder:** Codes-Übersicht, die vier Wirkebenen, der
+  Ablauf bei „Was tun“, die drei Schritte.
+- **Kein antisemitisches Bildmaterial**, keine echten Beiträge oder
+  Accounts, keine Personen, keine jüdischen Symbole als Gestaltung.
+
+### Frühere Stände
+
 Seit dem Umbau vom 07.11.2026 (Branch `claude/neutral-infografik`) ist die
 Seite neutral und infografisch. Collagen, KI-Bilder, Risskanten und
 Papiertexturen sind entfernt. Die Bilddateien liegen weiter in `assets/img/`
-als Nachweis, siehe `assets/img/BILDER.md`.
-
-Im zweiten Durchgang am selben Abend kamen das Signalrot und die einzelnen
-Codes zurück. Die Seite ist jetzt plakativ und infografisch. Im dritten
-Durchgang am 09.11.2026 fiel die Code-Wand wieder weg, das Laufband bekam
-seinen alten Stil zurück, und die Kachel-Zeichen wurden zu Dateien. Im
-vierten Durchgang am selben Tag verlor die Übersicht ihre Codewörter, und
-die Rot-Regel kam dazu. Im fünften Durchgang am 21.11.2026 bekam die Seite
-den weichen Stil, den auch die Plakate haben: Überschriften in normaler
-Schreibung und ruhigerem Gewicht, eine Kartenform, Knöpfe als Pillen,
-keine dunklen Flächen mehr und ein gemeinsames System für alle Zeichen.
-
-- **Rot-Regel (21.11.2026):** Rot steht nur als Strich über einem Code
-  (Laufband, Werkzeug-Beispiele, Posts nach dem Scan, Wortmarke) und auf
-  kleinen Handlungselementen wie „Test starten“ und den Melde-Pfeilen.
-  Keine roten Flächen als Schmuck. Damit sind die rote aktive Kachel, der
-  rote Abschnitt Melden, die roten Abschnittsnummern und die Ausnahmen vom
-  09.11.2026 (rote Zahlen der Übersicht, rotes „Haltung zeigen.“) abgelöst.
-- **Mehr Farbe (21.11.2026, zweiter Durchgang):** Nach dem weichen Stil
-  war die Seite zu blass. Rot kommt deshalb in festen Rollen zurück. Jede
-  Kopflinie trägt links einen kurzen roten Anstrich, der Lesebalken oben
-  ist rot. Die Zahlen in den Feldern der Übersicht (ohne Nullen), die 72
-  in ihrer Überschrift, die 73 im Kopf und „Haltung zeigen.“ stehen wieder rot,
-  immer ab 24 px. Eine helle Rot-Tönung `#F8E3DC` färbt die aktive Kachel,
-  die offene Lexikonkarte, Überfahren, die Nummernpille und das Zahlenband.
-  Die großen Zeichen stehen auf einer Scheibe in `#F1CDC2`, bei der
-  aktiven Kachel wird sie rot. Die Abschnitte wechseln jetzt streng
-  zwischen Papier und Fläche. Kleine Schrift bleibt nie rot, große rote
-  Flächen und dunkle Bänder gibt es weiter nicht.
-- **Codes im Kopf:** Der Einstiegssatz nennt zwei auf TikTok belegte Codes
-  mit zweiter Quelle, die Marionette und das Geldsack-Emoji. Beide stehen
-  gestrichen und mit ihrer Bedeutung aus `codes.js` direkt im Satz.
-- **Palette** als CSS-Variablen: Papier `#F3EFE7`, Fläche `#E7E1D6`,
-  Schrift `#26241F`, Schrift 2 `#5C5850`, Linie `#A9A398`, dazu Signalrot
-  `#E1251B` für den Strich und kleine Handlungselemente, `#B5140B` nur noch
-  beim Überfahren roter Knöpfe, dazu Karte `#FBF9F4` wie auf den Plakaten.
-  Schwarze oder dunkle Flächen gibt es seit dem 21.11.2026 nicht mehr.
-  Alle Kontraste stehen im Kommentar bei den Farbvariablen in
-  `assets/styles.css`. Die Urteilsfarben im Test (grün, grau, rot) bleiben,
-  weil sie dort Bedeutung tragen.
-- **Typografie:** Archivo (variabel) mit Gewicht 650 bis 700 und 85 bis
-  88 % Breite in normaler Schreibung für Überschriften, normal für
-  Fließtext, JetBrains Mono für Labels, Nummern und Quellen. Die Größen
-  stehen als Skala in `--fs-*` in `assets/styles.css`.
-- **Der Strich:** Auf Kampagnenmedien steht jeder Code rot gestrichen und
-  nie ohne Bedeutung. Im Lexikon steht seit dem 21.11.2026 nichts
-  gestrichen, jede Karte zeigt geschlossen einen Satz Einordnung.
-  Laufband und Werkzeug-Beispiele nehmen die Kurzbedeutung aus
-  `KURZ` in `codes.js`, wörtlich aus dem Erklärtext des Eintrags. Im
-  Laufband ist der Strich ein schräger roter Balken wie im alten Stand, die
-  Bedeutung steht klein darunter. Die Übersicht zeigt keine Codewörter,
-  nur Zahlen, die Codes selbst stehen in den aufklappbaren Karten unter
-  03 Codes. Offen stehen Codes nur im Test und in den Posts vor dem Scan.
-- **Infografiken statt Bilder:** Codes-Übersicht aus sechs Formen und sechs
-  Werkzeugen, die vier Wirkebenen, der Ablauf bei „Was tun“.
-- **Kein antisemitisches Bildmaterial**, keine Personen, keine jüdischen
-  Symbole.
+als Nachweis, siehe `assets/img/BILDER.md`. Am 09.11.2026 kamen die
+Rot-Regel und die Zeichen als Dateien, am 21.11.2026 der weiche Stil mit
+Papier `#F3EFE7`, Signalrot `#E1251B`, Archivo in normaler Schreibung und
+JetBrains Mono, im zweiten Durchgang „Mehr Farbe“. Diese Stände sind seit
+dem 01.12.2026 abgelöst. Die Schriftdateien von JetBrains Mono liegen
+noch im Repo, die Seite bindet sie nicht mehr ein.
 
 ### Abgrenzung zum Rechtsextremismus
 
@@ -110,23 +158,72 @@ ausdrücklich hin (BfV S. 15–17).
 
 ## Technik
 
-Statische Seite, keine Abhängigkeiten, kein Build. Die Schriften liegen
-lokal im Repo — es werden keine externen Dienste (z. B. Google Fonts)
-angefragt.
+Statische Seite, kein Build. Archivo, Source Code Pro und GSAP liegen
+lokal im Repo. Externe Dienste fragt die Seite nicht an. Die einzige
+geplante Ausnahme ist das Adobe-Fonts-Kit für Acumin.
 
 ```
-index.html
+index.html          Startseite
+saftpaeckchen/      Plakatseite (Ziel des QR-Codes), ebenso
+ratte/              ratte/, geldsack/ und schlange/,
+geldsack/           je mit index.html
+schlange/
 assets/
-  styles.css    Design-Tokens und Layout
+  styles.css    Design-Tokens und Layout, Gestaltungskommentar oben
   codes.js      Datenbasis: 73 Einträge mit Form (f) und Werkzeug (w),
-                Formen, Werkzeuge, Kurzbedeutungen (KURZ), 7 Kacheln,
-                Posts, Quiz, FAQ, Wirkebenen, Zahlen, Schritte
-  app.js        Scan, Test, Drill-down, Übersicht (zählt aus codes.js),
-                Kopfleiste, Menü, Laufband
+                Formen, Werkzeuge, Kurzbedeutungen (KURZ), die vier
+                Plakate (PLAKATE), 7 Kacheln, Posts, Quiz, FAQ,
+                Wirkebenen, Zahlen, Schritte
+  app.js        Lexikon mit Suche und Filter, Scan, Test, Drill-down,
+                Übersicht (zählt aus codes.js), Kopfleiste, Menü, Laufband
+  motion.js     Bewegung: Strich ziehen, drei Schritte, Einblenden
+  vendor/       gsap-3.12.5/ mit gsap.min.js und ScrollTrigger.min.js
   icons/        Zeichen: 7 Erzählungen, 7 Werkzeuge, 4 Wirkebenen
-  fonts/        Archivo und JetBrains Mono (variabel, WOFF2, SIL OFL 1.1)
+  fonts/        Archivo und Source Code Pro (variabel, WOFF2, SIL OFL 1.1),
+                JetBrains Mono (nicht mehr eingebunden)
   img/          frühere Collagen, nicht mehr eingebunden (BILDER.md)
 ```
+
+### Adobe Fonts eintragen (Acumin)
+
+Acumin ist eine Adobe-Schrift. Sie darf nicht aus InDesign oder aus den
+Plakatdateien ins Web kopiert werden. Sie kommt nur über ein
+Adobe-Fonts-Webprojekt, das Dustyn selbst anlegt.
+
+1. Auf fonts.adobe.com ein Webprojekt anlegen, zum Beispiel „Zeichen lesen“,
+   und als Domain `zeichenlesen.de` eintragen (für Tests auch `localhost`).
+2. Ins Projekt aufnehmen: **Acumin Pro Condensed** im Schnitt UltraBlack
+   (Schlagzeilen) und **Acumin Pro** in Regular, Bold und Black (Text,
+   Satz unter dem Emoji, Wortmarke).
+3. Den Link aus dem Projekt (`<link rel="stylesheet" href="https://use.typekit.net/…css">`)
+   an der markierten Stelle „ADOBE FONTS (Acumin)“ im `<head>` eintragen,
+   in `index.html` und in den vier `index.html` der Plakatordner.
+4. Im Projekt nachsehen, welche CSS-Namen und Gewichte Adobe vergibt. Die
+   Seite erwartet `acumin-pro-condensed` mit Gewicht 900 und `acumin-pro`
+   mit 400, 700 und 800. Weichen die Namen oder Gewichte ab, nur die
+   Variablen `--display`, `--display-wt` und `--body` oben in
+   `assets/styles.css` anpassen (Stelle „ADOBE FONTS: Familiennamen aus
+   dem Kit“).
+
+Bis das Kit eingetragen ist, zeigt die Seite Archivo mit angepasster Breite.
+
+### Schriften und Lizenzen
+
+- **Archivo:** SIL OFL 1.1, `assets/fonts/OFL-Archivo.txt`.
+- **Source Code Pro:** SIL OFL 1.1, `assets/fonts/OFL-SourceCodePro.txt`.
+  Die Datei `source-code-var.woff2` ist die unveränderte
+  `SourceCodeVariable-Roman.otf` (Version 1.005) aus dem Schriftordner von
+  InDesign, nur nach WOFF2 umverpackt, ohne Teilmenge und ohne Änderung
+  der Namen. Deshalb darf der reservierte Name „Source“ bleiben.
+- **GSAP 3.12.5 und ScrollTrigger 3.12.5:** GreenSock, unter der GSAP
+  Standard License (https://gsap.com/standard-license). Von Dustyn am
+  01.12.2026 freigegeben, unverändert von cdnjs geladen und lokal in
+  `assets/vendor/gsap-3.12.5/` abgelegt, ohne CDN-Einbindung.
+  SHA-256 von `gsap.min.js`:
+  `28033e449a31ebcc396e5be8b13b63152bf03094288fb5867034321927bce087`,
+  von `ScrollTrigger.min.js`:
+  `ad33c2df9ada8a663c2147357828f980d0b7ca731ef33eb3c6e4f327c3b2cda5`.
+  Der Lizenzhinweis steht im Kopf beider Dateien.
 
 ### Zeichen (Icons)
 
@@ -193,6 +290,23 @@ gilt. Form und Werkzeug je Eintrag folgen der Zuordnung vom 07.11.2026
 | BSAF-M | Bildungsstätte Anne Frank: *Der Holocaust als Meme.* 2025 |
 | CB | Chapelan, A. & Bolton, M.: Affirmation of Nazis, Hitler and the Holocaust. In *Decoding antisemitism.* 2024, S. 353–367 |
 | ADL | Anti-Defamation League: *Coded Hate.* 2025 |
+
+## Offen (Stand 01.12.2026)
+
+- **Adobe-Fonts-Kit:** Webprojekt anlegen und den Link eintragen (siehe
+  „Adobe Fonts eintragen“). Bis dahin steht Archivo als Ersatz da.
+- **Belege Geldsack und Schlange:** Die Belege zum Geldsack (Schnabel &
+  Berendsen 2024, S. 26; Bundesverband RIAS 2026, S. 28; Lorenz 2025,
+  S. 273–274) und zur Schlange (Becker et al. 2024, S. 101; Salhi &
+  Goldhorn 2025, S. 125) sind noch nicht am Original geprüft. Sie stehen
+  so auf den Plakaten, den Plakatseiten und in `PLAKATE` in `codes.js`.
+- **QR-Codes:** Die vier Adressen oben in die QR-Codes der Plakate
+  übernehmen und nach dem Veröffentlichen einmal mit dem Handy prüfen.
+- **Kurzbedeutungen im Lexikon:** Einige Sätze aus `KURZ` sind für 14- bis
+  16-Jährige noch schwer (etwa „Chiffre für eine kosmopolitische Elite“).
+  Sie sind unverändert übernommen, eine Vereinfachung braucht Dustyns
+  Prüfung, damit die Bedeutung nicht verfälscht wird.
+- **Push und Merge** des Branches macht Dustyn.
 
 ## Grenzen
 
