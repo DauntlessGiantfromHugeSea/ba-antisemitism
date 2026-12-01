@@ -1350,24 +1350,32 @@ html:not(.js) .ticker-box { display: none; }
   content: ""; position: absolute; left: -22%; right: -22%; top: 52%;
   height: var(--strike-w); margin-top: calc(var(--strike-w) / -2);
   background: var(--red); transform: rotate(-32deg);
-  clip-path: inset(0 0 0 0); pointer-events: none;
+  clip-path: inset(0 calc((1 - var(--draw, 1)) * 100%) 0 0); pointer-events: none;
 }
+/* Auch der flache Strich über Wörtern liest --draw (Standard 1 = ganz). */
+mark::after { clip-path: inset(0 calc((1 - var(--draw, 1)) * 100%) 0 0); }
 
 /* =========================================================
-   BEWEGUNG (assets/motion.js)
+   BEWEGUNG (assets/motion.js, GSAP 3.12.5 mit ScrollTrigger)
    Nur mit JavaScript (Klasse js) und ohne reduzierte Bewegung. Code und
-   Strich erscheinen zusammen: Das Emoji oder Wort blendet langsam an,
-   während der Strich von links unten nach rechts oben gezogen wird. So
-   steht der Code nie ungestrichen da. Danach kommen Label und Satz.
+   Strich erscheinen zusammen: Das Emoji oder Wort blendet an, während
+   der Strich von links unten nach rechts oben gezogen wird. So steht der
+   Code nie ungestrichen da. Danach kommen Label und Satz.
+   Der Strich hängt an der Variablen --draw (0 bis 1), die GSAP zählt,
+   damit auch der Strich als ::after gezogen werden kann.
+   Bis motion.js läuft, halten die Regeln mit :not(.drawn) alles
+   verborgen. Mit GSAP (Klasse gsap) setzt motion.js die Startwerte inline
+   und gibt .drawn sofort, die CSS-Übergänge sind dann aus. Fehlt GSAP,
+   übernehmen die CSS-Übergänge unten mit .drawn als Auslöser.
    ========================================================= */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-draw] .code-x, .js mark[data-draw] {
+  .js:not(.gsap) [data-draw] .code-x, .js:not(.gsap) mark[data-draw] {
     transition: opacity .5s cubic-bezier(.7,0,.84,0);
   }
-  .js [data-draw] .code-x::after, .js mark[data-draw]::after {
+  .js:not(.gsap) [data-draw] .code-x::after, .js:not(.gsap) mark[data-draw]::after {
     transition: clip-path .55s cubic-bezier(.65,0,.25,1);
   }
-  .js [data-draw] .draw-after {
+  .js:not(.gsap) [data-draw] .draw-after {
     transition: opacity .5s ease .4s, transform .6s var(--ease) .4s;
   }
   .js [data-draw]:not(.drawn) .code-x, .js mark[data-draw]:not(.drawn) { opacity: 0; }
@@ -1431,7 +1439,13 @@ html:not(.js) .ticker-box { display: none; }
   display: grid; gap: clamp(1.75rem, 3vw, 2.5rem); grid-template-columns: 1fr;
 }
 @media (min-width: 56rem) { .how { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.how-step { border-top: 1px solid var(--ink); padding-top: 1.1rem; }
+.how-step { position: relative; padding-top: 1.1rem; }
+/* Kopflinie als eigenes Element, damit GSAP sie in der Sequenz ziehen kann
+   (--line von 0 bis 1). Ohne GSAP steht sie ganz da. */
+.how-step::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: var(--ink); transform: scaleX(var(--line, 1)); transform-origin: left center;
+}
 .how-n {
   display: block; font-family: var(--display); font-weight: var(--display-wt);
   font-stretch: var(--display-st); font-size: clamp(3.5rem, 7vw, 5.5rem); line-height: .85;
