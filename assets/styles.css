@@ -1,27 +1,34 @@
-/* Gestaltungsprinzip: weich und infografisch (Entscheidung 21.11.2026).
-   Website und Plakate teilen einen Stil: Papier #F3EFE7, zweite Fläche
-   #E7E1D6, Schrift Braunschwarz #26241F, Nebenschrift #5C5850, Linien
-   #A9A398. Signalrot #E1251B steht nur noch als Strich über einem Code
-   (Laufband, Beispiele, Posts nach dem Scan, Wortmarke) und auf kleinen
-   Handlungselementen wie „Test starten“ und den Melde-Pfeilen. Keine
-   schwarzen Flächen, keine roten Kästen als Schmuck, keine Collagen,
-   keine Fotos. Überschriften in Archivo um 700 und leicht schmal, in
-   normaler Schreibung wie auf den Plakaten im Website-Stil, Labels,
-   Nummern und Quellen in JetBrains Mono.
-   Abgelöst sind damit die schwarzen Bänder (Laufband, Zahlen, Fuß) und
-   die rote Fläche bei Melden.
-   Mehr Farbe (zweiter Durchgang am 21.11.2026): Rot kommt kontrolliert
-   zurück, immer in denselben vier Rollen. Erstens als kurzer roter
-   Anstrich auf jeder Kopflinie und als roter Lesebalken. Zweitens als
-   große Zahl ab 24 px (Felder der Übersicht, 72 und 73 im Kopf) und als
-   „Haltung zeigen.“ in Größe h2. Drittens als Rot-Tönung #F8E3DC für
-   aktive Kachel, offene Lexikonkarte, Überfahren, Nummernpille, Knoten
-   und das Zahlenband, mit Rot-Tönung 2 #F1CDC2 als Scheibe hinter den
-   großen Zeichen. Viertens als kleine Fläche nur dort, wo gehandelt wird
-   oder etwas offen ist (Knöpfe, Pfeile, offenes Plus, aktive Scheibe).
-   Kleine Schrift bleibt nie rot, große rote Flächen gibt es nicht. */
+/* Gestaltungsprinzip: wie die Plakate (Entscheidung 01.12.2026).
+   Website und die vier A3-Plakate (Saftpäckchen, Ratte, Geldsack,
+   Schlange) teilen ein Bild: Grund Seidenweiß #E2E1DF, Schrift
+   Tiefschwarz #00020F (aus der Druck-PDF abgenommen), Rot #D73737.
+   Rot steht nur als Strich über einem Code und in der Wortmarke. Als
+   Fläche steht Rot nur dort, wo gehandelt wird: Knöpfe wie „Test
+   starten“ und „Vorfall melden“, die Pfeile bei Melden, der Fokusrahmen.
+   Keine roten Tönungen, keine roten Zahlen, kein roter Anstrich an den
+   Kopflinien mehr. Damit sind die Regeln „weich“ und „mehr Farbe“ vom
+   21.11.2026 abgelöst.
+   Schrift wie auf den Plakaten: Schlagzeilen in Acumin Pro Condensed
+   UltraBlack, Versalien, eng gesetzt („HASS SAGT NICHT MEHR, WIE ER
+   HEISST.“). Text und kleine Überschriften in Acumin Pro, Labels,
+   Nummern und Quellen in Source Code Pro, Versalien und gesperrt.
+   Acumin kommt nur über ein Adobe-Fonts-Webprojekt (Kit-Link im <head>,
+   siehe README). Bis das Kit eingetragen ist, springt Archivo ein:
+   für Schlagzeilen mit Gewicht 900 und Breite 62 %, für Text mit
+   Breite 94 %, das kommt der Laufweite von Acumin am nächsten
+   (gemessen an „HASS SAGT NICHT“ und am Plakatsatz zum Saftpäckchen).
+   Der Strich: gerade Enden, nie rund. Über großen Emojis 32° steigend
+   und deutlich über das Zeichen hinaus wie auf den Plakaten (.code-x),
+   über Wörtern im Fließtext flach (mark, .strike). Emojis stehen als
+   Text in der Systemschrift, nie als Bilddatei.
+   Bewegung: Der Strich wird gezogen, wenn ein Code in den Blick kommt,
+   danach blenden Label und Satz ein (assets/motion.js). Code und Strich
+   erscheinen gleichzeitig, damit der Code nie ungestrichen dasteht. Bei
+   prefers-reduced-motion und ohne JavaScript steht alles sofort fertig. */
 
-/* ---------- Schriften (selbst gehostet, OFL) ---------- */
+/* ---------- Schriften ----------
+   Archivo und Source Code Pro selbst gehostet (SIL OFL 1.1, Lizenztexte
+   in assets/fonts/). Acumin nur über Adobe Fonts, nie als Datei im Repo. */
 
 @font-face {
   font-family: "Archivo";
@@ -33,57 +40,58 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "JetBrains Mono";
-  src: url("fonts/jetbrains-mono-var.woff2") format("woff2-variations"),
-       url("fonts/jetbrains-mono-var.woff2") format("woff2");
-  font-weight: 100 800;
+  font-family: "Source Code Pro";
+  src: url("fonts/source-code-var.woff2") format("woff2-variations"),
+       url("fonts/source-code-var.woff2") format("woff2");
+  font-weight: 200 900;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  /* Kontraste nach WCAG 2.1 (relative Leuchtdichte):
-     Schrift #26241F auf Papier 13,52 : 1, auf Fläche 11,91 : 1,
-       auf Karte #FBF9F4 14,9 : 1.
-     Schrift 2 #5C5850 auf Papier 6,17 : 1, auf Fläche 5,44 : 1,
-       auf Karte 6,8 : 1, auf Fläche beim Überfahren #DCD5C8 4,8 : 1.
-     Signalrot #E1251B auf Papier 4,09 : 1, deshalb nur Strich, Fläche
-       kleiner Knöpfe und Grafik. Weiß auf Signalrot 4,69 : 1, Weiß auf
-       dunklem Rot #B5140B (Überfahren) 6,84 : 1.
-     Rot-Tönung #F8E3DC (21.11.2026, mehr Farbe): Schrift darauf 12,56 : 1,
-       Schrift 2 5,73 : 1, Rot als große Zahl oder Grafik 3,80 : 1.
-     Rot-Tönung 2 #F1CDC2 nur als Scheibe hinter Zeichen, Schrift darauf
-       10,52 : 1. Rot als große Zahl (ab 24 px fett) auf Papier 4,09 : 1,
-       auf Karte 4,45 : 1, über 3 : 1 für große Schrift. */
-  --paper:     #F3EFE7;
-  --surface:   #E7E1D6;
-  --surface-2: #DCD5C8;   /* Überfahren auf Fläche */
-  --card:      #FBF9F4;   /* Karten, wie die Beitragskarte auf den Plakaten */
-  --ink:       #26241F;
-  --ink-2:     #5C5850;
-  --line:      #A9A398;
-  --line-soft: rgba(38,36,31,.14);
-  --red:       #E1251B;   /* Strich und kleine Handlungselemente */
-  --red-dk:    #B5140B;   /* Überfahren auf Rot */
+  /* Kontraste nach WCAG 2.1 (relative Leuchtdichte), Stand 01.12.2026:
+     Schrift #00020F auf Seidenweiß 15,8 : 1, auf Fläche #D5D4D1 14,0 : 1,
+       auf Karte #EEEDEB 17,7 : 1, auf Fläche 2 #CAC9C6 12,5 : 1.
+     Schrift 2 #4A4B52 auf Seidenweiß 6,6 : 1, auf Fläche 5,9 : 1,
+       auf Karte 7,4 : 1, auf Fläche 2 5,2 : 1.
+     Rot #D73737 auf Seidenweiß 3,6 : 1, deshalb nie als Schrift, nur als
+       Strich, Grafik und Fläche von Knöpfen. Weiß auf Rot 4,7 : 1,
+       Weiß auf dunklem Rot #B3282B (Überfahren) 6,5 : 1.
+     Linie #8E8E93 ist nur Schmuck (Trennlinien), keine Schrift. */
+  --paper:     #E2E1DF;   /* Seidenweiß */
+  --surface:   #D5D4D1;   /* zweite Fläche für den Wechsel der Abschnitte */
+  --surface-2: #CAC9C6;   /* Überfahren, aktive Kachel, offene Karte */
+  --card:      #EEEDEB;   /* Karten */
+  --ink:       #00020F;   /* Tiefschwarz */
+  --ink-2:     #4A4B52;
+  --line:      #8E8E93;
+  --line-soft: rgba(0,2,15,.14);
+  --red:       #D73737;   /* Strich, Wortmarke, Knöpfe */
+  --red-dk:    #B3282B;   /* Überfahren auf Rot */
   --on-red:    #FFFFFF;
-  --red-tint:  #F8E3DC;   /* aktive Kachel, offene Karte, Überfahren, Zahlenband */
-  --red-tint-2:#F1CDC2;   /* Scheibe hinter den Zeichen */
 
   /* Urteilsfarben im Test. Sie tragen dort Bedeutung und bleiben.
-     Auf Karte und Fläche jeweils über 4,6 : 1. */
+     Auf Seidenweiß und Karte jeweils über 4,6 : 1. */
   --hit:     #C21A10;
   --hit-bg:  rgba(194,26,16,.08);
   --safe:    #17703F;
   --safe-bg: rgba(23,112,63,.08);
-  --maybe:   #66615A;
+  --maybe:   #4A4B52;
 
-  --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --body:    "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* ===== ADOBE FONTS: Familiennamen aus dem Kit =====
+     Die Namen unten sind die üblichen Namen der Adobe-Fonts-Familien.
+     Falls das Kit andere Namen nennt, hier ersetzen (siehe README). */
+  --display: "acumin-pro-condensed", "Archivo", "Arial Narrow", sans-serif;
+  --display-wt: 900;      /* UltraBlack */
+  --display-st: 62%;      /* nur für Archivo, Acumin Condensed ist schon schmal */
+  --body:    "acumin-pro", "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --body-st: 94%;         /* nur für Archivo */
+  --mono:    "Source Code Pro", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --emoji:   "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif;
 
   /* Schriftgrößen, eine Skala für alle Abschnitte */
-  --fs-hero:  clamp(2.75rem, 1.1rem + 7.2vw, 8.25rem);
-  --fs-h2:    clamp(2.125rem, 1.35rem + 3.3vw, 4.5rem);
+  --fs-hero:  clamp(3rem, 1rem + 8.4vw, 9.5rem);
+  --fs-h2:    clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem);
   --fs-h3:    clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
   --fs-h4:    clamp(1.1875rem, 1.08rem + .45vw, 1.4375rem);
   --fs-lead:  clamp(1.0625rem, 1rem + .3vw, 1.25rem);
@@ -97,13 +105,14 @@
   --sec-y: clamp(4rem, 8vw, 7.5rem);
   --head-gap: clamp(2rem, 4.5vw, 3.75rem);
   --gap: clamp(.75rem, 1.4vw, 1rem);
-  --r-sm: 6px;
-  --r: 14px;
-  --r-lg: 20px;
+  --r-sm: 4px;
+  --r: 8px;
+  --r-lg: 12px;
   --pill: 999px;
   --measure: 60ch;
   --head-h: 3.75rem;
   --ease: cubic-bezier(.2,.7,.2,1);
+  --strike-w: .075em;     /* Stärke des Strichs über großen Emojis */
 
   color-scheme: light;
 }
@@ -119,7 +128,8 @@ body {
   font-family: var(--body);
   font-size: clamp(1rem, .96rem + .2vw, 1.0625rem);
   line-height: 1.55;
-  font-weight: 420;
+  font-weight: 400;
+  font-stretch: var(--body-st);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
@@ -150,36 +160,35 @@ img { max-width: 100%; }
 
 /* ---------- Typo ---------- */
 
-/* Überschriften wie auf den Plakaten: Archivo um 700, Breite 85 %,
-   normale Schreibung, eng, aber nicht randfüllend. */
+/* Schlagzeilen wie auf den Plakaten (01.12.2026): Acumin Pro Condensed
+   UltraBlack, Versalien, eng. Der Text steht im HTML in normaler
+   Schreibung, die Versalien setzt CSS (aus ß wird SS). */
 .d {
-  font-family: var(--display); font-weight: 700; font-stretch: 85%;
-  letter-spacing: -.012em; line-height: 1; text-wrap: balance; margin: 0;
+  font-family: var(--display); font-weight: var(--display-wt); font-stretch: var(--display-st);
+  text-transform: uppercase; letter-spacing: 0; line-height: .88;
+  text-wrap: balance; margin: 0;
 }
 
-/* Label in Mono: Nummer fett in Schrift, Name in Nebenschrift.
-   Wie „01 Zeichen“ auf den Plakaten. */
+/* Label in Mono wie „BEGRIFFSERSETZUNG“ auf den Plakaten: Source Code
+   Pro, Versalien, gesperrt. Nummer fett in Schrift, Name in Nebenschrift. */
 .eyebrow {
-  font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .08em;
-  text-transform: uppercase; color: var(--ink-2); margin: 0; font-weight: 500;
+  font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-2); margin: 0; font-weight: 600;
   display: flex; align-items: baseline; gap: .6rem;
 }
 .secnum { color: var(--ink); font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-/* Abschnittsnummer als kleine Pille in Rot-Tönung, Ziffer in Schrift
-   (12,56 : 1). Kleine Schrift bleibt nie rot. */
-.eyebrow .secnum {
-  background: var(--red-tint); border-radius: var(--pill);
-  padding: .2rem .55rem; margin-left: -.05rem;
-}
+/* Abschnittsnummer schlicht in Schrift, ohne Pille (01.12.2026). */
+.eyebrow .secnum { font-weight: 700; }
 
 p { max-width: var(--measure); }
 .sub { color: var(--ink-2); }
 
 /* ---------- Der Strich ----------
    Auf Kampagnenmedien steht ein Code nur gestrichen. Für einzelne Wörter
-   ein leicht schräger Balken, bei Text, der umbrechen kann, eine
-   Durchstreichung, die mit umbricht. Im Lexikon steht seit dem
-   21.11.2026 nichts gestrichen. */
+   im Fließtext ein flacher, leicht schräger Balken mit geraden Enden,
+   bei Text, der umbrechen kann, eine Durchstreichung, die mit umbricht.
+   Über großen Emojis der Plakatstrich (.code-x weiter unten). Im Lexikon
+   steht nichts gestrichen. */
 mark {
   background: none; color: inherit;
   position: relative; display: inline-block; white-space: nowrap;
@@ -187,7 +196,8 @@ mark {
 mark::after {
   content: ""; position: absolute; left: -.06em; right: -.06em; top: 52%;
   height: .1em; margin-top: -.05em; background: var(--red);
-  transform: rotate(-2deg); pointer-events: none; border-radius: 1px;
+  transform: rotate(-2deg); pointer-events: none;
+  clip-path: inset(0 0 0 0);
 }
 /* Emoji als Code: etwas Luft rechts und links. */
 mark.emo { margin-inline: .12em .2em; }
@@ -225,13 +235,13 @@ mark.emo { margin-inline: .12em .2em; }
 .i-ebene-moralisch { --ico: url("icons/ebene-moralisch.svg"); }
 .i-ebene-handlung { --ico: url("icons/ebene-handlung.svg"); }
 
-/* Scheibe hinter den großen Zeichen (21.11.2026, mehr Farbe): Rot-Tönung 2,
-   Zeichen in Schrift (10,52 : 1). Die Größe setzt font-size, die Scheibe
-   misst 1,6 Kanten. Bei aktiver Kachel und Überfahren wird sie rot. */
+/* Scheibe hinter den großen Zeichen: seit dem 01.12.2026 neutral in
+   Fläche 2, Zeichen in Schrift (12,5 : 1). Die Größe setzt font-size, die
+   Scheibe misst 1,6 Kanten. Bei aktiver Kachel wird sie schwarz. */
 .ico-disc {
   display: inline-grid; place-items: center; flex: none;
   width: 1.6em; height: 1.6em; border-radius: 50%;
-  background: var(--red-tint-2); color: var(--ink);
+  background: var(--surface-2); color: var(--ink);
   transition: background .2s ease, color .2s ease;
 }
 .ico-disc > .ico { font-size: 1em; }
@@ -292,13 +302,13 @@ mark.emo { margin-inline: .12em .2em; }
   position: fixed; inset: 0 0 auto; height: 2px; z-index: 120; pointer-events: none;
 }
 .progress-top i {
-  display: block; height: 100%; background: var(--red);
+  display: block; height: 100%; background: var(--ink);
   transform: scaleX(0); transform-origin: left;
 }
 
 .topbar {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(243,239,231,.94);
+  background: rgba(226,225,223,.94);
   -webkit-backdrop-filter: saturate(1.2) blur(14px);
   backdrop-filter: saturate(1.2) blur(14px);
   border-bottom: 1px solid transparent;
@@ -308,17 +318,18 @@ mark.emo { margin-inline: .12em .2em; }
 
 .topbar-in { height: var(--head-h); display: flex; align-items: center; gap: 1.5rem; }
 
-/* Wortmarke mit Strich, wie auf den Plakaten */
+/* Wortmarke wie auf den Plakaten: ZEICHEN LESEN in Acumin Pro Black,
+   Versalien, darüber ein dünner roter Strich, leicht steigend, gerade
+   Enden, an beiden Seiten etwas über die Schrift hinaus. */
 .brand {
   position: relative; flex: none;
-  font-family: var(--display); font-weight: 700; font-stretch: 85%;
-  font-size: 1.3125rem; letter-spacing: -.01em;
+  font-family: var(--body); font-weight: 800; font-stretch: 97%;
+  font-size: 1.1875rem; letter-spacing: .005em; text-transform: uppercase;
   line-height: 1; color: var(--ink); text-decoration: none;
 }
 .brand::after {
-  content: ""; position: absolute; left: -.08em; right: -.08em; top: 55%;
-  height: .12em; background: var(--red); transform: translateY(-50%) rotate(-3deg);
-  border-radius: 1px;
+  content: ""; position: absolute; left: -.2em; right: -.15em; top: 52%;
+  height: .15em; background: var(--red); transform: translateY(-50%) rotate(-2.2deg);
 }
 
 .nav { display: flex; gap: .15rem; margin-left: auto; }
@@ -331,7 +342,7 @@ mark.emo { margin-inline: .12em .2em; }
 }
 .nav a span { display: none; }
 .nav a:hover { color: var(--ink); background: var(--surface); }
-.nav a.is-current { color: var(--ink); background: var(--red-tint); }
+.nav a.is-current { color: var(--ink); background: var(--surface); }
 
 .menu-btn { display: none; }
 
@@ -372,9 +383,9 @@ mark.emo { margin-inline: .12em .2em; }
   }
   .js .nav.open { visibility: visible; opacity: 1; transition: opacity .3s ease; }
   .js .nav a {
-    font-family: var(--display); font-weight: 700; font-stretch: 85%;
-    font-size: clamp(1.875rem, 8.5vw, 3rem); line-height: 1.1; letter-spacing: -.01em;
-    text-transform: none; color: var(--ink); padding: .3em 0; border-radius: 0;
+    font-family: var(--display); font-weight: var(--display-wt); font-stretch: var(--display-st);
+    font-size: clamp(2.25rem, 10vw, 3.5rem); line-height: 1; letter-spacing: 0;
+    text-transform: uppercase; color: var(--ink); padding: .3em 0; border-radius: 0;
     display: flex; align-items: baseline; gap: .75rem;
     border-bottom: 1px solid var(--line-soft); background: none;
   }
@@ -401,17 +412,9 @@ mark.emo { margin-inline: .12em .2em; }
   padding-bottom: clamp(1rem, 2.5vw, 1.5rem);
   border-bottom: 1px solid var(--ink);
 }
-/* Roter Anstrich auch unter der Kopfzeile, gleiche Länge wie an den
-   Abschnittsköpfen (21.11.2026). */
-.hero-meta { position: relative; }
-.hero-meta::after {
-  content: ""; position: absolute; left: 0; bottom: -2px;
-  width: clamp(2.5rem, 5vw, 4rem); height: 3px; background: var(--red);
-  border-radius: 0 2px 0 0;
-}
 
 .hero-title {
-  font-size: var(--fs-hero); line-height: .95; letter-spacing: -.018em;
+  font-size: var(--fs-hero); line-height: .88;
   margin: clamp(1.5rem, 3.5vw, 2.75rem) 0 0;
 }
 .hero-title .ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
@@ -449,9 +452,9 @@ mark.emo { margin-inline: .12em .2em; }
 
 .stat { margin: 0; display: flex; align-items: flex-end; gap: 1rem; }
 .stat b {
-  font-family: var(--display); font-weight: 700; font-stretch: 85%;
+  font-family: var(--display); font-weight: var(--display-wt); font-stretch: var(--display-st);
   font-size: clamp(3.5rem, 7vw, 6rem); line-height: .8;
-  letter-spacing: -.02em; color: var(--red); font-variant-numeric: tabular-nums;
+  color: var(--ink); font-variant-numeric: tabular-nums;
 }
 .stat span {
   font-family: var(--mono); font-size: var(--fs-label); font-weight: 500;
@@ -478,13 +481,13 @@ html:not(.js) .ticker-box { display: none; }
 }
 .tk-code {
   position: relative;
-  font-family: var(--display); font-weight: 650; font-stretch: 85%;
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: clamp(1.375rem, 2.6vw, 2.25rem); line-height: 1.05;
   letter-spacing: -.01em; color: var(--ink);
 }
 .tk-code::after {
   content: ""; position: absolute; left: -.06em; right: -.06em; top: 54%;
-  height: .1em; background: var(--red); transform: rotate(-2deg); border-radius: 1px;
+  height: .1em; background: var(--red); transform: rotate(-2deg);
 }
 .tk-k {
   font-family: var(--mono); font-size: .625rem; font-weight: 450; line-height: 1.45;
@@ -530,15 +533,8 @@ html:not(.js) .ticker-box { display: none; }
   padding-top: clamp(1rem, 2vw, 1.25rem);
   margin-bottom: var(--head-gap);
 }
-/* Roter Anstrich auf der Kopflinie: ein kurzes Stück in Signalrot,
-   gleich für alle Köpfe, das Zahlenband und den Fuß. */
-.sec-head, .matrix-head, .levels-head, .melden, .facts-band .eyebrow, .foot .shell > .big, .drill-head { position: relative; }
-.sec-head::before, .matrix-head::before, .levels-head::before, .melden::before,
-.facts-band .eyebrow::before, .foot .shell > .big::before, .drill-head::before {
-  content: ""; position: absolute; left: 0; top: -2px;
-  width: clamp(2.5rem, 5vw, 4rem); height: 3px; background: var(--red);
-  border-radius: 0 0 2px 0;
-}
+/* Der rote Anstrich auf den Kopflinien (21.11.2026) ist seit dem
+   01.12.2026 weg: Rot steht nur noch als Strich über Codes. */
 .sec-head h2, .matrix-title, .melden h2 { font-size: var(--fs-h2); line-height: 1.02; }
 .sec-head .sub, .matrix-head .sub, .levels-head .sub, .melden .sub {
   margin: 0; font-size: var(--fs-lead); line-height: 1.5;
@@ -689,7 +685,7 @@ html:not(.js) .ticker-box { display: none; }
   width: min(24rem, calc(100% - 2rem));
   color: var(--ink); border-color: var(--ink-2);
   padding: 1.1rem 1.2rem 1rem;
-  box-shadow: 0 16px 36px -18px rgba(38,36,31,.35);
+  box-shadow: 0 16px 36px -18px rgba(0,2,15,.35);
   opacity: 0; transform: translateY(-6px);
   transition: opacity .16s ease, transform .16s ease;
 }
@@ -703,7 +699,7 @@ html:not(.js) .ticker-box { display: none; }
 .bubble::after  { top: -7.5px; border-bottom: 9px solid var(--card); }
 
 .bub-term {
-  font-family: var(--display); font-weight: 650; font-stretch: 90%;
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: 1.3125rem; line-height: 1.15;
   margin: 0 1.8rem .55rem 0; max-width: none;
   text-decoration: line-through; text-decoration-color: var(--red);
@@ -738,10 +734,16 @@ html:not(.js) .ticker-box { display: none; }
 }
 .quiz-bar .score { color: var(--ink); font-variant-numeric: tabular-nums; }
 .progress { height: 4px; background: var(--surface); position: relative; }
-.progress > i { position: absolute; inset: 0 auto 0 0; background: var(--red); transition: width .5s var(--ease); }
+.progress > i { position: absolute; inset: 0 auto 0 0; background: var(--ink); transition: width .5s var(--ease); }
 .quiz-body { padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 3.5vw, 2.5rem) clamp(1.75rem, 3.5vw, 2.5rem); }
 
 .prompt { font-size: var(--fs-h3); line-height: 1.12; margin: 0 0 .9rem; max-width: 26ch; }
+/* Die Testsätze bleiben in normaler Schreibung, damit Zahlen und Zeichen
+   wie „271k“ oder „(((…)))“ so dastehen wie im Netz. */
+.prompt.d {
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
+  text-transform: none; line-height: 1.15;
+}
 .prompt-ctx {
   font-family: var(--mono); font-size: var(--fs-label); font-weight: 500; letter-spacing: .06em;
   text-transform: uppercase; color: var(--ink-2); margin: 0 0 1.75rem; max-width: none;
@@ -779,7 +781,7 @@ html:not(.js) .ticker-box { display: none; }
 .verdict.no { border-left-color: var(--hit); }
 .verdict.grey { border-left-color: var(--maybe); }
 .verdict .head {
-  font-family: var(--display); font-weight: 700; font-stretch: 85%;
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: var(--fs-h4); line-height: 1.1; margin: 0 0 .45rem; max-width: none;
 }
 .verdict.ok .head { color: var(--safe); }
@@ -789,7 +791,7 @@ html:not(.js) .ticker-box { display: none; }
 .quiz-foot { display: flex; justify-content: flex-end; margin-top: 1.5rem; }
 
 .result .big {
-  font-family: var(--display); font-weight: 700; font-stretch: 85%;
+  font-family: var(--display); font-weight: var(--display-wt); font-stretch: var(--display-st);
   font-size: clamp(4.5rem, 14vw, 10rem); line-height: .85;
   letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums;
 }
@@ -834,8 +836,8 @@ html:not(.js) .ticker-box { display: none; }
   color: var(--ink); display: flex; flex-direction: column; overflow: hidden;
   transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
-.glyph-tile:hover { border-color: var(--red); }
-.glyph-tile:hover .ico-disc { background: var(--red-tint); box-shadow: inset 0 0 0 1.5px var(--red); }
+.glyph-tile:hover { border-color: var(--ink); }
+.glyph-tile:hover .ico-disc { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .glyph {
   background: transparent; border: 0; cursor: pointer; color: inherit;
   font: inherit; display: grid; grid-template-rows: auto auto 1fr; justify-items: start;
@@ -850,7 +852,7 @@ html:not(.js) .ticker-box { display: none; }
 }
 .gl-n::after { content: " Codes"; }
 .gl-label {
-  font-family: var(--display); font-weight: 650; font-stretch: 88%;
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.12; letter-spacing: -.005em;
   hyphens: manual; -webkit-hyphens: manual;
   max-width: 100%; align-self: end;
@@ -861,8 +863,8 @@ html:not(.js) .ticker-box { display: none; }
   display: block; margin-top: .3rem; font-family: var(--mono); font-size: .625rem;
   font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2);
 }
-.glyph-tile.is-on { background: var(--red-tint); border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
-.glyph-tile.is-on .ico-disc { background: var(--red); color: var(--card); box-shadow: none; }
+.glyph-tile.is-on { background: var(--surface-2); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.glyph-tile.is-on .ico-disc { background: var(--ink); color: var(--card); box-shadow: none; }
 
 .drill:not(:empty) { margin-top: clamp(2rem, 4vw, 3rem); animation: fade .5s ease both; }
 @media (prefers-reduced-motion: reduce) { .drill:not(:empty) { animation: none; } }
@@ -874,7 +876,7 @@ html:not(.js) .ticker-box { display: none; }
 .drill-txt { flex: 1 1 14rem; min-width: 0; }
 .drill-txt .src { margin-top: .4rem; }
 .drill-claim {
-  font-family: var(--display); font-weight: 700; font-stretch: 85%;
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.01em;
   margin: 0; color: var(--ink); max-width: none;
 }
@@ -893,9 +895,9 @@ html:not(.js) .ticker-box { display: none; }
   display: flex; flex-direction: column; gap: .5rem;
   transition: border-color .2s ease, background .2s ease;
 }
-.card:hover { border-color: var(--red); }
-/* Offene Karte in Rot-Tönung mit roter Kontur (21.11.2026). */
-.card[aria-expanded="true"] { background: var(--red-tint); border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+.card:hover { border-color: var(--ink); }
+/* Offene Karte in Fläche 2 mit schwarzer Kontur (01.12.2026). */
+.card[aria-expanded="true"] { background: var(--surface-2); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .card-tool {
   display: inline-flex; align-items: center; gap: .45rem;
   font-family: var(--mono); font-size: .625rem; font-weight: 500;
@@ -903,14 +905,14 @@ html:not(.js) .ticker-box { display: none; }
 }
 .card-tool .ico { font-size: 18px; }
 .card .term {
-  font-family: var(--display); font-weight: 650; font-stretch: 88%;
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: var(--fs-h4); line-height: 1.15; letter-spacing: -.005em;
   display: flex; align-items: flex-start; gap: .75rem; justify-content: space-between;
 }
 .card .term .emo { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 .card .term .plus { width: 1.75rem; height: 1.75rem; font-size: 1.125rem; color: var(--ink); margin-top: -.05rem; }
-.card:hover .term .plus { background: var(--red-tint); border-color: var(--red); }
-.card[aria-expanded="true"] .term .plus { transform: rotate(45deg); background: var(--red); border-color: var(--red); color: var(--on-red); }
+.card:hover .term .plus { background: var(--surface); }
+.card[aria-expanded="true"] .term .plus { transform: rotate(45deg); background: var(--ink); border-color: var(--ink); color: var(--card); }
 .card .cat { font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .02em; line-height: 1.55; color: var(--ink-2); }
 .card .def { font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-2); display: none; max-width: 52ch; }
 .card[aria-expanded="true"] .def { display: block; }
@@ -945,7 +947,7 @@ html:not(.js) .ticker-box { display: none; }
   letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
 }
 .mech-item h3 {
-  font-family: var(--display); font-weight: 700; font-stretch: 85%;
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: var(--fs-h3); line-height: 1.05; letter-spacing: -.01em; margin: 0 0 .7rem;
 }
 .mech-item p { margin: 0; color: var(--ink-2); max-width: 46ch; }
@@ -956,7 +958,7 @@ html:not(.js) .ticker-box { display: none; }
 }
 .mech-item .ex li { display: grid; gap: .1rem; }
 .mech-item .ex .strike {
-  font-family: var(--display); font-weight: 650; font-stretch: 88%;
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: 1.125rem; line-height: 1.2; color: var(--ink);
 }
 .mech-item .ex-k { font-size: var(--fs-xs); line-height: 1.45; color: var(--ink-2); max-width: 46ch; }
@@ -966,14 +968,13 @@ html:not(.js) .ticker-box { display: none; }
    Seit dem 21.11.2026 als helles Band in Rot-Tönung statt auf Schwarz.
    Zahlen in Schrift (12,56 : 1), Text in Schrift 2 (5,73 : 1). */
 
-.facts-band { padding-block: var(--sec-y); background: var(--red-tint); }
-.facts-band .fact { border-top-color: rgba(225,37,27,.35); }
+.facts-band { padding-block: var(--sec-y); background: var(--surface); }
 .facts-band .eyebrow { max-width: none; border-top: 1px solid var(--ink); padding-top: 1rem; margin-bottom: var(--head-gap); }
 .facts { display: grid; gap: clamp(1.75rem, 3.5vw, 2.5rem); grid-template-columns: 1fr; }
 @media (min-width: 56rem) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .fact { border-top: 1px solid var(--line); padding-top: 1.1rem; }
 .fact .fig {
-  display: block; font-family: var(--display); font-weight: 700; font-stretch: 85%;
+  display: block; font-family: var(--display); font-weight: var(--display-wt); font-stretch: var(--display-st);
   letter-spacing: -.02em; line-height: .9;
   font-size: clamp(3rem, 6vw, 5.25rem); color: var(--ink);
   font-variant-numeric: tabular-nums; margin-bottom: .9rem;
@@ -995,14 +996,14 @@ html:not(.js) .ticker-box { display: none; }
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-q {
-  font-family: var(--display); font-weight: 650; font-stretch: 88%;
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: clamp(1.1875rem, 1rem + .9vw, 1.75rem); line-height: 1.2; letter-spacing: -.005em;
   transition: color .2s;
 }
 .faq-item summary:hover .faq-q { color: var(--ink-2); }
 .faq-plus { width: 2.25rem; height: 2.25rem; font-size: 1.25rem; color: var(--ink); }
-.faq-item summary:hover .faq-plus { background: var(--red-tint); border-color: var(--red); }
-.faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--red); border-color: var(--red); color: var(--on-red); }
+.faq-item summary:hover .faq-plus { background: var(--surface-2); }
+.faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--ink); border-color: var(--ink); color: var(--card); }
 .faq-a { padding: 0 0 clamp(1.25rem, 2.5vw, 1.75rem); }
 .faq-a p { margin: 0; font-size: var(--fs-lead); line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
 
@@ -1037,7 +1038,7 @@ html:not(.js) .ticker-box { display: none; }
   min-width: 3.75rem; text-align: center;
 }
 .mlink-t {
-  font-family: var(--display); font-weight: 650; font-stretch: 88%;
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: var(--fs-h4); line-height: 1.1;
 }
 .mlink .arr {
@@ -1045,7 +1046,7 @@ html:not(.js) .ticker-box { display: none; }
   background: var(--red); color: var(--on-red); font-size: 1rem;
   transition: transform .3s var(--ease), background .2s ease;
 }
-.mlink:hover { border-color: var(--red); background: var(--red-tint); }
+.mlink:hover { border-color: var(--ink); background: var(--paper); }
 .mlink:hover .arr { background: var(--red-dk); transform: translate(2px, -2px); }
 
 /* =========================================================
@@ -1058,9 +1059,9 @@ html:not(.js) .ticker-box { display: none; }
   font-size: var(--fs-h2); line-height: 1.02; color: var(--ink);
   margin: 0 0 clamp(2.5rem, 5vw, 4rem); max-width: none;
 }
-/* „Haltung zeigen.“ seit dem 21.11.2026 wieder rot, in Größe h2
-   (ab 34 px fett, 4,09 : 1 auf Papier). */
-.foot .big .hot { color: var(--red); }
+/* „Haltung zeigen.“ steht seit dem 01.12.2026 wieder in Schrift,
+   Rot ist nie Schrift. */
+.foot .big .hot { color: var(--ink); }
 .foot-grid {
   display: grid; gap: 1.75rem; grid-template-columns: 1fr;
   border-top: 1px solid var(--line); padding-top: 1.75rem;
@@ -1089,9 +1090,9 @@ html:not(.js) .ticker-box { display: none; }
   width: min(40rem, calc(100vw - 2rem));
   color: var(--ink); border-radius: var(--r-lg);
   padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 3.5vw, 2.5rem) clamp(1.5rem, 3vw, 2rem);
-  box-shadow: 0 24px 60px -24px rgba(38,36,31,.45);
+  box-shadow: 0 24px 60px -24px rgba(0,2,15,.45);
 }
-.gate::backdrop { background: rgba(38,36,31,.4); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.gate::backdrop { background: rgba(0,2,15,.4); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .gate[open] { animation: gateIn .5s var(--ease) both; }
 @keyframes gateIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .gate[open] { animation: none; } }
@@ -1131,7 +1132,7 @@ html:not(.js) .ticker-box { display: none; }
 .mx-ico { display: grid; font-size: 22px; margin-bottom: .6rem; }
 .mx-num { display: block; color: var(--ink-2); margin-bottom: .25rem; font-weight: 700; }
 .matrix-t tbody th {
-  font-family: var(--display); font-weight: 650; font-stretch: 88%;
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: clamp(1.0625rem, 1.2vw, 1.25rem); line-height: 1.1;
   padding: .85rem .6rem .85rem 0;
 }
@@ -1148,16 +1149,15 @@ html:not(.js) .ticker-box { display: none; }
    Randzeile, Summen und Nullen bleiben in Schrift. */
 .mx-v {
   display: block;
-  font-family: var(--display); font-weight: 700; font-stretch: 85%;
+  font-family: var(--display); font-weight: var(--display-wt); font-stretch: var(--display-st);
   font-size: clamp(1.5rem, 2vw, 1.875rem); line-height: 1;
   font-variant-numeric: tabular-nums; color: var(--ink);
 }
-.matrix-t tbody:not(.mx-foot) td.mx-c:not(.mx-0):not(.mx-rand) .mx-v { color: var(--red); }
-.mx-title-n { color: var(--red); }
+/* Seit dem 01.12.2026 stehen alle Zahlen in Schrift, Rot ist nie Schrift. */
 .mx-0 .mx-v { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 400; line-height: 1.6; color: var(--ink-2); }
 
 /* Randspalte und Randzeile leicht getönt (Schrift darauf über 11 : 1). */
-.matrix-t td.mx-rand { background: rgba(231,225,214,.6); }
+.matrix-t td.mx-rand { background: rgba(213,212,209,.6); }
 .mx-key i { display: block; width: 14px; height: 14px; border-radius: 3px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 
 .matrix-t th.mx-rand, .matrix-t td.mx-rand[data-label="offen gesagt"],
@@ -1241,9 +1241,9 @@ html:not(.js) .ticker-box { display: none; }
 /* Knoten auf der Linie */
 .level::before {
   content: ""; position: absolute; left: -7px; top: .2rem;
-  width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--red);
+  width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink);
 }
-.level:last-child::before { background: var(--red); }
+.level:last-child::before { background: var(--ink); }
 .level-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
 .level-n {
   font-family: var(--mono); font-size: var(--fs-label); font-weight: 500;
@@ -1251,7 +1251,7 @@ html:not(.js) .ticker-box { display: none; }
 }
 .level-ico { font-size: 34px; }
 .level h4 {
-  font-family: var(--display); font-weight: 700; font-stretch: 85%;
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: var(--fs-h3); line-height: 1.05; letter-spacing: -.01em;
   margin: 0 0 .6rem;
 }
@@ -1305,11 +1305,11 @@ html:not(.js) .ticker-box { display: none; }
   position: absolute; left: 0; top: 0;
   width: 2.5rem; height: 2.5rem; border-radius: 50%;
   display: grid; place-items: center;
-  border: 1.5px solid var(--red); background: var(--red-tint); color: var(--ink);
+  border: 1.5px solid var(--ink); background: var(--card); color: var(--ink);
   font-family: var(--mono); font-size: var(--fs-sm); font-weight: 600;
 }
 .step h3 {
-  font-family: var(--display); font-weight: 700; font-stretch: 85%;
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: var(--fs-h4); line-height: 1.12; letter-spacing: -.005em;
   margin: .45rem 0 .5rem;
 }
@@ -1334,3 +1334,272 @@ html:not(.js) .ticker-box { display: none; }
     border-block: 4.75px solid transparent; border-inline: 0; border-left: 7px solid var(--ink-2);
   }
 }
+
+/* =========================================================
+   PLAKATSTRICH über großen Emojis (01.12.2026)
+   Wie auf den Plakaten: 32° steigend, gerade Enden, deutlich über das
+   Zeichen hinaus (waagerecht etwa 1,2-mal so breit wie das Emoji).
+   Das Emoji ist Text in der Systemschrift, keine Bilddatei.
+   ========================================================= */
+.code-x {
+  position: relative; display: inline-block;
+  font-family: var(--emoji); font-style: normal; font-weight: 400;
+  font-stretch: normal; line-height: 1; text-transform: none;
+}
+.code-x::after {
+  content: ""; position: absolute; left: -22%; right: -22%; top: 52%;
+  height: var(--strike-w); margin-top: calc(var(--strike-w) / -2);
+  background: var(--red); transform: rotate(-32deg);
+  clip-path: inset(0 0 0 0); pointer-events: none;
+}
+
+/* =========================================================
+   BEWEGUNG (assets/motion.js)
+   Nur mit JavaScript (Klasse js) und ohne reduzierte Bewegung. Code und
+   Strich erscheinen zusammen: Das Emoji oder Wort blendet langsam an,
+   während der Strich von links unten nach rechts oben gezogen wird. So
+   steht der Code nie ungestrichen da. Danach kommen Label und Satz.
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-draw] .code-x, .js mark[data-draw] {
+    transition: opacity .5s cubic-bezier(.7,0,.84,0);
+  }
+  .js [data-draw] .code-x::after, .js mark[data-draw]::after {
+    transition: clip-path .55s cubic-bezier(.65,0,.25,1);
+  }
+  .js [data-draw] .draw-after {
+    transition: opacity .5s ease .4s, transform .6s var(--ease) .4s;
+  }
+  .js [data-draw]:not(.drawn) .code-x, .js mark[data-draw]:not(.drawn) { opacity: 0; }
+  .js [data-draw]:not(.drawn) .code-x::after,
+  .js mark[data-draw]:not(.drawn)::after { clip-path: inset(0 100% 0 0); }
+  .js [data-draw]:not(.drawn) .draw-after { opacity: 0; transform: translateY(10px); }
+}
+
+/* =========================================================
+   DIE VIER PLAKATE als Einstieg
+   ========================================================= */
+.plakate { padding-block: clamp(2rem, 5vw, 4rem) var(--sec-y); }
+.pk-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: clamp(1.5rem, 3vw, 2.5rem) var(--gap);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 40rem) { .pk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 72rem) { .pk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.pk-tile {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem;
+  align-items: center; color: var(--ink); text-decoration: none;
+  border-top: 1px solid var(--ink); padding-top: 1.25rem; height: 100%;
+}
+@media (min-width: 40rem) {
+  .pk-tile { grid-template-columns: 1fr; align-content: start; gap: 1rem; }
+}
+.pk-emo {
+  display: grid; place-items: center;
+  font-size: clamp(4.25rem, 16vw, 5.5rem); width: 1.5em; height: 1.4em;
+}
+@media (min-width: 40rem) { .pk-emo { font-size: clamp(6rem, 9vw, 8rem); width: 100%; height: 1.55em; } }
+.pk-emo .code-x { transition: transform .35s var(--ease); }
+.pk-tile:hover .pk-emo .code-x { transform: scale(1.05); }
+.pk-txt { display: grid; gap: .35rem; }
+.pk-label, .pk-page .pk-label {
+  font-family: var(--mono); font-size: var(--fs-label); font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--ink);
+}
+.pk-satz {
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); line-height: 1.3;
+}
+.pk-more {
+  margin-top: .35rem; font-family: var(--mono); font-size: var(--fs-label); font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px;
+}
+.pk-tile:hover .pk-more { color: var(--ink); text-decoration-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .pk-emo .code-x { transition: none; } }
+
+/* Lies das Zeichen. als Schluss des Einstiegssatzes */
+.claim-end { display: block; margin-top: .6rem; font-weight: 700; color: var(--ink); }
+
+/* =========================================================
+   01 SO GEHT'S: drei Schritte
+   ========================================================= */
+.how {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: clamp(1.75rem, 3vw, 2.5rem); grid-template-columns: 1fr;
+}
+@media (min-width: 56rem) { .how { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.how-step { border-top: 1px solid var(--ink); padding-top: 1.1rem; }
+.how-n {
+  display: block; font-family: var(--display); font-weight: var(--display-wt);
+  font-stretch: var(--display-st); font-size: clamp(3.5rem, 7vw, 5.5rem); line-height: .85;
+  margin-bottom: .75rem;
+}
+.how-step h3 {
+  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
+  font-size: var(--fs-h4); line-height: 1.15; margin: 0 0 .5rem;
+}
+.how-step p { margin: 0; color: var(--ink-2); max-width: 38ch; }
+
+/* =========================================================
+   02 LEXIKON (einfach): Suche, Filter, Karten
+   ========================================================= */
+.lexi-bar {
+  display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center;
+  margin-bottom: 1rem;
+}
+.lexi-search { flex: 1 1 16rem; max-width: 28rem; }
+.lexi-search input {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
+  background: var(--card); border: 1.5px solid var(--ink); border-radius: var(--pill);
+  padding: .7rem 1.1rem; -webkit-appearance: none; appearance: none;
+}
+.lexi-search input::placeholder { color: var(--ink-2); opacity: 1; }
+.lexi-filter { display: flex; flex-wrap: wrap; gap: .4rem; }
+.lexi-filter button {
+  font-family: var(--mono); font-size: var(--fs-label); font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+  color: var(--ink); background: transparent; border: 1.5px solid var(--ink);
+  border-radius: var(--pill); padding: .5rem .85rem; min-height: 2.5rem;
+}
+.lexi-filter button:hover { background: var(--surface-2); }
+.lexi-filter button[aria-pressed="true"] { background: var(--ink); color: var(--card); }
+.lexi-count {
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .06em;
+  text-transform: uppercase; color: var(--ink-2); margin: 0 0 1rem;
+}
+.lexi {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: var(--gap); grid-template-columns: 1fr; align-items: start;
+}
+@media (min-width: 46rem) { .lexi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 76rem) { .lexi { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lx {
+  background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--r);
+  padding: 1rem 1.1rem 1.05rem; display: flex; flex-direction: column; gap: .45rem;
+}
+.lx[hidden] { display: none; }
+.lx-tool {
+  display: flex; align-items: center; gap: .45rem; margin: 0;
+  font-family: var(--mono); font-size: .6875rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
+}
+.lx-tool .ico { font-size: 18px; }
+.lx-t {
+  margin: 0; font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
+  font-size: var(--fs-h4); line-height: 1.2;
+}
+.lx-t .emo { font-family: var(--emoji); font-weight: 400; }
+.lx .lvl {
+  align-self: flex-start; font-family: var(--mono); font-size: .625rem; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2);
+  border: 1px dashed var(--ink-2); border-radius: var(--pill); padding: .2rem .6rem;
+}
+.lx-k { margin: 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); }
+.lx-more summary {
+  cursor: pointer; font-family: var(--mono); font-size: var(--fs-micro); font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2);
+  padding: .35rem 0; list-style: none; display: inline-flex; gap: .4rem; align-items: center;
+}
+.lx-more summary::-webkit-details-marker { display: none; }
+.lx-more summary::before { content: "+"; font-family: var(--body); font-size: 1rem; line-height: 1; }
+.lx-more[open] summary::before { content: "−"; }
+.lx-more summary:hover { color: var(--ink); }
+.lx-d { margin: .25rem 0 0; font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-2); }
+.lx-more .src { margin-top: .5rem; }
+.lx-pk {
+  align-self: flex-start; font-family: var(--mono); font-size: var(--fs-micro); font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
+}
+
+/* =========================================================
+   MEHR: Einstieg in die ausführlichen Teile
+   ========================================================= */
+.mehr-links {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 0 var(--gap); grid-template-columns: 1fr;
+}
+@media (min-width: 46rem) { .mehr-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 76rem) { .mehr-links { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.mehr-links a {
+  display: grid; gap: .2rem; padding: .9rem 0 1rem; border-top: 1px solid var(--ink);
+  text-decoration: none; color: var(--ink);
+}
+.mehr-links span {
+  font-family: var(--display); font-weight: var(--display-wt); font-stretch: var(--display-st);
+  text-transform: uppercase; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: .95;
+}
+.mehr-links small {
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .06em;
+  text-transform: uppercase; color: var(--ink-2);
+}
+.mehr-links a:hover span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.sec > .matrix { padding-block: 0; }
+
+/* =========================================================
+   PLAKATSEITEN /saftpaeckchen/, /ratte/, /geldsack/, /schlange/
+   Aufbau wie das Plakat: Wortmarke links, Adresse rechts, großes
+   gestrichenes Emoji, darunter Label und Satz. Danach Warum?, Und wann
+   nicht?, Was tun? und der Weg zurück. Schlagzeile unten wie auf dem
+   Plakat. Für das Handy gebaut, eine Spalte.
+   ========================================================= */
+.pk-page { background: var(--paper); }
+.pk-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding-block: clamp(1.25rem, 3vw, 2rem);
+}
+.pk-url {
+  font-family: var(--mono); font-size: var(--fs-xs); font-weight: 400; color: var(--ink);
+  letter-spacing: .02em;
+}
+.pk-col { max-width: 40rem; margin-inline: auto; }
+.pk-hero { padding-block: clamp(1rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem); }
+.pk-code { margin: 0; display: grid; justify-items: center; gap: clamp(1.25rem, 4vw, 2rem); }
+.pk-big {
+  display: grid; place-items: center; width: 100%;
+  font-size: clamp(9rem, 48vw, 19rem); height: 1.25em; overflow: visible;
+}
+.pk-code figcaption { justify-self: stretch; display: grid; gap: .4rem; padding-inline: clamp(0rem, 6vw, 3rem); }
+.pk-h1 {
+  margin: 0; font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
+  font-size: clamp(1.375rem, 1.1rem + 1.4vw, 2rem); line-height: 1.2; max-width: 30ch;
+}
+.pk-sec { padding-block: clamp(2rem, 5vw, 3rem); border-top: 1px solid var(--ink); }
+.pk-sec h2 { font-size: clamp(2.5rem, 9vw, 4rem); margin-bottom: 1rem; }
+.pk-sec p { margin: 0 0 .9rem; font-size: var(--fs-lead); line-height: 1.55; }
+.pk-sec p.pk-tool { font-size: 1rem; color: var(--ink-2); }
+.pk-sec .src { margin-top: .25rem; }
+.pk-steps { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 1.1rem; counter-reset: pk; }
+.pk-steps li { position: relative; padding-left: 2.75rem; counter-increment: pk; }
+.pk-steps li::before {
+  content: counter(pk); position: absolute; left: 0; top: .05rem;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1.5px solid var(--ink);
+  display: grid; place-items: center;
+  font-family: var(--mono); font-size: var(--fs-xs); font-weight: 700;
+}
+.pk-steps b { display: block; font-weight: 700; font-size: var(--fs-lead); margin-bottom: .15rem; }
+.pk-steps p { font-size: 1rem; margin: 0; color: var(--ink-2); }
+.pk-steps .src { margin-top: .35rem; }
+.pk-next { padding-block: clamp(2rem, 5vw, 3rem); border-top: 1px solid var(--ink); }
+.pk-next .eyebrow { margin-bottom: 1rem; }
+.pk-others { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.pk-others a {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: .75rem 0; border-bottom: 1px solid var(--line-soft);
+  text-decoration: none; color: var(--ink);
+}
+.pk-others b { font-weight: 700; font-size: var(--fs-lead); }
+.pk-others small {
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--ink-2);
+}
+.pk-others a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.pk-quellen { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.55; }
+.pk-quellen p { font-size: var(--fs-xs); margin: 0 0 .5rem; }
+.pk-foot { padding-block: clamp(2.5rem, 6vw, 4rem) 1.5rem; }
+.pk-foot .d { font-size: clamp(2.75rem, 12vw, 5.5rem); margin-bottom: 2rem; }
+.pk-foot p { font-size: var(--fs-xs); color: var(--ink-2); max-width: 52ch; margin: 0 0 .75rem; }
+.lexi-more-row { margin: 1.5rem 0 0; max-width: none; }
+.hero-title { letter-spacing: -.005em; }
