@@ -1603,3 +1603,5 @@ html:not(.js) .ticker-box { display: none; }
 .pk-foot p { font-size: var(--fs-xs); color: var(--ink-2); max-width: 52ch; margin: 0 0 .75rem; }
 .lexi-more-row { margin: 1.5rem 0 0; max-width: none; }
 .hero-title { letter-spacing: -.005em; }
+.pk-code.pk-col { margin-inline: auto; }
+.pk-foot .d { color: var(--ink); }
