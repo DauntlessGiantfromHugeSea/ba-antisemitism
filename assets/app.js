@@ -558,6 +558,128 @@
   $("#total").textContent = String(CODES.length);
 
   /* ---------------------------------------------------------
+     2 — EINFACHES LEXIKON (01.12.2026)
+     Alle Einträge aus CODES als Karten, alphabetisch. Code ungestrichen
+     wie im Lexikon üblich, Werkzeug in Mono, ein Satz Bedeutung (bei den
+     vier Plakat-Codes der Plakatsatz, sonst KURZ oder der erste Satz der
+     Erklärung), Erklärung und Quelle zum Aufklappen. Filter nach Art und
+     Suche. Es gibt keine neuen Texte, nur vorhandene.
+     Art: Zahl (Werkzeug Zahlencode), Emoji (Emoji im Titel oder „Emoji“
+     im Namen), Zeichen (übrige optische Zeichen), Wort (alles andere).
+     --------------------------------------------------------- */
+  var lexiEl = $("#lexi");
+  if (lexiEl) {
+    var PLAKAT_BY_T = {};
+    if (typeof PLAKATE !== "undefined") PLAKATE.forEach(function (p) { PLAKAT_BY_T[p.t] = p; });
+    var EMO_RE = /\p{Extended_Pictographic}/u;
+    var ART_LABEL = { emoji: "Emoji", wort: "Wort", zahl: "Zahl", zeichen: "Zeichen" };
+    var artOf = function (x) {
+      if (x.w === "zahl") return "zahl";
+      if (EMO_RE.test(x.t) || /Emoji/.test(x.t)) return "emoji";
+      if (x.w === "zeichen") return "zeichen";
+      return "wort";
+    };
+    var firstSentence = function (d) {
+      return (d.match(/^.*?[^\d\s][.!?](?=\s+[A-ZÄÖÜ„"(]|$)/) || [d])[0];
+    };
+    var sortKey = function (t) { return t.replace(/^[^0-9A-Za-zÄÖÜäöü]+/, "").toLowerCase(); };
+    var norm = function (t) { return String(t).toLowerCase(); };
+
+    /* Die vier Plakat-Codes stehen vorn, danach alles alphabetisch. */
+    var pkRank = function (x) {
+      if (typeof PLAKATE === "undefined") return 99;
+      for (var k = 0; k < PLAKATE.length; k++) if (PLAKATE[k].t === x.t) return k;
+      return 99;
+    };
+    var items = CODES.slice().sort(function (a, b) {
+      return (pkRank(a) - pkRank(b)) || sortKey(a.t).localeCompare(sortKey(b.t), "de");
+    }).map(function (x) {
+      var pk = PLAKAT_BY_T[x.t];
+      var art = artOf(x);
+      var tool = TOOL_BY_ID[x.w];
+      var kurz = pk ? pk.satz : ((typeof KURZ !== "undefined" && KURZ[x.t]) || firstSentence(x.d));
+
+      var li = el("li", "lx" + (x.lvl === "kontext" ? " is-kontext" : ""));
+      var top = el("p", "lx-tool");
+      if (tool) top.appendChild(ico("werkzeug-" + tool.id));
+      /* Die Art nur nennen, wenn das Werkzeug sie nicht schon sagt
+         (Zahlencode, Optisches Zeichen). */
+      var toolTxt = tool ? tool.label : "";
+      var showArt = !toolTxt || toolTxt.toLowerCase().indexOf(ART_LABEL[art].toLowerCase()) === -1;
+      top.appendChild(el("span", null, toolTxt + (toolTxt && showArt ? " · " : "") + (showArt ? ART_LABEL[art] : "")));
+      li.appendChild(top);
+
+      var h = el("h3", "lx-t");
+      x.t.split(" / ").forEach(function (part, k) {
+        if (k) h.appendChild(document.createTextNode(" / "));
+        h.appendChild(el("span", EMO_RE.test(part) ? "emo" : null, part));
+      });
+      li.appendChild(h);
+      if (x.lvl === "kontext") li.appendChild(el("span", "lvl", "Kommt auf den Kontext an"));
+      li.appendChild(el("p", "lx-k", kurz));
+
+      var det = el("details", "lx-more");
+      det.appendChild(el("summary", null, "Erklärung und Quelle"));
+      det.appendChild(el("p", "lx-d", x.d));
+      det.appendChild(el("span", "src", "Quelle: " + (pk ? pk.src + " · " : "") + x.src + KONTEXT));
+      li.appendChild(det);
+      if (pk) {
+        var a = el("a", "lx-pk", "Zur Plakatseite ");
+        a.href = pk.seite;
+        var arr = el("span", null, "→");
+        arr.setAttribute("aria-hidden", "true");
+        a.appendChild(arr);
+        li.appendChild(a);
+      }
+      lexiEl.appendChild(li);
+      return { li: li, art: art, hay: norm([x.t, kurz, x.d, tool ? tool.label : "", ART_LABEL[art]].join(" ")) };
+    });
+
+    /* Ohne Suche und Filter stehen zuerst nur zwölf Karten da, der Knopf
+       darunter zeigt alle. Mit Suche oder Filter steht jeder Treffer da. */
+    var LIMIT = 12, showAll = false;
+    var lexiQ = $("#lexiQ"), lexiCount = $("#lexiCount"), filterBtns = $$("#lexiFilter button");
+    var moreBtn = $("#lexiMore");
+    var curArt = "alle";
+    var applyLexi = function () {
+      var q = norm(lexiQ ? lexiQ.value.trim() : "");
+      var filtered = !!q || curArt !== "alle";
+      var n = 0, shown = 0;
+      items.forEach(function (it) {
+        var ok = (curArt === "alle" || it.art === curArt) && (!q || it.hay.indexOf(q) !== -1);
+        if (ok) n++;
+        var vis = ok && (filtered || showAll || shown < LIMIT);
+        if (vis) shown++;
+        it.li.hidden = !vis;
+      });
+      if (moreBtn) moreBtn.hidden = filtered || showAll || n <= LIMIT;
+      if (lexiCount) {
+        lexiCount.textContent = !filtered
+          ? (shown < n ? shown + " von " + n + " Einträgen" : n + " Einträge")
+          : (n ? n + " von " + items.length + " Einträgen" : "Nichts gefunden. Versuch ein anderes Wort.");
+      }
+    };
+    if (moreBtn) {
+      moreBtn.textContent = "Alle " + items.length + " Einträge zeigen";
+      moreBtn.addEventListener("click", function () {
+        showAll = true;
+        applyLexi();
+        var next = items[LIMIT] && items[LIMIT].li.querySelector("summary");
+        if (next) next.focus({ preventScroll: true });
+      });
+    }
+    filterBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        curArt = b.dataset.art;
+        filterBtns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        applyLexi();
+      });
+    });
+    if (lexiQ) lexiQ.addEventListener("input", applyLexi);
+    applyLexi();
+  }
+
+  /* ---------------------------------------------------------
      CODES-ÜBERSICHT im Kopf: Formen mal Werkzeuge
      Zählt die Felder f und w aus CODES. Seit dem 09.11.2026 zeigt jedes
      Feld nur die Zahl. Die Codewörter stehen nur in den aufklappbaren
@@ -875,26 +997,8 @@
   }
 
   /* ---------------------------------------------------------
-     10 — SCROLL-REVEAL
+     10 — SCROLL-REVEAL und der gezogene Strich stehen seit dem
+     01.12.2026 in assets/motion.js. Die Datei lädt nach app.js und
+     meldet sich über window.__rvReady.
      --------------------------------------------------------- */
-  var reveals = $$(".rv");
-  if (!("IntersectionObserver" in window) ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    reveals.forEach(function (n) { n.classList.add("in"); });
-    /* Auch hier melden, dass app.js läuft. Sonst nimmt das Sicherheitsnetz
-       im Kopf der Seite nach 2 s die Klasse js weg, und bei reduzierter
-       Bewegung fällt das Menü am Handy auf die Notfall-Zeile zurück. */
-    window.__rvReady = true;
-  } else {
-    window.__rvReady = true;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.06 });
-    reveals.forEach(function (n) { io.observe(n); });
-  }
 })();

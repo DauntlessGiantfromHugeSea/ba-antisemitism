@@ -409,6 +409,31 @@ const KURZ = {
   "Hakennase / 👃 / 🤥": "Macht zugeschriebene Minderwertigkeit körperlich sichtbar."
 };
 
+/* Die vier Plakate (01.12.2026). Label und Satz stehen wörtlich wie auf
+   den A3-Plakaten (PDF vom 01.12.2026). t verweist auf den Eintrag in
+   CODES, seite auf den Ordner, auf den der QR-Code des Plakats zeigt.
+   Das einfache Lexikon zeigt bei diesen Einträgen den Plakatsatz als
+   Bedeutung und verlinkt die Plakatseite. Die Belege zu Geldsack und
+   Schlange sind noch nicht am Original geprüft (siehe README). */
+const PLAKATE = [
+  { t: "Saftpäckchen / Juice / 🧃", seite: "saftpaeckchen/", emo: "🧃",
+    label: "Begriffsersetzung",
+    satz: "Im Netz kann das Saftpäckchen „Jews“ meinen, weil „juice“ fast gleich klingt.",
+    src: "Bundesverband RIAS 2026, S. 28 · Salhi & Goldhorn 2025, S. 125" },
+  { t: "Ratte / 🐀", seite: "ratte/", emo: "🐀",
+    label: "Abwertendes Bild",
+    satz: "Im Netz kann die Ratte Jüdinnen und Juden als Schädlinge darstellen.",
+    src: "BfV 2026, S. 55 · Bundesverband RIAS 2026, S. 29 · Becker et al. 2024, S. 77" },
+  { t: "Geldsack- und Geldbündel-Emojis", seite: "geldsack/", emo: "💰",
+    label: "Optisches Zeichen",
+    satz: "Im Netz kann der Geldsack für das Bild vom geldgierigen Juden stehen.",
+    src: "Schnabel & Berendsen 2024, S. 26 · Bundesverband RIAS 2026, S. 28 · Lorenz 2025, S. 273–274" },
+  { t: "Schlange / 🐍", seite: "schlange/", emo: "🐍",
+    label: "Abwertendes Bild",
+    satz: "Im Netz kann die Schlange Jüdinnen und Juden als hinterlistig darstellen.",
+    src: "Becker et al. 2024, S. 101 · Salhi & Goldhorn 2025, S. 125" }
+];
+
 /* Der annotierte Beispiel-Post.
    Konstruiert aus Einzelcodes der Quellen — kein realer Beitrag. */
 /* Vier konstruierte Beiträge im Social-Media-Format.
