@@ -150,7 +150,7 @@ const CODES = [
     d: "„Der Jude“ ziehe im Verborgenen die Fäden und lenke so das Weltgeschehen. Verbindet alle Verschwörungsnarrative miteinander." },
   { t: "Großer Austausch / Umvolkung", c: "welt", f: "verschwoerung", w: "anspielung", src: "AAS · REG",
     d: "Behauptet, eine, jüdisch gedachte, globale Elite wolle die weiße Bevölkerung durch Einwanderung ersetzen. Bezugspunkt der Attentäter von Christchurch und Halle 2019." },
-  { t: "Great Reset", c: "welt", f: "verschwoerung", w: "anspielung", src: "BfV · AAS · REG",
+  { t: "Great Reset", c: "welt", f: "verschwoerung", w: "anspielung", src: "BfV · AAS · REG · DA",
     d: "Ursprünglich ein WEF-Konzept für die Zeit nach der Coronapandemie, umgedeutet zum Plan einer jüdisch gedachten „Elite“ zur Versklavung oder Vernichtung der Menschheit." },
   { t: "New World Order (NWO)", c: "welt", f: "verschwoerung", w: "anspielung", src: "BfV · AAS · REG",
     d: "Sammelbegriff für eine drohende „totalitäre Weltregierung“, hinter der „jüdische Strippenzieher“ stünden, um Nationalstaaten aufzulösen." },
@@ -158,9 +158,9 @@ const CODES = [
     d: "1776 gegründeter, 1785 verbotener Geheimorden. Sein Name dient heute als Chiffre für eine fiktive, im Verborgenen agierende „Weltregierung“." },
   { t: "Protokolle der Weisen von Zion", c: "welt", f: "verschwoerung", w: "anspielung", src: "REG",
     d: "Anfang des 20. Jh. verbreitete Fälschung, die einen jüdischen Plan zur Weltherrschaft behauptet. Bis heute Grundtext antisemitischer Verschwörungsideologie." },
-  { t: "QAnon / WWG1WGA", c: "welt", f: "verschwoerung", w: "anspielung", src: "AAS · REG",
+  { t: "QAnon / WWG1WGA", c: "welt", f: "verschwoerung", w: "anspielung", src: "AAS · REG · DA",
     d: "Erzählung von einer satanistischen Elite, die Kinder entführe, foltere und töte. Strukturell die Ritualmordlegende in digitaler Form." },
-  { t: "Kabale", c: "welt", f: "verschwoerung", w: "ersetzung", src: "BfV · REG",
+  { t: "Kabale", c: "welt", f: "verschwoerung", w: "ersetzung", src: "BfV · REG · DA",
     d: "Ursprünglich ein Begriff der jüdischen Mystik, umgedeutet zu bösartigen „Drahtziehern“ eines industriellen Kinderhandels." },
   /* Neu 07.11.2026: auf TikTok belegt, mit zweiter Quelle bestätigt
      (Schnabel & Berendsen, 2024, S. 11, 14, 15, 29; BfV S. 12; AAS S. 36–37; Becker, 2024a, S. 160–162). */
@@ -370,7 +370,10 @@ const CODES = [
    02.12.2026: Schwere Kurzbedeutungen für 14-Jährige vereinfacht (kurze
    Sätze, Fremdwörter ersetzt oder erklärt). Sie sind damit nicht mehr
    wörtlich aus d, sagen aber dasselbe. Liste alt → neu im Vault:
-   „Belegprüfung Geldsack, Schlange und Kurzbedeutungen (2026-12-02)“. */
+   „Belegprüfung Geldsack, Schlange und Kurzbedeutungen (2026-12-02)“.
+   02.12.2026, nach Ergänzung von Tabelle 5 im Theorieteil: Great Reset,
+   das allsehende Auge und Zionazis hier sowie Illuminati, QAnon und Kabale
+   in KURZ_LEXIKON sagen jetzt, dass bzw. wann Juden gemeint sind. */
 const KURZ = {
   "Hochfinanz": "Steht für die Behauptung, Juden würden das Geld der ganzen Welt kontrollieren.",
   "Globalisten": "Meint eine angebliche Elite ohne Bindung an Heimat und Kultur, die die einzelnen Staaten schwächen wolle. Mit dieser Elite sind Juden gemeint. Ihnen wird unterstellt, sie wollten heimlich die Welt beherrschen.",
@@ -382,13 +385,13 @@ const KURZ = {
   "Geldsack- und Geldbündel-Emojis": "Spielen auf die alte Lüge an, Juden seien besonders gierig und reich.",
   "Puppenspieler / Marionette": "Behauptet, alle in der Politik seien nur Marionetten. Sie folgten einem „jüdischen Willen“.",
   "Strippenzieher / Drahtzieher": "„Der Jude“ ziehe im Verborgenen die Fäden und lenke so das Weltgeschehen.",
-  "Great Reset": "So nannte das Weltwirtschaftsforum einen Plan für die Zeit nach Corona. Umgedeutet wird daraus der Plan einer jüdisch gedachten „Elite“, die Menschheit zu versklaven oder zu vernichten.",
+  "Great Reset": "So nannte das Weltwirtschaftsforum einen Plan für die Zeit nach Corona. Umgedeutet wird daraus der Plan einer jüdisch gedachten „Elite“, die Menschheit zu versklaven oder zu vernichten. Ohne Bezug auf Juden oder Israel ist das Wort aber noch nicht antisemitisch. Es kommt auf den Zusammenhang an.",
   "New World Order (NWO)": "Warnt vor einer angeblichen Weltregierung, die alles bestimmen will. Dahinter stünden „jüdische Strippenzieher“.",
   "„Israel kontrolliert die Medien“": "Behauptet, Israel oder „die Zionisten“ steuerten heimlich Medien, Wirtschaft und Regierungen der Welt.",
   "„Inside-Job“ / „falsche Flagge“": "Behauptet, Israel habe den Angriff vom 7. Oktober selbst inszeniert.",
   "„Goy“ / „guter Goy“": "„Goy“ ist das jiddische Wort für Nichtjuden. Ein „guter Goy“ sei, wer sich von Juden lenken und täuschen lässt.",
   "Adrenochrom": "Gemeint ist eine erfundene Droge, die jung halten soll. Sie werde angeblich aus dem Blut gequälter Kinder gewonnen. Das ist die alte Ritualmordlegende in neuer Form.",
-  "Das allsehende Auge": "Das Auge ist ein Zeichen für Geheimbünde. Es soll das Gefühl geben, eine unsichtbare Macht beobachte alles.",
+  "Das allsehende Auge": "Das Auge ist ein Zeichen für Geheimbünde. Es soll das Gefühl geben, eine unsichtbare Macht beobachte alles. Gemeint sind die Illuminati und damit die Lüge, Juden würden sich heimlich verschwören, um die Welt zu beherrschen.",
   "Pest / Geschwür / Krebs": "Vergleicht Jüdinnen und Juden mit einer Krankheit. Sie sollen als tödliche Gefahr für das eigene Volk erscheinen.",
   "Virus / Bazillus / #Covid1948": "Stellt Israel als Virus dar. Die 1948 steht für das Jahr, in dem Israel gegründet wurde.",
   "Krake": "Die Krake ist eines der häufigsten Hetzbilder. Ihre Fangarme umschlingen die ganze Erde. So soll das Bild zeigen, Juden beherrschten heimlich die Welt.",
@@ -407,7 +410,7 @@ const KURZ = {
   "Rotes Dreieck": "Die Hamas markiert damit seit Ende 2023 in ihrer Propaganda, wen sie angreifen will. Im Netz steht es auch in Drohnachrichten an Jüdinnen und Juden und markiert sie so als Ziel.",
   "Kindermörder Israel": "Überträgt die alte Ritualmordlegende auf Israel. Israel töte palästinensische Kinder mit Absicht.",
   "Organraub-Vorwurf": "Behauptet, Israel habe es auf die Organe palästinensischer Kinder abgesehen.",
-  "Zionazis": "Setzt die Politik Israels mit der Politik der Nazis gleich.",
+  "Zionazis": "Setzt die Politik Israels mit der Politik der Nazis gleich. Das Wort meint dabei auch Jüdinnen und Juden insgesamt. So werden ausgerechnet die Opfer des Holocaust zu Tätern gemacht.",
   "(((Echo)))": "Dreifache Klammern markieren Personen, Firmen, Organisationen oder Gruppen als „jüdisch“, ohne es auszusprechen.",
   "Saftpäckchen / Juice / 🧃": "„Juice“ klingt fast wie „Jews“, das englische Wort für Juden. Deshalb steht das Saftpäckchen in Kommentaren für Jüdinnen und Juden, ohne dass das Wort dasteht. So kommt Hetze gegen sie leichter an den Filtern der Plattformen vorbei.",
   "109 / 110": "Behauptet, Jüdinnen und Juden seien aus 109 Ländern vertrieben worden. Die 110 fordert offen, sie auch aus dem Land zu vertreiben, in dem sie heute leben.",
@@ -430,10 +433,10 @@ const KURZ_LEXIKON = {
   "BlackRock": "Der Name einer großen Firma, die Geld anlegt, wird als Code benutzt. Er steht dann für die Behauptung, Juden würden das Geld der Welt kontrollieren.",
   "Geldjude / Wucherer": "Das Hetzbild zeigt Juden als gierige Ausbeuter. Dazu gehören Geldsäcke, Dollarzeichen und ein dicker Mann neben dünnen, ausgebeuteten Menschen.",
   "Großer Austausch / Umvolkung": "Behauptet, eine Elite wolle die weiße Bevölkerung durch Einwanderung ersetzen. Mit der Elite sind Juden gemeint.",
-  "Illuminati": "Der Geheimbund wurde 1776 gegründet und 1785 verboten. Sein Name steht heute für eine erfundene, geheime Weltregierung.",
+  "Illuminati": "Der Geheimbund wurde 1776 gegründet und 1785 verboten. Sein Name steht heute für eine erfundene, geheime Weltregierung. Gemeint ist die Lüge, Juden würden sich heimlich verschwören, um die Welt zu beherrschen.",
   "Protokolle der Weisen von Zion": "Der gefälschte Text wurde Anfang des 20. Jahrhunderts verbreitet. Er behauptet, Juden hätten einen Plan, die Welt zu beherrschen.",
-  "QAnon / WWG1WGA": "Die Erzählung behauptet, eine Elite bete den Teufel an und entführe, quäle und töte Kinder.",
-  "Kabale": "Das Wort kommt aus der jüdischen Mystik. Heute meint es böse „Drahtzieher“, die angeblich in großem Stil mit Kindern handeln.",
+  "QAnon / WWG1WGA": "Die Erzählung behauptet, eine Elite bete den Teufel an und entführe, quäle und töte Kinder. Das ist die alte Lüge vom Ritualmord, und mit der Elite sind wie dort Juden gemeint. Viele Anhänger streiten das allerdings ab.",
+  "Kabale": "Das Wort kommt aus der jüdischen Mystik. Heute meint es böse „Drahtzieher“, die angeblich in großem Stil mit Kindern handeln. Antisemiten meinen damit Juden. Im Englischen heißt „cabal“ aber auch einfach eine kleine, mächtige Gruppe. Ob Juden gemeint sind, zeigt deshalb erst der Zusammenhang.",
   "Ritualmordlegende": "Der falsche Vorwurf lautet, Juden töteten christliche Kinder, um ihr Blut zu benutzen.",
   "Okkulte Kinderopfer": "Steht für die Behauptung, „jüdische Kreise“ quälten und töteten nichtjüdische Kinder bei Ritualen für den Teufel.",
   "Satan / Teufel / kleiner Satan / 😈": "Setzt Jüdinnen und Juden mit dem Teufel gleich. Dieses Bild kommt aus dem Christentum.",
