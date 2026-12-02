@@ -1102,6 +1102,9 @@ html:not(.js) .ticker-box { display: none; }
 @media (min-width: 56rem) { .foot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; } }
 .foot p { color: var(--ink-2); font-size: var(--fs-xs); line-height: 1.65; max-width: 46ch; margin: 0; }
 .foot b { color: var(--ink); font-weight: 600; }
+/* Lange Adressen in der Quellenliste (APA 7, seit 02.12.2026) brechen um,
+   damit die Seite auf dem Handy nicht seitlich scrollt. */
+.foot p a { overflow-wrap: anywhere; }
 .foot-bar {
   display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
   margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 1.25rem;
@@ -1422,6 +1425,10 @@ mark::after { clip-path: inset(0 calc((1 - var(--draw, 1)) * 100%) 0 0); }
   padding: 1rem 1.1rem 1.05rem; display: flex; flex-direction: column; gap: .45rem;
 }
 .lx[hidden] { display: none; }
+/* Ziel des Sprungs „Im Lexikon: …“ aus dem Scan (02.12.2026). Die Karte
+   bekommt dafür kurz tabindex="-1" und zeigt den Fokus wie die übrige
+   Seite, auch wenn der Sprung mit der Maus ausgelöst wurde. */
+.lx[tabindex="-1"]:focus { outline: 2.5px solid var(--red); outline-offset: 3px; }
 .lx-tool {
   display: flex; align-items: center; gap: .45rem; margin: 0;
   font-family: var(--mono); font-size: .6875rem; font-weight: 600;

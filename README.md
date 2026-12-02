@@ -102,11 +102,11 @@ beschreiben und „Apartheidstaat“ allein noch kein Code ist.
 | 1 | Bildunterschrift zu einem Fitness-Video, Verschwörungserzählung | Ideologie als „Beifang“ von Fitness und Ernährung, eine jüdisch markierte Elite mache die Leute mit Essen krank (BSAF 2026a, S. 14, 36); „offene Fragen“ nach dem „Just Asking Questions“-Prinzip (BSAF 2025, S. 12); Geldsack-Emojis und Rothschild in Kommentaren (Schnabel & Berendsen 2024, S. 26, 27); „Marionetten“ (ebd., S. 29); Hashtags als Träger (BSAF 2026a, S. 28, 33) | 💰💰, marionetten, #greatreset, #rothschild |
 | 2 | Kommentar unter dem Video einer KZ-Gedenkstätte, Schuldabwehr | „271K“ besonders häufig unter Gedenkstätten-Accounts, Streit bringt Reichweite (BSAF 2025, S. 10 f.); „Schuldkult“ im Netz (BSAF 2025, S. 6, 17); Leugnung mit Tränenlach-Emojis (BSAF 2025, S. 35); „war ja nur witzig gemeint“ (BSAF 2023, S. 29 f.) | schuldkult, schlussstrich, 271k |
 | 3 | Kommentar unter einem Nachrichtenvideo zum Nahostkonflikt, israelbezogen | Formel „nichts gegen Juden, nur gegen Zionist*innen“ (BSAF 2026a, S. 50 f.); „Zios“ und „Israhell“ als Slang (BSAF 2026a, S. 25, 62); Kommentare spitzen das Video zu (BSAF 2026a, S. 20); unterstellte Kontrolle der Medien (Schnabel & Berendsen 2024, S. 15, 29); #KindermoerderIsrael (ebd., S. 14 f.) | zios, „die bestimmen doch eh, was in den news läuft“, #israhell, #kindermörderisrael |
-| 4 | Kommentar unter dem Alltagsvideo eines jüdischen Creators, Zahlen- und Zeichencodes | Codes und Emojis unter dem Video eines jüdischen Influencers (Schnabel & Berendsen 2024, S. 26); Kommentare als „Witz“ mit Emojis gegen Wortfilter (BSAF 2023, S. 29 f.); „juice“ als Algospeak (BSAF 2026a, S. 53); 🙋 als Hitlergruß (BSAF 2024a, S. 33); abstreitbare Anspielung (BSAF 2024a, S. 40) | 🧃, 109, 🙋 |
+| 4 | Kommentar unter einem Video über jüdisches Leben, Zahlen- und Zeichencodes | Codes und Emojis unter dem Video eines jüdischen Influencers (Schnabel & Berendsen 2024, S. 26); Kommentare als „Witz“ mit Emojis gegen Wortfilter (BSAF 2023, S. 29 f.); „juice“ als Algospeak (BSAF 2026a, S. 53); 🙋 als Hitlergruß (BSAF 2024a, S. 33); abstreitbare Anspielung (BSAF 2024a, S. 40) | 🧃, 109, 🙋 |
 
 BSAF 2023 meint *Safer TikTok* (2023), die übrigen BSAF-Angaben stehen in
-der Kürzeltabelle unten (BSAF-R = 2024a, BSAF-M = 2025, BSAF-G = 2026a,
-BSAF = Schnabel & Berendsen 2024). Die Gegenreden unter den Posts stützen
+der Kürzeltabelle unten (BSAF-R = 2024a, BSAF-G = 2026a, BSAF = Schnabel &
+Berendsen 2024). Der Holocaust-Meme-Bericht heißt überall BSAF 2025. Die Gegenreden unter den Posts stützen
 sich auf dieselben Reports, auf BSAF 2023, S. 38 f. (Gegenrede, Melden,
 Screenshots) und für zwei Sätze auf nichts-gegen-juden.de. Alle Seiten sind
 am 02.12.2026 am PDF-Text nachgelesen. Die Liste alt → neu steht im Vault:
@@ -328,7 +328,7 @@ Kontext an“ steht und nicht als Code gilt.
 | SG | Salhi, M. & Goldhorn, Y.: Memefication of antisemitism. In Becker, Scheiber & Jensen (Hrsg.): *Imagery of hate online.* Open Book Publishers 2025, S. 107–152 |
 | BSAF-R | Bildungsstätte Anne Frank: *Das TikTok-Universum der (extremen) Rechten.* 2024 |
 | BSAF-G | Bildungsstätte Anne Frank: *Zwischen Gym und Weltverschwörung.* 2026 |
-| BSAF-M | Bildungsstätte Anne Frank: *Der Holocaust als Meme.* 2025 |
+| BSAF 2025 | Bildungsstätte Anne Frank: *Der Holocaust als Meme.* 2025 |
 | CB | Chapelan, A. & Bolton, M.: Affirmation of Nazis, Hitler and the Holocaust. In *Decoding antisemitism.* 2024, S. 353–367 |
 | ADL | Anti-Defamation League: *Coded Hate.* 2025 |
 

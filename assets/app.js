@@ -201,7 +201,12 @@
   });
 
   /* Sprung von der Sprechblase zur Lexikonkarte: Suche mit dem Titel
-     füllen, Filter auf „Alle“ und zum Lexikon scrollen. */
+     füllen, Filter auf „Alle“ und zum Lexikon scrollen.
+     02.12.2026: Ziel ist die Karte selbst und nicht mehr der Abschnitt.
+     Sie steht knapp unter der klebenden Kopfzeile, auch auf dem Handy, und
+     bekommt den Fokus, damit Tastatur und Screenreader dort weitermachen.
+     Bei mehreren Treffern (etwa Rothschild und Rockefeller) zählt die
+     Karte, deren Titel genau passt. */
   function zumLexikon(t) {
     var q = $("#lexiQ"), sec = $("#lexikon");
     if (!q || !sec) return;
@@ -211,7 +216,23 @@
     q.dispatchEvent(new Event("input"));
     closeBubble();
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    sec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    var card = null;
+    $$("#lexi .lx").forEach(function (li) {
+      var h = $(".lx-t", li);
+      if (!card && !li.hidden && h && h.textContent === t) card = li;
+    });
+    var ziel = card || sec;
+    var kopf = $("#topbar");
+    var abstand = (kopf ? kopf.getBoundingClientRect().height : 0) + 16;
+    var y = ziel.getBoundingClientRect().top + window.pageYOffset - abstand;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? "auto" : "smooth" });
+    if (card) {
+      card.setAttribute("tabindex", "-1");
+      card.addEventListener("blur", function () { card.removeAttribute("tabindex"); }, { once: true });
+      card.focus({ preventScroll: true });
+    } else {
+      q.focus({ preventScroll: true });
+    }
   }
 
   function openBubble(tok, part) {

@@ -109,7 +109,10 @@ const WERKZEUGE = [
    Emoji und den Social-Media-Beleg dazubekommen (jeweils kommentiert).
    Kürzel neu: SG = Salhi & Goldhorn 2025, ADL = ADL 2025, BSAF-R = BSAF
    2024a, BSAF-G = BSAF 2026a, BSAF-M = BSAF 2025, CB = Chapelan & Bolton
-   2024, RIAS wie bisher. BSAF meint weiter nur den TikTok-Bericht von 2024. */
+   2024, RIAS wie bisher. BSAF meint weiter nur den TikTok-Bericht von 2024.
+   02.12.2026: Der Holocaust-Meme-Bericht heißt jetzt überall „BSAF 2025“
+   wie im Scan und in der Quellenliste im Fuß, das Kürzel BSAF-M gibt es
+   nicht mehr. */
 const CODES = [
   /* ---------- GELDMACHT ---------- */
   { t: "Hochfinanz", c: "geld", f: "geld", w: "ersetzung", src: "BfV · AAS",
@@ -146,7 +149,7 @@ const CODES = [
   { t: "Großer Austausch / Umvolkung", c: "welt", f: "verschwoerung", w: "anspielung", src: "AAS · REG",
     d: "Behauptet, eine, jüdisch gedachte, globale Elite wolle die weiße Bevölkerung durch Einwanderung ersetzen. Bezugspunkt der Attentäter von Christchurch und Halle 2019." },
   { t: "Great Reset", c: "welt", f: "verschwoerung", w: "anspielung", src: "BfV · AAS · REG",
-    d: "Ursprünglich ein WEF-Konzept für die Zeit nach der Coronapandemie, umgedeutet zum Plan einer „Elite“ zur Versklavung oder Vernichtung der Menschheit." },
+    d: "Ursprünglich ein WEF-Konzept für die Zeit nach der Coronapandemie, umgedeutet zum Plan einer jüdisch gedachten „Elite“ zur Versklavung oder Vernichtung der Menschheit." },
   { t: "New World Order (NWO)", c: "welt", f: "verschwoerung", w: "anspielung", src: "BfV · AAS · REG",
     d: "Sammelbegriff für eine drohende „totalitäre Weltregierung“, hinter der „jüdische Strippenzieher“ stünden, um Nationalstaaten aufzulösen." },
   { t: "Illuminati", c: "welt", f: "verschwoerung", w: "person", src: "BfV · REG",
@@ -226,7 +229,7 @@ const CODES = [
   /* ---------- SCHULDABWEHR ---------- */
   /* Schuldkult und Schlussstrich: 16.11.2026 Belege aus Social Media ergänzt
      (BSAF, 2025, S. 6; Ebbrecht-Hartmann, 2024, S. 16). */
-  { t: "Schuldkult", c: "schuld", f: "schuld", w: "anspielung", src: "BfV · AAS · REG · BSAF-M",
+  { t: "Schuldkult", c: "schuld", f: "schuld", w: "anspielung", src: "BfV · AAS · REG · BSAF 2025",
     d: "Geschichtsrevisionistischer Kampfbegriff. Diffamiert das Gedenken an die NS-Verbrechen als aufgezwungen und übertrieben, um Verantwortung abzustreifen." },
   { t: "Schlussstrich", c: "schuld", f: "schuld", w: "anspielung", src: "AAS · REG · EH",
     d: "Forderung, die Auseinandersetzung mit der NS-Vergangenheit zu beenden. Zentrale Form des Post-Shoah-Antisemitismus." },
@@ -242,7 +245,7 @@ const CODES = [
   /* 271k: 16.11.2026 Schreibweisen und Belege ergänzt (Salhi & Goldhorn, 2025,
      S. 135–137; BSAF, 2025, S. 10–11; ADL, 2025). Von Delberg als 271,
      271000 und 271k genannt (E-Mail vom 15.11.2026). */
-  { t: "271k / 271.000 / 271", c: "schuld", f: "schuld", w: "zahl", src: "BfV · SG · BSAF-M · ADL",
+  { t: "271k / 271.000 / 271", c: "schuld", f: "schuld", w: "zahl", src: "BfV · SG · BSAF 2025 · ADL",
     d: "Behauptet, in den Konzentrations- und Vernichtungslagern seien „nur“ 271.000 Menschen gestorben. Holocaustleugnung in Zahlenform. Auf TikTok steht die Zahl oft ohne Erklärung unter Beiträgen jüdischer Creator:innen." },
   /* 16.11.2026: „Holohoax“ als Schreibweise aus Telegram und TikTok ergänzt
      (Topor, 2025, S. 35; Salhi & Goldhorn, 2025, S. 136). */
@@ -377,7 +380,7 @@ const KURZ = {
   "Geldsack- und Geldbündel-Emojis": "Spielen auf die alte Lüge an, Juden seien besonders gierig und reich.",
   "Puppenspieler / Marionette": "Behauptet, alle in der Politik seien nur Marionetten. Sie folgten einem „jüdischen Willen“.",
   "Strippenzieher / Drahtzieher": "„Der Jude“ ziehe im Verborgenen die Fäden und lenke so das Weltgeschehen.",
-  "Great Reset": "So nannte das Weltwirtschaftsforum einen Plan für die Zeit nach Corona. Umgedeutet wird daraus der Plan einer „Elite“, die Menschheit zu versklaven oder zu vernichten.",
+  "Great Reset": "So nannte das Weltwirtschaftsforum einen Plan für die Zeit nach Corona. Umgedeutet wird daraus der Plan einer jüdisch gedachten „Elite“, die Menschheit zu versklaven oder zu vernichten.",
   "New World Order (NWO)": "Warnt vor einer angeblichen Weltregierung, die alles bestimmen will. Dahinter stünden „jüdische Strippenzieher“.",
   "„Israel kontrolliert die Medien“": "Behauptet, Israel oder „die Zionisten“ steuerten heimlich Medien, Wirtschaft und Regierungen der Welt.",
   "„Inside-Job“ / „falsche Flagge“": "Behauptet, Israel habe den Angriff vom 7. Oktober selbst inszeniert.",
@@ -391,12 +394,12 @@ const KURZ = {
   "Parasiten / Flöhe / Ungeziefer": "Stellt Juden als Schmarotzer dar, die von anderen Völkern leben und ihnen schaden.",
   "Kakerlake / 🪳": "Steht in Kommentaren statt des Wortes Juden.",
   "Vampir / 🧛": "Ruft das antisemitische Bild vom „Blutsauger“ auf, der von anderen lebt.",
-  "Schuldkult": "Macht das Erinnern an die Verbrechen der Nazis schlecht. Es sei aufgezwungen und übertrieben.",
-  "Schlussstrich": "Fordert, dass man aufhört, sich mit der Zeit der Nazis zu beschäftigen.",
+  "Schuldkult": "Macht das Erinnern an die Verbrechen der Nazis schlecht. Es sei aufgezwungen und übertrieben. Manchmal heißt es dazu, „die Juden“ würden von diesem „Schuldkult“ profitieren.",
+  "Schlussstrich": "Fordert, dass man aufhört, sich mit der Zeit der Nazis zu beschäftigen. Manchmal heißt es sogar, „die Juden“ würden den Schlussstrich verhindern, weil sie vom „Schuldkult“ profitieren.",
   "Holocaust-Religion": "Stellt das Erinnern an den Holocaust als Glauben ohne Fakten dar, den niemand hinterfragen dürfe.",
   "Psychologischer Völkermord": "Behauptet, das Erinnern sei das eigentliche Verbrechen, begangen an „den Deutschen“. So werden Täter zu Opfern gemacht.",
   "Muh 6 Gorillion": "Verhöhnt die rund sechs Millionen Ermordeten. Die absichtlich falsche Schreibweise soll die Zahl lächerlich machen.",
-  "271k / 271.000 / 271": "Behauptet, in den Konzentrations- und Vernichtungslagern seien „nur“ 271.000 Menschen gestorben.",
+  "271k / 271.000 / 271": "Behauptet, in den Konzentrations- und Vernichtungslagern seien „nur“ 271.000 Menschen gestorben. Das ist Holocaustleugnung, denn ermordet wurden rund sechs Millionen Jüdinnen und Juden.",
   "ZOG / ZORG / JOG": "Die Abkürzungen stehen für eine „zionistisch“ oder „jüdisch besetzte Regierung“. Sie behaupten, westliche Regierungen seien Marionetten von Juden.",
   "IsraHell": "Verbindet Israel mit „Hell“, dem englischen Wort für Hölle. So wird der Staat als das absolut Böse dargestellt.",
   "Rotes Dreieck": "Die Hamas markiert damit seit Ende 2023 in ihrer Propaganda, wen sie angreifen will.",
@@ -597,12 +600,12 @@ const POSTS = [
     handle: "@nix.ernst.gemeint",
     meta: "Ausgedacht · Muster: Zahlen- und Zeichencodes",
     format: "Kommentar",
-    kontext: "Kommentar unter einem Video, in dem ein jüdischer Creator seinen Alltag zeigt",
+    kontext: "Kommentar unter einem Video über jüdisches Leben",
     zeit: "vor 3 Std.",
     herzen: "57",
     antw: 9,
-    reply: "Auf solche Codes musst du nicht inhaltlich antworten, weil es da nichts zu widerlegen gibt. Das Saftpäckchen steht für „Jews“, die 109 für eine Drohung und die Person mit erhobener Hand für den Hitlergruß. Mach einen Screenshot und melde den Kommentar. Schreib der Person im Video ruhig etwas Nettes, das brauchen Betroffene nämlich zuerst.",
-    replySrc: "BfV S. 19 · BSAF 2023, S. 38 f. · BSAF 2026a, S. 53 · BSAF 2024a, S. 33",
+    reply: "Auf solche Codes musst du nicht inhaltlich antworten, weil es da nichts zu widerlegen gibt. Das Saftpäckchen steht für „Jews“, und die Person mit erhobener Hand steht für den Hitlergruß. Die 109 stellt Juden so hin, als seien sie überall schädlich und deshalb zu Recht vertrieben worden. Die mitgedachte 110 ist eine Drohung. Mach einen Screenshot und melde den Kommentar. Schreib der Person im Video ruhig etwas Nettes, das brauchen Betroffene nämlich zuerst.",
+    replySrc: "BfV S. 19, 55 · BSAF 2023, S. 38 f. · BSAF 2026a, S. 53 · BSAF 2024a, S. 33",
     parts: [
       { txt: "omg die " },
       { mark: "🧃", lex: "Saftpäckchen / Juice / 🧃",
@@ -823,7 +826,7 @@ const SOURCES = [
     d: "Bildungsstätte Anne Frank, Report #RechteJugend, 2024." },
   { k: "BSAF-G", t: "Zwischen Gym und Weltverschwörung",
     d: "Bildungsstätte Anne Frank, IV. Digital-Report, 2026." },
-  { k: "BSAF-M", t: "Der Holocaust als Meme",
+  { k: "BSAF 2025", t: "Der Holocaust als Meme",
     d: "Bildungsstätte Anne Frank, Report #revisionismus40, 2025." },
   { k: "CB", t: "Affirmation of Nazis, Hitler and the Holocaust",
     d: "Chapelan, A. & Bolton, M., in Decoding antisemitism, Palgrave Macmillan, 2024, S. 353–367." },
