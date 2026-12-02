@@ -63,7 +63,11 @@ const CATEGORIES = [
     icon: "zeichen.svg" }
 ];
 
-/* Formen und Werkzeuge für die Codes-Übersicht im Kopf.
+/* Formen und Werkzeuge, ursprünglich für die Codes-Übersicht.
+   Die Übersicht ist seit dem 02.12.2026 auf Dustyns Wunsch von der Seite
+   genommen (Git-Historie). FORMS und das Feld f bleiben als Zuordnung
+   stehen, werden aber nicht mehr angezeigt. WERKZEUGE und das Feld w
+   braucht die Seite weiter für Lexikon, Scan und den Abschnitt Werkzeuge.
    Jeder Eintrag in CODES trägt seit dem 07.11.2026 zwei Felder:
    f  Hauptform nach Pfahl-Traughber (2007, S. 6–10) mit dem Label für Jugendliche
    w  Hauptwerkzeug nach BfV (2026, S. 71 f.)
@@ -72,10 +76,8 @@ const CATEGORIES = [
    Vorschlag aus der Zwei-Quellen-Notiz. f: "kontext" steht für die reinen
    Markierer, die nur „jüdisch“ sagen (Entscheidung 4). w: "offen" steht für
    Einträge, die offen sagen, was sie meinen (Entscheidung 3).
-   Einträge mit lvl: "kontext" gelten nicht als Code und zählen in der
-   Übersicht nicht mit, auch wenn sie f und w haben. app.js zählt alles
-   aus diesen Feldern, die Zahlen in index.html sind nur der Stand für
-   Besuche ohne JavaScript. */
+   Einträge mit lvl: "kontext" gelten nicht als Code und zählten in der
+   Übersicht nicht mit, auch wenn sie f und w haben. */
 const FORMS = [
   { id: "glaube",        label: "Glaube",              fach: "religiös" },
   { id: "geld",          label: "Geld",                fach: "sozial" },

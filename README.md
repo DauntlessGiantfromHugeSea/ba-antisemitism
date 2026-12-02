@@ -63,10 +63,13 @@ unter „Mehr“. Gelöscht wurde nichts.
 | Mehr | **Erzählungen** | Die sieben Kacheln mit Drill-down, der Hinweis zum Brückennarrativ. Früher Abschnitt 03 Codes. |
 | Mehr | **Werkzeuge** | Sechs Werkzeuge, vier Wirkebenen, danach drei Zahlen zur Verbreitung. |
 | Mehr | **Fragen** | Sechs typische Einwände mit Antwort. |
-| Mehr | **Übersicht** | Die Codes-Übersicht als Raster aus Formen und Werkzeugen, früher direkt unter dem Kopf. |
 
 Verschoben wurden der Scan, die Codes nach Erzählungen, die Werkzeuge mit
-Wirkebenen und Zahlen, die Fragen und die Übersicht. Der Hinweis „Das hier
+Wirkebenen und Zahlen, die Fragen und die Übersicht. Die Übersicht („72
+Einträge. Sechs Formen. Sechs Werkzeuge.“, das Raster aus Formen und
+Werkzeugen) ist am 02.12.2026 auf Wunsch von Dustyn ganz von der Seite
+genommen worden, mit Tabelle, Menüpunkt unter „Mehr“, Skript in `app.js`
+und den `mx-`/`matrix`-Stilen. Sie steht in der Git-Historie. Der Hinweis „Das hier
 ist keine vollständige Liste“ steht jetzt beim Lexikon. Die Kurzbedeutungen
 im Lexikon sind die vorhandenen Sätze aus `KURZ` oder der erste Satz der
 Erklärung, bei den vier Plakat-Codes der Plakatsatz. Sie sind nicht neu
@@ -165,8 +168,9 @@ Website das Design der fertigen Plakate. Referenz ist die Druck-PDF
   mit zweiter Quelle, die Marionette und das Geldsack-Emoji. Beide stehen
   gestrichen und mit ihrer Bedeutung aus `codes.js` direkt im Satz. Danach
   steht der Claim „Lies das Zeichen.“
-- **Infografiken statt Bilder:** Codes-Übersicht, die vier Wirkebenen, der
-  Ablauf bei „Was tun“, die drei Schritte.
+- **Infografiken statt Bilder:** die vier Wirkebenen, der Ablauf bei
+  „Was tun“, die drei Schritte. Die Codes-Übersicht ist seit dem
+  02.12.2026 weg.
 - **Kein antisemitisches Bildmaterial**, keine echten Beiträge oder
   Accounts, keine Personen, keine jüdischen Symbole als Gestaltung.
 
@@ -210,7 +214,7 @@ assets/
                 Plakate (PLAKATE), 7 Kacheln, Posts, Quiz, FAQ,
                 Wirkebenen, Zahlen, Schritte
   app.js        Lexikon mit Suche und Filter, Scan, Test, Drill-down,
-                Übersicht (zählt aus codes.js), Kopfleiste, Menü, Laufband
+                Kopfleiste, Menü, Laufband
   motion.js     Bewegung: Strich ziehen, drei Schritte, Einblenden
   vendor/       gsap-3.12.5/ mit gsap.min.js und ScrollTrigger.min.js
   icons/        Zeichen: 7 Erzählungen, 7 Werkzeuge, 4 Wirkebenen
@@ -302,10 +306,12 @@ Bildungsstätte Anne Frank haben jeweils eine zweite, unabhängige Quelle.
 Seit dem 16.11.2026 stehen im Lexikon nur noch Codes, die eine Quelle auf
 Social Media belegt. Die 50 herausgenommenen Einträge liegen mit Grund in
 assets/codes-archiv-2026-11-16.js, die Seite lädt diese Datei nicht.
-Die Codes-Übersicht zählt 72 Einträge, weil die Parole „From the river to
-the sea“ in der Stufe „Kommt auf den Kontext an“ steht und nicht als Code
-gilt. Form und Werkzeug je Eintrag folgen der Zuordnung vom 07.11.2026
-(Entwurf, Frage 5 zu Kofferwörtern und Akronymen noch offen).
+Form und Werkzeug je Eintrag folgen der Zuordnung vom 07.11.2026
+(Entwurf, Frage 5 zu Kofferwörtern und Akronymen noch offen). Auf der
+Seite erscheint seit dem 02.12.2026 nur noch das Werkzeug, weil die
+Codes-Übersicht mit den Formen entfernt ist. Sie zählte 72 Einträge, weil
+die Parole „From the river to the sea“ in der Stufe „Kommt auf den
+Kontext an“ steht und nicht als Code gilt.
 
 | Kürzel | Quelle |
 |--------|--------|

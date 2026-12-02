@@ -607,8 +607,8 @@
       });
       term.appendChild(name);
       term.appendChild(el("span", "plus", "+"));
-      /* Werkzeug des Eintrags mit seinem Zeichen, wie in der Übersicht
-         und im Abschnitt Werkzeuge (Feld w in CODES). */
+      /* Werkzeug des Eintrags mit seinem Zeichen, wie im Abschnitt
+         Werkzeuge (Feld w in CODES). */
       var tool = TOOL_BY_ID[x.w];
       if (tool) {
         var tw = el("span", "card-tool");
@@ -763,86 +763,6 @@
     });
     if (lexiQ) lexiQ.addEventListener("input", applyLexi);
     applyLexi();
-  }
-
-  /* ---------------------------------------------------------
-     CODES-ÜBERSICHT im Kopf: Formen mal Werkzeuge
-     Zählt die Felder f und w aus CODES. Seit dem 09.11.2026 zeigt jedes
-     Feld nur die Zahl. Die Codewörter stehen nur in den aufklappbaren
-     Karten im Abschnitt Codes, immer mit Bedeutung (Regel „kein Code ohne
-     Bedeutung“). Einträge der Stufe
-     „Kommt auf den Kontext an“ (lvl: "kontext") gelten nicht als Code
-     und zählen nicht mit. Die Tabelle in index.html bleibt als Stand
-     ohne JavaScript stehen und wird hier ersetzt.
-     --------------------------------------------------------- */
-  var matrixT = $(".matrix-t");
-  if (matrixT && typeof FORMS !== "undefined" && typeof WERKZEUGE !== "undefined") {
-    var mxCodes = CODES.filter(function (x) { return x.lvl !== "kontext" && x.f && x.w; });
-    var cell = {};
-    mxCodes.forEach(function (x) {
-      var k = x.f + "|" + x.w;
-      (cell[k] = cell[k] || []).push(x);
-    });
-    var colSum = WERKZEUGE.map(function () { return 0; });
-
-    var mkCell = function (tag, cls, label) {
-      var c = el(tag, cls);
-      c.setAttribute("role", tag === "th" ? "rowheader" : "cell");
-      if (tag === "th") c.setAttribute("scope", "row");
-      if (label) c.setAttribute("data-label", label);
-      return c;
-    };
-
-    var mkRow = function (f) {
-      var tr = el("tr", f.rand ? "mx-ctx" : null);
-      tr.setAttribute("role", "row");
-      var th = mkCell("th");
-      th.appendChild(document.createTextNode(f.label));
-      th.appendChild(el("small", null, f.fach));
-      tr.appendChild(th);
-      var rowSum = 0;
-      WERKZEUGE.forEach(function (w, wi) {
-        var list = cell[f.id + "|" + w.id] || [];
-        var n = list.length;
-        rowSum += n; colSum[wi] += n;
-        var td = mkCell("td", "mx-c" + (n ? "" : " mx-0") + (w.rand || f.rand ? " mx-rand" : ""), w.label);
-        td.setAttribute("data-n", String(n));
-        td.appendChild(el("span", "mx-v", String(n)));
-        tr.appendChild(td);
-      });
-      var sum = mkCell("td", "mx-sum", "Summe");
-      sum.appendChild(el("span", "mx-v", String(rowSum)));
-      tr.appendChild(sum);
-      return tr;
-    };
-
-    var mainBody = el("tbody");
-    var footBody = el("tbody", "mx-foot");
-    mainBody.setAttribute("role", "rowgroup");
-    footBody.setAttribute("role", "rowgroup");
-    FORMS.forEach(function (f) { (f.rand ? footBody : mainBody).appendChild(mkRow(f)); });
-
-    var tot = el("tr", "mx-total");
-    tot.setAttribute("role", "row");
-    var totTh = mkCell("th", null);
-    totTh.textContent = "Summe";
-    tot.appendChild(totTh);
-    WERKZEUGE.forEach(function (w, wi) {
-      var td = mkCell("td", "mx-sum" + (w.rand ? " mx-rand" : ""), w.label);
-      td.appendChild(el("span", "mx-v", String(colSum[wi])));
-      tot.appendChild(td);
-    });
-    var all = mkCell("td", "mx-sum mx-all", "Summe");
-    all.appendChild(el("span", "mx-v", String(mxCodes.length)));
-    tot.appendChild(all);
-    footBody.appendChild(tot);
-
-    /* Alte Zeilen ersetzen, der Tabellenkopf bleibt. */
-    $$("tbody", matrixT).forEach(function (b) { b.remove(); });
-    matrixT.appendChild(mainBody);
-    matrixT.appendChild(footBody);
-    var mxTotal = $("#mxTotal");
-    if (mxTotal) mxTotal.textContent = String(mxCodes.length);
   }
 
   /* ---------------------------------------------------------
