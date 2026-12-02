@@ -414,7 +414,9 @@ const KURZ = {
    CODES, seite auf den Ordner, auf den der QR-Code des Plakats zeigt.
    Das einfache Lexikon zeigt bei diesen Einträgen den Plakatsatz als
    Bedeutung und verlinkt die Plakatseite. Die Belege zu Geldsack und
-   Schlange sind noch nicht am Original geprüft (siehe README). */
+   Schlange sind am 02.12.2026 am Original geprüft, beide Plakatsätze sind
+   belegt (Bericht im Vault: „Belegprüfung Geldsack, Schlange und
+   Kurzbedeutungen (2026-12-02)“). */
 const PLAKATE = [
   { t: "Saftpäckchen / Juice / 🧃", seite: "saftpaeckchen/", emo: "🧃",
     label: "Begriffsersetzung",

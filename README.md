@@ -295,11 +295,13 @@ gilt. Form und Werkzeug je Eintrag folgen der Zuordnung vom 07.11.2026
 
 - **Adobe-Fonts-Kit:** Webprojekt anlegen und den Link eintragen (siehe
   „Adobe Fonts eintragen“). Bis dahin steht Archivo als Ersatz da.
-- **Belege Geldsack und Schlange:** Die Belege zum Geldsack (Schnabel &
-  Berendsen 2024, S. 26; Bundesverband RIAS 2026, S. 28; Lorenz 2025,
-  S. 273–274) und zur Schlange (Becker et al. 2024, S. 101; Salhi &
-  Goldhorn 2025, S. 125) sind noch nicht am Original geprüft. Sie stehen
-  so auf den Plakaten, den Plakatseiten und in `PLAKATE` in `codes.js`.
+- **Belege Geldsack und Schlange:** Am 02.12.2026 am Original geprüft.
+  Beide Plakatsätze sind belegt. Auf der Geldsack-Seite ist „typisches
+  Bild“ abgeschwächt und die Seite genauer belegt (AAS S. 11, BfV
+  S. 28 f.). Offen bleibt die Herkunftsangabe „Iran und arabische Welt“ im
+  Lexikoneintrag Schlange (belegt durch bpb, aber im fachlichen Abgleich
+  vom 25.10.2026 als Risiko markiert). Bericht im Vault: „Belegprüfung
+  Geldsack, Schlange und Kurzbedeutungen (2026-12-02)“.
 - **QR-Codes:** Die vier Adressen oben in die QR-Codes der Plakate
   übernehmen und nach dem Veröffentlichen einmal mit dem Handy prüfen.
 - **Kurzbedeutungen im Lexikon:** Einige Sätze aus `KURZ` sind für 14- bis
