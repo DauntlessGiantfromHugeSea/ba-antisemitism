@@ -542,7 +542,7 @@ const POSTS = [
     zeit: "vor 2 Tagen",
     herzen: "8.412",
     antw: 316,
-    reply: "Hier kommt eine Verschwörungserzählung als Beifang zum Fitness-Tipp. „Ich stell ja nur Fragen“ ist dabei ein bekannter Trick, weil die Frage den Verdacht schon mitliefert. Geldsäcke und der Name Rothschild zeigen dann, wer angeblich hinter allem steckt, nämlich Jüdinnen und Juden. Den Account überzeugst du wahrscheinlich nicht, die anderen unter dem Video lesen deine Antwort aber mit. Du musst aber nicht antworten, denn Melden und Blockieren reicht auch.",
+    reply: "Hier kommt eine Verschwörungserzählung als Beifang zum Fitness-Tipp. „Ich stell ja nur Fragen“ ist dabei ein bekannter Trick, weil die Frage den Verdacht schon mitliefert. Geldsäcke und der Name Rothschild zeigen dann, wer angeblich hinter allem steckt, nämlich Jüdinnen und Juden. Den Account überzeugst du wahrscheinlich nicht, die anderen unter dem Video lesen deine Antwort aber mit. Du musst trotzdem nicht antworten, denn Melden und Blockieren reicht auch.",
     replySrc: "BSAF 2026a, S. 14 · BSAF 2025, S. 12 · Schnabel & Berendsen 2024, S. 26 f. · BSAF 2023, S. 38 f.",
     parts: [
       { txt: "tag 47 ohne zucker 💪 mal ehrlich, wer verdient eigentlich an eurem fast food? 🤔 schaut mal nach, wem die großen konzerne gehören " },
@@ -634,7 +634,7 @@ const POSTS = [
     zeit: "vor 3 Std.",
     herzen: "57",
     antw: 9,
-    reply: "Auf solche Codes musst du nicht inhaltlich antworten, weil es da nichts zu widerlegen gibt. Das Saftpäckchen steht für „Jews“, und die Person mit erhobener Hand steht für den Hitlergruß. Die 109 stellt Juden so hin, als seien sie überall schädlich und deshalb zu Recht vertrieben worden. Die mitgedachte 110 ist eine Drohung. Du musst nicht antworten, denn Melden und Blockieren reicht auch. Mach vorher einen Screenshot. Schreib der Person im Video ruhig etwas Nettes, das brauchen Betroffene nämlich zuerst.",
+    reply: "Auf solche Codes musst du nicht inhaltlich antworten, weil es da nichts zu widerlegen gibt. Das Saftpäckchen steht hier für „Jews“, und die Person mit erhobener Hand steht hier für den Hitlergruß. Die 109 stellt Juden so hin, als seien sie überall schädlich und deshalb zu Recht vertrieben worden. Die mitgedachte 110 ist eine Drohung. Mach einen Screenshot, dann reicht es, den Kommentar zu melden und den Account zu blockieren. Schreib der Person im Video ruhig etwas Nettes, das brauchen Betroffene nämlich zuerst.",
     replySrc: "BfV S. 19, 55 · BSAF 2023, S. 38 f. · BSAF 2026a, S. 53 · BSAF 2024a, S. 33",
     parts: [
       { txt: "omg die " },
@@ -662,7 +662,7 @@ const FAQ = [
 
   { q: "Ist Antisemitismus nicht vor allem ein Problem von rechts?",
     a: "Nein. Antisemitismus verbindet Gruppen, die sonst wenig teilen: Rechtsextreme, Verschwörungsgläubige, Islamisten und Teile der linken Szene. Er reicht vom Rand bis in die Mitte. Antisemitismus, der die Erinnerung an den Holocaust abwehrt, gibt es links wie rechts.",
-    src: "BfV S. 15–17 · Leipziger Autoritarismus-Studie 2024" },
+    src: "BfV S. 15–17 · BfV, Lagebild Antisemitismus 2022/23, S. 7, 55, 101 · Leipziger Autoritarismus-Studie 2024" },
 
   { q: "Wird da nicht viel hineininterpretiert?",
     a: "Berechtigte Frage. Deshalb entscheidet nie ein einzelnes Wort. Es kommt darauf an, wo etwas steht, wer es sagt, an wen und was vorausgesetzt wird. Ein starkes Zeichen ist, wenn mehrere Codes zusammenkommen. Allein kommen sie fast nie.",
