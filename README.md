@@ -304,10 +304,10 @@ gilt. Form und Werkzeug je Eintrag folgen der Zuordnung vom 07.11.2026
   Geldsack, Schlange und Kurzbedeutungen (2026-12-02)“.
 - **QR-Codes:** Die vier Adressen oben in die QR-Codes der Plakate
   übernehmen und nach dem Veröffentlichen einmal mit dem Handy prüfen.
-- **Kurzbedeutungen im Lexikon:** Einige Sätze aus `KURZ` sind für 14- bis
-  16-Jährige noch schwer (etwa „Chiffre für eine kosmopolitische Elite“).
-  Sie sind unverändert übernommen, eine Vereinfachung braucht Dustyns
-  Prüfung, damit die Bedeutung nicht verfälscht wird.
+- **Kurzbedeutungen im Lexikon:** Am 02.12.2026 für die 9. Klasse
+  vereinfacht, 31 Einträge in `KURZ` und 24 neue in `KURZ_LEXIKON` (nur
+  Lexikon, damit das Laufband gleich bleibt). Die Liste alt → neu steht im
+  Bericht im Vault und braucht noch Dustyns Durchsicht.
 - **Push und Merge** des Branches macht Dustyn.
 
 ## Grenzen

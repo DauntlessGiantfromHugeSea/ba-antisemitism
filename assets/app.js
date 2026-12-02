@@ -540,7 +540,7 @@
       /* Seit dem 21.11.2026 steht jeder Code schon in der geschlossenen Karte
          mit einem Satz Einordnung: die Kurzbedeutung aus KURZ oder der erste
          Satz der Erklärung. Die ganze Erklärung klappt darunter auf. */
-      var kurzSatz = (typeof KURZ !== "undefined" && KURZ[x.t]) || (x.d.match(/^.*?[^\d\s][.!?](?=\s+[A-ZÄÖÜ„"(]|$)/) || [x.d])[0];
+      var kurzSatz = (typeof KURZ !== "undefined" && KURZ[x.t]) || (typeof KURZ_LEXIKON !== "undefined" && KURZ_LEXIKON[x.t]) || (x.d.match(/^.*?[^\d\s][.!?](?=\s+[A-ZÄÖÜ„"(]|$)/) || [x.d])[0];
       b.appendChild(el("p", "kurz", kurzSatz));
       b.appendChild(el("div", "def", x.d));
       b.appendChild(el("div", "cat", "Quelle: " + x.src + KONTEXT));
@@ -597,7 +597,10 @@
       var pk = PLAKAT_BY_T[x.t];
       var art = artOf(x);
       var tool = TOOL_BY_ID[x.w];
-      var kurz = pk ? pk.satz : ((typeof KURZ !== "undefined" && KURZ[x.t]) || firstSentence(x.d));
+      /* 02.12.2026: Einträge ohne KURZ nehmen die einfache Fassung aus
+         KURZ_LEXIKON, erst danach den ersten Satz der Erklärung. */
+      var kurz = pk ? pk.satz : ((typeof KURZ !== "undefined" && KURZ[x.t]) ||
+        (typeof KURZ_LEXIKON !== "undefined" && KURZ_LEXIKON[x.t]) || firstSentence(x.d));
 
       var li = el("li", "lx" + (x.lvl === "kontext" ? " is-kontext" : ""));
       var top = el("p", "lx-tool");

@@ -359,54 +359,91 @@ const CODES = [
    ohne die Kontextstufe.
    16.11.2026: Kurzbedeutungen der herausgenommenen Einträge liegen in
    codes-archiv-2026-11-16.js, die neuen Einträge haben eine Kurzbedeutung
-   nach derselben Regel, umbenannte Einträge ihren neuen Schlüssel. */
+   nach derselben Regel, umbenannte Einträge ihren neuen Schlüssel.
+   02.12.2026: Schwere Kurzbedeutungen für 14-Jährige vereinfacht (kurze
+   Sätze, Fremdwörter ersetzt oder erklärt). Sie sind damit nicht mehr
+   wörtlich aus d, sagen aber dasselbe. Liste alt → neu im Vault:
+   „Belegprüfung Geldsack, Schlange und Kurzbedeutungen (2026-12-02)“. */
 const KURZ = {
-  "Hochfinanz": "Steht für eine angebliche „jüdische Weltfinanzkontrolle“.",
-  "Globalisten": "Chiffre für eine „kosmopolitische Elite“ ohne Bindung an Vaterland, Kultur oder Tradition.",
-  "Ostküste": "Verweis auf den angeblich jüdisch kontrollierten Finanzstandort New York.",
-  "Wall Street": "Synonym für ein „wurzelloses“, internationales „Finanzjudentum“.",
-  "Rothschild": "Bankiersfamilie des 18./19. Jh. als Chiffre für eine geheime „jüdische Elite“, die Kriege, Krisen und Katastrophen orchestriere.",
-  "Rockefeller": "Solche Personalisierungen markieren „das Judentum“ als globale Finanzelite.",
-  "Schekel": "Israelische Währung als Code für „jüdisches“ Geld.",
+  "Hochfinanz": "Steht für die Behauptung, Juden würden das Geld der ganzen Welt kontrollieren.",
+  "Globalisten": "Meint eine angebliche Elite ohne Bindung an Heimat und Kultur, die die einzelnen Staaten schwächen wolle.",
+  "Ostküste": "Meint New York als Ort der großen Banken und behauptet, Juden würden ihn kontrollieren.",
+  "Wall Street": "Das Finanzviertel von New York steht hier für eine angeblich heimatlose, jüdische Geldmacht in aller Welt.",
+  "Rothschild": "Der Name einer Bankiersfamilie aus dem 18. und 19. Jahrhundert steht für eine geheime „jüdische Elite“. Sie lenke angeblich Kriege, Krisen und Katastrophen.",
+  "Rockefeller": "Die Familie ist nicht jüdisch, wird aber mit den Rothschilds gleichgesetzt. So soll ihr Name für eine angebliche jüdische Geldmacht in der Welt stehen.",
+  "Schekel": "So heißt das Geld in Israel. Als Code steht es für „jüdisches“ Geld.",
   "Geldsack- und Geldbündel-Emojis": "Spielen auf die alte Lüge an, Juden seien besonders gierig und reich.",
-  "Puppenspieler / Marionette": "Politische Akteure seien nur willenlose Werkzeuge eines „jüdischen Willens“.",
+  "Puppenspieler / Marionette": "Behauptet, alle in der Politik seien nur Marionetten. Sie folgten einem „jüdischen Willen“.",
   "Strippenzieher / Drahtzieher": "„Der Jude“ ziehe im Verborgenen die Fäden und lenke so das Weltgeschehen.",
-  "Great Reset": "Umgedeutet zum Plan einer „Elite“ zur Versklavung oder Vernichtung der Menschheit.",
-  "New World Order (NWO)": "Sammelbegriff für eine drohende „totalitäre Weltregierung“, hinter der „jüdische Strippenzieher“ stünden.",
+  "Great Reset": "So nannte das Weltwirtschaftsforum einen Plan für die Zeit nach Corona. Umgedeutet wird daraus der Plan einer „Elite“, die Menschheit zu versklaven oder zu vernichten.",
+  "New World Order (NWO)": "Warnt vor einer angeblichen Weltregierung, die alles bestimmen will. Dahinter stünden „jüdische Strippenzieher“.",
   "„Israel kontrolliert die Medien“": "Behauptet, Israel oder „die Zionisten“ steuerten heimlich Medien, Wirtschaft und Regierungen der Welt.",
   "„Inside-Job“ / „falsche Flagge“": "Behauptet, Israel habe den Angriff vom 7. Oktober selbst inszeniert.",
-  "„Goy“ / „guter Goy“": "Ein „guter Goy“ sei, wer sich von Juden lenken und täuschen lässt.",
-  "Adrenochrom": "Die Ritualmordlegende in modernem Gewand.",
-  "Das allsehende Auge": "Erzeugt das Gefühl totaler Überwachung durch eine unsichtbare Macht.",
-  "Pest / Geschwür / Krebs": "Krankheitsmetaphern markieren jüdisches Leben als tödliche Gefahr im „Volkskörper“.",
-  "Virus / Bazillus / #Covid1948": "Israel als Virus dargestellt, unter Bezug auf das Gründungsjahr 1948.",
-  "Krake": "Einer der verbreitetsten Codes der Bildpropaganda: Tentakel umschlingen den Globus.",
-  "Ratte / 🐀": "Jüdinnen und Juden als Krankheitsüberträger und ekelerregende Schädlinge.",
-  "Parasiten / Flöhe / Ungeziefer": "Markiert jüdisches Leben als biologische Gefahr.",
+  "„Goy“ / „guter Goy“": "„Goy“ ist das jiddische Wort für Nichtjuden. Ein „guter Goy“ sei, wer sich von Juden lenken und täuschen lässt.",
+  "Adrenochrom": "Gemeint ist eine erfundene Droge, die jung halten soll. Sie werde angeblich aus dem Blut gequälter Kinder gewonnen. Das ist die alte Ritualmordlegende in neuer Form.",
+  "Das allsehende Auge": "Das Auge ist ein Zeichen für Geheimbünde. Es soll das Gefühl geben, eine unsichtbare Macht beobachte alles.",
+  "Pest / Geschwür / Krebs": "Vergleicht Jüdinnen und Juden mit einer Krankheit. Sie sollen als tödliche Gefahr für das eigene Volk erscheinen.",
+  "Virus / Bazillus / #Covid1948": "Stellt Israel als Virus dar. Die 1948 steht für das Jahr, in dem Israel gegründet wurde.",
+  "Krake": "Die Krake ist eines der häufigsten Hetzbilder. Ihre Fangarme umschlingen die ganze Erde.",
+  "Ratte / 🐀": "Stellt Jüdinnen und Juden als ekelhafte Schädlinge dar, die Krankheiten übertragen.",
+  "Parasiten / Flöhe / Ungeziefer": "Stellt Juden als Schmarotzer dar, die von anderen Völkern leben und ihnen schaden.",
   "Kakerlake / 🪳": "Steht in Kommentaren statt des Wortes Juden.",
   "Vampir / 🧛": "Ruft das antisemitische Bild vom „Blutsauger“ auf, der von anderen lebt.",
-  "Schuldkult": "Diffamiert das Gedenken an die NS-Verbrechen als aufgezwungen und übertrieben.",
-  "Schlussstrich": "Forderung, die Auseinandersetzung mit der NS-Vergangenheit zu beenden.",
-  "Holocaust-Religion": "Rahmt die Erinnerungskultur als dogmatischen, faktenfreien Glauben.",
-  "Psychologischer Völkermord": "Erklärt das Erinnern zum eigentlichen Verbrechen, an „den Deutschen“.",
-  "Muh 6 Gorillion": "Verhöhnung der rund sechs Millionen Ermordeten.",
+  "Schuldkult": "Macht das Erinnern an die Verbrechen der Nazis schlecht. Es sei aufgezwungen und übertrieben.",
+  "Schlussstrich": "Fordert, dass man aufhört, sich mit der Zeit der Nazis zu beschäftigen.",
+  "Holocaust-Religion": "Stellt das Erinnern an den Holocaust als Glauben ohne Fakten dar, den niemand hinterfragen dürfe.",
+  "Psychologischer Völkermord": "Behauptet, das Erinnern sei das eigentliche Verbrechen, begangen an „den Deutschen“. So werden Täter zu Opfern gemacht.",
+  "Muh 6 Gorillion": "Verhöhnt die rund sechs Millionen Ermordeten. Die absichtlich falsche Schreibweise soll die Zahl lächerlich machen.",
   "271k / 271.000 / 271": "Behauptet, in den Konzentrations- und Vernichtungslagern seien „nur“ 271.000 Menschen gestorben.",
-  "ZOG / ZORG / JOG": "Westliche Regierungen seien Marionetten einer zionistischen bzw. jüdischen Besatzung.",
-  "IsraHell": "Dämonisiert den Staat als Ort des „absolut Bösen“.",
-  "Rotes Dreieck": "Seit Ende 2023 in HAMAS-Propaganda als Zielmarkierung verwendet.",
-  "Kindermörder Israel": "Aktualisiert die Ritualmordlegende: Israel vergieße das Blut palästinensischer Kinder mit Absicht.",
+  "ZOG / ZORG / JOG": "Die Abkürzungen stehen für eine „zionistisch“ oder „jüdisch besetzte Regierung“. Sie behaupten, westliche Regierungen seien Marionetten von Juden.",
+  "IsraHell": "Verbindet Israel mit „Hell“, dem englischen Wort für Hölle. So wird der Staat als das absolut Böse dargestellt.",
+  "Rotes Dreieck": "Die Hamas markiert damit seit Ende 2023 in ihrer Propaganda, wen sie angreifen will.",
+  "Kindermörder Israel": "Überträgt die alte Ritualmordlegende auf Israel. Israel töte palästinensische Kinder mit Absicht.",
   "Organraub-Vorwurf": "Behauptet, Israel habe es auf die Organe palästinensischer Kinder abgesehen.",
-  "Zionazis": "Gleichsetzung israelischer Politik mit dem Nationalsozialismus.",
+  "Zionazis": "Setzt die Politik Israels mit der Politik der Nazis gleich.",
   "(((Echo)))": "Dreifache Klammern markieren Personen, Firmen, Organisationen oder Gruppen als „jüdisch“, ohne es auszusprechen.",
-  "Saftpäckchen / Juice / 🧃": "Phonetische Nähe zu „Jews“.",
-  "109 / 110": "Behauptet, Jüdinnen und Juden seien aus 109 Ländern vertrieben worden. Die 110 ist eine offene Aufforderung, das aktuelle Wohnland folgen zu lassen.",
+  "Saftpäckchen / Juice / 🧃": "„Juice“ klingt fast wie „Jews“, das englische Wort für Juden.",
+  "109 / 110": "Behauptet, Jüdinnen und Juden seien aus 109 Ländern vertrieben worden. Die 110 fordert offen, sie auch aus dem Land zu vertreiben, in dem sie heute leben.",
   "88": "Steht für „Heil Hitler“, weil H der achte Buchstabe des Alphabets ist.",
   "„der Maler“ / „Austrian Painter“": "Deckname für Adolf Hitler, nach seiner frühen Tätigkeit als Maler.",
   "Person mit erhobener Hand / 🙋": "Die Person, die den rechten Arm hebt, steht in Kommentaren für den Hitlergruß.",
   "Seife / 🧼": "Verhöhnt die Ermordeten des Holocaust.",
   "Feuer / 🔥": "Unter Beiträgen zu Jüdinnen und Juden steht das Feuer für die Lager des Holocaust und ihre Öfen.",
   "Israelfahne neben Ratte oder Schwein": "Die Fahne steht in solchen Kommentaren für Jüdinnen und Juden, das Tier daneben wertet sie ab.",
-  "Hakennase / 👃 / 🤥": "Macht zugeschriebene Minderwertigkeit körperlich sichtbar."
+  "Hakennase / 👃 / 🤥": "Eine große, krumme Nase in Hetzbildern soll Juden als minderwertig zeigen."
+};
+
+/* Einfache Kurzbedeutungen nur für das Lexikon (02.12.2026), für Einträge
+   ohne Eintrag in KURZ. Bisher stand dort der erste Satz aus d. Sie sind
+   für die 9. Klasse vereinfacht, die Bedeutung bleibt wie in d, es gibt
+   keine neue Aussage. Sie stehen bewusst nicht in KURZ, damit das Laufband
+   dieselben Codes zeigt wie bisher. Liste alt → neu im Vault: „Belegprüfung
+   Geldsack, Schlange und Kurzbedeutungen (2026-12-02)“. */
+const KURZ_LEXIKON = {
+  "BlackRock": "Der Name einer großen Firma, die Geld anlegt, wird als Code benutzt. Er steht dann für die Behauptung, Juden würden das Geld der Welt kontrollieren.",
+  "Geldjude / Wucherer": "Das Hetzbild zeigt Juden als gierige Ausbeuter. Dazu gehören Geldsäcke, Dollarzeichen und ein dicker Mann neben dünnen, ausgebeuteten Menschen.",
+  "Großer Austausch / Umvolkung": "Behauptet, eine Elite wolle die weiße Bevölkerung durch Einwanderung ersetzen. Mit der Elite sind Juden gemeint.",
+  "Illuminati": "Der Geheimbund wurde 1776 gegründet und 1785 verboten. Sein Name steht heute für eine erfundene, geheime Weltregierung.",
+  "Protokolle der Weisen von Zion": "Der gefälschte Text wurde Anfang des 20. Jahrhunderts verbreitet. Er behauptet, Juden hätten einen Plan, die Welt zu beherrschen.",
+  "QAnon / WWG1WGA": "Die Erzählung behauptet, eine Elite bete den Teufel an und entführe, quäle und töte Kinder.",
+  "Kabale": "Das Wort kommt aus der jüdischen Mystik. Heute meint es böse „Drahtzieher“, die angeblich in großem Stil mit Kindern handeln.",
+  "Ritualmordlegende": "Der falsche Vorwurf lautet, Juden töteten christliche Kinder, um ihr Blut zu benutzen.",
+  "Okkulte Kinderopfer": "Steht für die Behauptung, „jüdische Kreise“ quälten und töteten nichtjüdische Kinder bei Ritualen für den Teufel.",
+  "Satan / Teufel / kleiner Satan / 😈": "Setzt Jüdinnen und Juden mit dem Teufel gleich. Dieses Bild kommt aus dem Christentum.",
+  "Spinne": "Das Netz der Spinne steht für Kontrolle. Ihr Blick voller Begierde soll Juden außerdem als sexuelle Bedrohung zeigen.",
+  "Schwein / Judensau / 🐷": "Verhöhnt Juden mit einem Tier, das sie nach ihren religiösen Regeln nicht essen dürfen.",
+  "Hund": "Stellt Juden als minderwertig dar. Das Bild hat besonders im arabischen Raum eine lange Geschichte und wurde bei Angriffen auf Juden in Palästina in den 1920er- und 1930er-Jahren benutzt.",
+  "Gharqad-Baum": "Der Baum kommt aus einer religiösen Erzählung über das Ende der Welt. Dort heißt er „Baum der Juden“, weil er sie dann schütze.",
+  "Umerziehung": "Das Wort soll an Gehirnwäsche erinnern. Es behauptet, die Deutschen würden bis heute manipuliert, damit ihr „natürliches“ Gefühl für die eigene Nation verschwindet.",
+  "Holohoax / 6-Millionen-Lüge / Auschwitzlüge": "Behauptet offen, den Holocaust habe es nicht gegeben.",
+  "„Auschwitz = Gaza“": "Setzt Israel mit den Nazis und Gaza mit dem Vernichtungslager Auschwitz gleich.",
+  "Zionisten / ZiOS": "Wird abwertend als Ersatzwort für „die Israelis“ oder „die Juden“ benutzt.",
+  "Apartheidstaat / Unrechtsstaat": "Behauptet, Israel sei grundsätzlich kein Rechtsstaat und keine Demokratie. Der Begriff allein ist noch kein Antisemitismus, entscheidend ist der Zusammenhang.",
+  "Krebsgeschwür (auf Israel bezogen)": "Islamistische Regierungen und Gruppen nennen Israel so. Gemeint ist, der Staat müsse wie ein Geschwür „entfernt“ werden.",
+  "From the river to the sea": "Viele Fachstellen lesen die Parole so, dass es Israel nicht mehr geben soll. Deutsche Gerichte haben sie teils als strafbar bewertet.",
+  "Stop doing what Hitler did to you": "Unterstellt Jüdinnen und Juden, sie hätten aus dem Holocaust nichts gelernt und täten heute dasselbe. So werden Opfer zu Tätern gemacht.",
+  "6MWE": "Kurz für „6 Million Wasn't Enough“, also „6 Millionen waren nicht genug“. Das verhöhnt die Opfer des Holocaust und fordert offen einen neuen Völkermord.",
+  "Davidstern als Feindmarkierung": "Der Stern wird auf Hüte, Stirnen, Flaggen oder Logos gesetzt. So soll er zeigen, wer angeblich wirklich hinter einem politischen Ereignis steckt."
 };
 
 /* Die vier Plakate (01.12.2026). Label und Satz stehen wörtlich wie auf
