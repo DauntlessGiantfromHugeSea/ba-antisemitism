@@ -59,7 +59,7 @@ unter „Mehr“. Gelöscht wurde nichts.
 | 03 | **Test** | Acht Aussagen, drei Antwortoptionen. |
 | 04 | **Was tun** | Fünf Handlungsschritte als Ablaufgrafik. |
 | 05 | **Melden** | BfV-Hinweistelefon und RIAS-Meldestelle. |
-| Mehr | **Scan** | Vier konstruierte Posts im Karussell mit 19 Codes. |
+| Mehr | **Scan** | Vier ausgedachte Posts im TikTok-Stil im Karussell mit 14 Codes (seit 02.12.2026, vorher 19). |
 | Mehr | **Erzählungen** | Die sieben Kacheln mit Drill-down, der Hinweis zum Brückennarrativ. Früher Abschnitt 03 Codes. |
 | Mehr | **Werkzeuge** | Sechs Werkzeuge, vier Wirkebenen, danach drei Zahlen zur Verbreitung. |
 | Mehr | **Fragen** | Sechs typische Einwände mit Antwort. |
@@ -73,6 +73,41 @@ Erklärung, bei den vier Plakat-Codes der Plakatsatz. Sie sind nicht neu
 geschrieben.
 
 **Jede Aussage trägt eine Quellenangabe.**
+
+### Scan: Beispielposts im TikTok-Stil (seit 02.12.2026)
+
+Dustyn wollte Beiträge, „die näher an der Realität dran sind, also eher so
+Richtung TikTok“. Die vier Posts sind deshalb jetzt eine Bildunterschrift
+und drei Kommentare, klein geschrieben, mit Emojis, Hashtags, Uhrzeit und
+Herzen, und über jedem Post steht eine Kontextzeile, wo er zu finden wäre.
+Sie bleiben ausgedacht, und das steht auch an jedem Post. Text, Handle,
+Uhrzeit und Herzen sind erfunden, es gibt kein echtes Vorbild und keinen
+Satz, der wörtlich aus einem Report stammt. Ein Logo, einen Markennamen
+oder eine nachgebaute App gibt es nicht, die Karte bleibt die Karte aus
+dem Plakatdesign.
+
+Form und Sprache sind aus den Mustern abgeleitet, die die Bildungsstätte
+Anne Frank beschreibt. Jeder Code steht im Lexikon, und der Scan holt
+Werkzeug und Bedeutung direkt aus dem Lexikoneintrag (Feld `lex` in
+`POSTS`). Aus der Sprechblase führt ein Link zur passenden Lexikonkarte.
+Die vier Muster sind dieselben wie vorher, nur das rote Dreieck und
+„Apartheidstaat“ sind nicht mehr dabei, weil die BSAF-Reports sie nicht
+beschreiben und „Apartheidstaat“ allein noch kein Code ist.
+
+| Nr. | Form und Muster | Abgeleitet aus (Quelle, Seite) | Codes |
+|---|---|---|---|
+| 1 | Bildunterschrift zu einem Fitness-Video, Verschwörungserzählung | Ideologie als „Beifang“ von Fitness und Ernährung, eine jüdisch markierte Elite mache die Leute mit Essen krank (BSAF 2026a, S. 14, 36); „offene Fragen“ nach dem „Just Asking Questions“-Prinzip (BSAF 2025, S. 12); Geldsack-Emojis und Rothschild in Kommentaren (Schnabel & Berendsen 2024, S. 26, 27); „Marionetten“ (ebd., S. 29); Hashtags als Träger (BSAF 2026a, S. 28, 33) | 💰💰, marionetten, #greatreset, #rothschild |
+| 2 | Kommentar unter dem Video einer KZ-Gedenkstätte, Schuldabwehr | „271K“ besonders häufig unter Gedenkstätten-Accounts, Streit bringt Reichweite (BSAF 2025, S. 10 f.); „Schuldkult“ im Netz (BSAF 2025, S. 6, 17); Leugnung mit Tränenlach-Emojis (BSAF 2025, S. 35); „war ja nur witzig gemeint“ (BSAF 2023, S. 29 f.) | schuldkult, schlussstrich, 271k |
+| 3 | Kommentar unter einem Nachrichtenvideo zum Nahostkonflikt, israelbezogen | Formel „nichts gegen Juden, nur gegen Zionist*innen“ (BSAF 2026a, S. 50 f.); „Zios“ und „Israhell“ als Slang (BSAF 2026a, S. 25, 62); Kommentare spitzen das Video zu (BSAF 2026a, S. 20); unterstellte Kontrolle der Medien (Schnabel & Berendsen 2024, S. 15, 29); #KindermoerderIsrael (ebd., S. 14 f.) | zios, „die bestimmen doch eh, was in den news läuft“, #israhell, #kindermörderisrael |
+| 4 | Kommentar unter dem Alltagsvideo eines jüdischen Creators, Zahlen- und Zeichencodes | Codes und Emojis unter dem Video eines jüdischen Influencers (Schnabel & Berendsen 2024, S. 26); Kommentare als „Witz“ mit Emojis gegen Wortfilter (BSAF 2023, S. 29 f.); „juice“ als Algospeak (BSAF 2026a, S. 53); 🙋 als Hitlergruß (BSAF 2024a, S. 33); abstreitbare Anspielung (BSAF 2024a, S. 40) | 🧃, 109, 🙋 |
+
+BSAF 2023 meint *Safer TikTok* (2023), die übrigen BSAF-Angaben stehen in
+der Kürzeltabelle unten (BSAF-R = 2024a, BSAF-M = 2025, BSAF-G = 2026a,
+BSAF = Schnabel & Berendsen 2024). Die Gegenreden unter den Posts stützen
+sich auf dieselben Reports, auf BSAF 2023, S. 38 f. (Gegenrede, Melden,
+Screenshots) und für zwei Sätze auf nichts-gegen-juden.de. Alle Seiten sind
+am 02.12.2026 am PDF-Text nachgelesen. Die Liste alt → neu steht im Vault:
+„Website – Neue Beispielposts im TikTok-Stil (2026-12-02)“.
 
 ## Gestaltung
 
@@ -308,6 +343,10 @@ gilt. Form und Werkzeug je Eintrag folgen der Zuordnung vom 07.11.2026
   vereinfacht, 31 Einträge in `KURZ` und 24 neue in `KURZ_LEXIKON` (nur
   Lexikon, damit das Laufband gleich bleibt). Die Liste alt → neu steht im
   Bericht im Vault und braucht noch Dustyns Durchsicht.
+- **Beispielposts im TikTok-Stil (02.12.2026):** Die vier erfundenen Handles
+  (@zuckerfrei.und.wach, @gestern.war.gestern_08, @ehrlich.gesagt.99,
+  @nix.ernst.gemeint) sind nicht gegen echte Accounts geprüft. Vor dem
+  Merge einmal suchen, ob es sie gibt, und sonst umbenennen.
 - **Push und Merge** des Branches macht Dustyn.
 
 ## Grenzen
