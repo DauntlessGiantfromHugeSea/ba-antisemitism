@@ -44,36 +44,53 @@ Einträgen in `assets/codes.js` abgeleitet, es gibt keine neuen Belege.
 Label, Satz und Belege der Plakate stehen zusätzlich in `PLAKATE` in
 `assets/codes.js`.
 
-## Aufbau der Startseite (seit 01.12.2026)
+## Aufbau der Startseite (seit 02.12.2026)
 
-Die Startseite ist einfacher geworden. Oben stehen die vier Plakat-Codes
-als Einstieg, dann folgt der Hauptteil, die ausführlichen Teile stehen
-unter „Mehr“. Gelöscht wurde nichts.
+Am 02.12.2026 ist die Startseite ruhiger geworden, weil sie zu voll und an
+zu vielen Stellen Lexikon war. Die Abschnitte stehen jetzt in einer klaren
+Reihenfolge, die Navigation im Kopf folgt ihr. Gelöscht wurde kein Inhalt,
+nur das Laufband ist ganz weg.
 
-| # | Abschnitt | Was passiert |
-|---|-----------|--------------|
-| Start | **Kopf** | Schlagzeile „HASS SAGT NICHT MEHR, WIE ER HEISST.“, Einstiegssatz mit zwei gestrichenen Codes, „Lies das Zeichen.“, Zahl der Einträge. |
-| Start | **Die vier Plakate** | Vier Kacheln mit gestrichenem Emoji, Label und Satz, jede führt auf ihre Plakatseite. Danach das Laufband. |
-| 01 | **So geht’s** | Drei Schritte, wie ein Code funktioniert, jeder mit Quelle. |
-| 02 | **Lexikon** | Einfaches Lexikon: alle 73 Einträge als Karten mit Werkzeug, einem Satz Bedeutung, Erklärung und Quelle zum Aufklappen. Suche und Filter nach Art (Emoji, Wort, Zahl, Zeichen). Zuerst stehen zwölf Karten da, die Plakat-Codes vorn. |
-| 03 | **Test** | Acht Aussagen, drei Antwortoptionen. |
-| 04 | **Was tun** | Fünf Handlungsschritte als Ablaufgrafik. |
-| 05 | **Melden** | BfV-Hinweistelefon und RIAS-Meldestelle. |
-| Mehr | **Scan** | Vier ausgedachte Posts im TikTok-Stil im Karussell mit 14 Codes (seit 02.12.2026, vorher 19). |
-| Mehr | **Erzählungen** | Die sieben Kacheln mit Drill-down, der Hinweis zum Brückennarrativ. Früher Abschnitt 03 Codes. |
-| Mehr | **Werkzeuge** | Sechs Werkzeuge, vier Wirkebenen, danach drei Zahlen zur Verbreitung. |
-| Mehr | **Fragen** | Sechs typische Einwände mit Antwort. |
+| # | Abschnitt | Anker | Was passiert |
+|---|-----------|-------|--------------|
+| Start | **Kopf** | `#top` | Schlagzeile „HASS SAGT NICHT MEHR, WIE ER HEISST.“, Einstiegssatz mit zwei gestrichenen Codes, „Lies das Zeichen.“, zwei Knöpfe. Die große Zahl 73 steht nicht mehr im Kopf, der Satz dazu steht klein im Lexikon. |
+| Start | **Die vier Plakate** | `#plakate` | Vier Kacheln mit gestrichenem Emoji, Label und Satz, jede führt auf ihre Plakatseite. |
+| 01 | **So geht’s** | `#so` | Drei Schritte, wie ein Code funktioniert, jeder mit Quelle. |
+| 02 | **Scan** | `#scan` | Vier ausgedachte Posts im TikTok-Stil im Karussell mit 14 Codes. Aus jeder Sprechblase führt „Im Lexikon: …“ zur passenden Karte. |
+| 03 | **Lexikon** | `#lexikon` | Ein Bereich aus Lexikon und Erzählungen (siehe unten). |
+| 04 | **Und jetzt?** | `#tun`, `#melden` | Fünf Handlungsschritte als Ablaufgrafik, direkt darunter Melden mit BfV-Hinweistelefon und RIAS-Meldestelle. |
+| + | **Mehr wissen** | `#mehr` | Kapitelkopf, danach der Test „Code oder nicht?“ (`#test`), „Wie das funktioniert.“ mit sechs Werkzeugen und vier Wirkebenen (`#mechanik`), die drei Zahlen zur Verbreitung mit dem Hinweis „Nicht nur rechts.“ (`#zahlen`) und „Häufig gefragt.“ (`#fragen`). Die Überschriften der vier Teile sind h3. |
 
-Verschoben wurden der Scan, die Codes nach Erzählungen, die Werkzeuge mit
-Wirkebenen und Zahlen, die Fragen und die Übersicht. Die Übersicht („72
-Einträge. Sechs Formen. Sechs Werkzeuge.“, das Raster aus Formen und
-Werkzeugen) ist am 02.12.2026 auf Wunsch von Dustyn ganz von der Seite
-genommen worden, mit Tabelle, Menüpunkt unter „Mehr“, Skript in `app.js`
-und den `mx-`/`matrix`-Stilen. Sie steht in der Git-Historie. Der Hinweis „Das hier
-ist keine vollständige Liste“ steht jetzt beim Lexikon. Die Kurzbedeutungen
-im Lexikon sind die vorhandenen Sätze aus `KURZ` oder der erste Satz der
-Erklärung, bei den vier Plakat-Codes der Plakatsatz. Sie sind nicht neu
-geschrieben.
+**Lexikon und Erzählungen zusammengelegt.** Vorher gab es das Lexikon mit
+Suche und Filterleiste (Abschnitt 02) und weiter unten die sieben Kacheln der
+Erzählungen mit eigener Codeliste. Jetzt sind die Kacheln der Einstieg ins
+Lexikon. Ein Klick auf eine Kachel zeigt darunter Satz und Quelle der
+Erzählung und ihre Codes als Lexikonkarten, ein zweiter Klick oder
+„Schließen“ macht sie wieder zu. Die Suche findet über alle 73 Einträge, auch
+über die Art („Emoji“) und den Namen der Erzählung. Ohne Auswahl steht keine
+Karte da. Der Knopf „Alle 73 Einträge zeigen“ öffnet die ganze Liste, die
+Plakat-Codes vorn, danach nach dem Alphabet. Die Filterleiste nach Art ist
+weg, das Werkzeug mit Zeichen steht weiter auf jeder Karte. Die Hinweise
+„Das hier ist keine vollständige Liste“ und zum Zeichen auf den Kacheln stehen
+klein unter dem Lexikon. Der Sprung aus dem Scan öffnet die Erzählung der
+Karte, rückt die Karte unter die Kopfzeile und gibt ihr den Fokus. Die
+Plakatseiten verlinken weiter auf `../#lexikon`.
+
+**Mehr Weißraum.** Größere Abstände zwischen den Abschnitten (`--sec-y`
+5,5 bis 10 rem statt 4 bis 7,5 rem) und unter den Köpfen, kürzere Zeilen im
+Fließtext (`--measure` 54ch statt 60ch), der Hinweis zum Brückennarrativ
+steht im Zahlenband statt zwischen Kacheln und Kopf.
+
+**Entfernt am 02.12.2026:** das Laufband (`#ticker` mit Knopf, Skript und
+Stilen), die Filterleiste im Lexikon, die zweite Codeliste unter den Kacheln
+(`#drill`, Stile `.lex` und `.card`), der Linkblock „Mehr“ mitten auf der
+Seite (`.mehr-links`) und die hochzählende Zahl im Kopf. Alles steht in der
+Git-Historie. Die Übersicht („72 Einträge. Sechs Formen. Sechs Werkzeuge.“)
+ist schon seit dem Vormittag des 02.12.2026 weg.
+
+Die Kurzbedeutungen im Lexikon sind die vorhandenen Sätze aus `KURZ`,
+`KURZ_LEXIKON` oder der erste Satz der Erklärung, bei den vier Plakat-Codes
+der Plakatsatz. Sie sind nicht neu geschrieben.
 
 **Jede Aussage trägt eine Quellenangabe.**
 
@@ -213,8 +230,8 @@ assets/
                 Formen, Werkzeuge, Kurzbedeutungen (KURZ), die vier
                 Plakate (PLAKATE), 7 Kacheln, Posts, Quiz, FAQ,
                 Wirkebenen, Zahlen, Schritte
-  app.js        Lexikon mit Suche und Filter, Scan, Test, Drill-down,
-                Kopfleiste, Menü, Laufband
+  app.js        Lexikon mit Kacheln und Suche, Scan, Test, Werkzeuge,
+                Zahlen, Fragen, Kopfleiste, Menü
   motion.js     Bewegung: Strich ziehen, drei Schritte, Einblenden
   vendor/       gsap-3.12.5/ mit gsap.min.js und ScrollTrigger.min.js
   icons/        Zeichen: 7 Erzählungen, 7 Werkzeuge, 4 Wirkebenen
@@ -347,7 +364,8 @@ Kontext an“ steht und nicht als Code gilt.
   übernehmen und nach dem Veröffentlichen einmal mit dem Handy prüfen.
 - **Kurzbedeutungen im Lexikon:** Am 02.12.2026 für die 9. Klasse
   vereinfacht, 31 Einträge in `KURZ` und 24 neue in `KURZ_LEXIKON` (nur
-  Lexikon, damit das Laufband gleich bleibt). Die Liste alt → neu steht im
+  Lexikon, damit das Laufband gleich blieb; das Laufband ist seit dem
+  Umbau vom 02.12.2026 weg). Die Liste alt → neu steht im
   Bericht im Vault und braucht noch Dustyns Durchsicht.
 - **Beispielposts im TikTok-Stil (02.12.2026):** Die vier erfundenen Handles
   (@zuckerfrei.und.wach, @gestern.war.gestern_08, @ehrlich.gesagt.99,
