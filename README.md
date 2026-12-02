@@ -64,7 +64,10 @@ nur das Laufband ist ganz weg.
 **Lexikon und Erzählungen zusammengelegt.** Vorher gab es das Lexikon mit
 Suche und Filterleiste (Abschnitt 02) und weiter unten die sieben Kacheln der
 Erzählungen mit eigener Codeliste. Jetzt sind die Kacheln der Einstieg ins
-Lexikon. Ein Klick auf eine Kachel zeigt darunter Satz und Quelle der
+Lexikon. Seit dem 03.12.2026 sitzt die Suche direkt über den Kacheln und ist
+so breit wie ihr Raster, ihre Treffer erscheinen an derselben Stelle wie die
+Codes einer Kachel. Wer tippt, hebt die Kachelauswahl auf, und ein Klick auf
+eine Kachel leert die Suche. Ein Klick auf eine Kachel zeigt darunter Satz und Quelle der
 Erzählung und ihre Codes als Lexikonkarten, ein zweiter Klick oder
 „Schließen“ macht sie wieder zu. Die Suche findet über alle 73 Einträge, auch
 über die Art („Emoji“) und den Namen der Erzählung. Ohne Auswahl steht keine

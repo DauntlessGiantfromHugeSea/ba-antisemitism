@@ -14,7 +14,7 @@
      <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css">
      Dasselbe in saftpaeckchen/, ratte/, geldsack/ und schlange/index.html.
      Bis dahin zeigt die Seite Archivo als Ersatz (siehe README). -->
-<link rel="stylesheet" href="assets/styles.css?v=20261202e">
+<link rel="stylesheet" href="assets/styles.css?v=20261203s">
 <script>
   /* Scroll-Reveal nur aktivieren, wenn JS läuft — sonst bleibt alles sichtbar.
      Sicherheitsnetz: Falls app.js nicht lädt, nach 2 s alles einblenden. */
@@ -252,26 +252,33 @@
       <p class="eyebrow"><span class="secnum">03</span>Lexikon</p>
       <h2 class="d" id="lexikonTitle">Codes<br>nachschlagen.</h2>
       <p class="sub">
-        Jede Erzählung hat ihre eigenen Bilder. Wähl ein Feld und du siehst die Codes dahinter.
-        Du kannst auch direkt nach einem Wort suchen.
+        Such nach einem Code oder wähl eine Erzählung.
       </p>
       <span class="src">Quelle: BfV, Kap. 2 · Werkzeuge S. 71 f.</span>
     </div>
 
-    <div class="glyphs rv" id="glyphs" role="group" aria-label="Erzählung wählen"></div>
+    <!-- Seit dem 03.12.2026 sitzt die Suche direkt über den Kacheln und
+         ist so breit wie ihr Raster. Darunter stehen Trefferzahl und der
+         Textlink zur ganzen Liste. Treffer und Codes einer Kachel
+         erscheinen an derselben Stelle unter den Kacheln. -->
+    <div class="lexikon">
+      <div class="lexi-bar rv">
+        <label class="lexi-search">
+          <span class="sr-only">Codes im Lexikon suchen</span>
+          <input type="search" id="lexiQ" placeholder="Code suchen, zum Beispiel Ratte oder 🧃" autocomplete="off" spellcheck="false" aria-controls="lexiOut">
+        </label>
+        <div class="lexi-meta">
+          <p class="lexi-count" id="lexiCount" aria-live="polite">73 Einträge aus Fachquellen, jeder mit Beleg.</p>
+          <button type="button" class="lexi-all" id="lexiAll" aria-controls="lexiOut" aria-expanded="false" hidden>Alle Einträge zeigen</button>
+        </div>
+      </div>
 
-    <div class="lexi-bar">
-      <label class="lexi-search">
-        <span class="sr-only">Alle Einträge durchsuchen</span>
-        <input type="search" id="lexiQ" placeholder="Oder suchen, zum Beispiel Ratte" autocomplete="off" spellcheck="false" aria-controls="lexiOut">
-      </label>
-      <button type="button" class="lexi-all" id="lexiAll" aria-controls="lexiOut" aria-expanded="false" hidden>Alle Einträge zeigen</button>
-    </div>
-    <p class="lexi-count" id="lexiCount" aria-live="polite">73 Einträge aus Fachquellen, jeder mit Beleg.</p>
+      <div class="glyphs rv" id="glyphs" role="group" aria-label="Erzählung wählen"></div>
 
-    <div class="lexi-out" id="lexiOut">
-      <div class="drill-head" id="drillHead" hidden></div>
-      <ul class="lexi" id="lexi"></ul>
+      <div class="lexi-out" id="lexiOut">
+        <div class="drill-head" id="drillHead" hidden></div>
+        <ul class="lexi" id="lexi"></ul>
+      </div>
     </div>
 
     <div class="lex-notes">
@@ -501,11 +508,11 @@
   </div>
 </footer>
 
-<script src="assets/codes.js?v=20261202e"></script>
-<script src="assets/app.js?v=20261202e"></script>
+<script src="assets/codes.js?v=20261203s"></script>
+<script src="assets/app.js?v=20261203s"></script>
 <!-- GSAP 3.12.5 und ScrollTrigger lokal (GSAP Standard License, siehe README) -->
-<script src="assets/vendor/gsap-3.12.5/gsap.min.js?v=20261202e"></script>
-<script src="assets/vendor/gsap-3.12.5/ScrollTrigger.min.js?v=20261202e"></script>
-<script src="assets/motion.js?v=20261202e"></script>
+<script src="assets/vendor/gsap-3.12.5/gsap.min.js?v=20261203s"></script>
+<script src="assets/vendor/gsap-3.12.5/ScrollTrigger.min.js?v=20261203s"></script>
+<script src="assets/motion.js?v=20261203s"></script>
 </body>
 </html>

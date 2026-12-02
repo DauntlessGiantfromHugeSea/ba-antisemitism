@@ -1291,31 +1291,39 @@ mark::after { clip-path: inset(0 calc((1 - var(--draw, 1)) * 100%) 0 0); }
 /* =========================================================
    03 LEXIKON: Kacheln, Suche, Karten (seit 02.12.2026 ein Bereich)
    ========================================================= */
-.lexi-bar {
-  display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center;
-  margin: clamp(1.75rem, 3.5vw, 2.5rem) 0 .75rem;
+/* Seit dem 03.12.2026 sitzt die Suche direkt über den Kacheln, so breit
+   wie ihr Raster und mit derselben Ecke und Kontur wie eine Kachel.
+   Darunter stehen Trefferzahl und der Textlink zur ganzen Liste.
+   Suche, Kacheln und Treffer halten denselben Abstand (--lex-gap). */
+.lexikon { --lex-gap: clamp(1.25rem, 2.4vw, 1.75rem); }
+.lexi-bar { display: grid; gap: .5rem; margin-bottom: var(--lex-gap); }
+.lexi-search { display: block; }
+.lexi-search input {
+  width: 100%; font: inherit; font-size: 1.0625rem; color: var(--ink);
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+  padding: .95rem 1.05rem; -webkit-appearance: none; appearance: none;
+  transition: border-color .2s ease;
+}
+.lexi-search input:hover, .lexi-search input:focus { border-color: var(--ink); }
+.lexi-search input::placeholder { color: var(--ink-2); opacity: 1; }
+.lexi-meta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: .25rem 1.5rem;
 }
 .lexi-all {
-  font-family: var(--mono); font-size: var(--fs-label); font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase; color: var(--ink);
-  background: none; border: 0; padding: .5rem 0; cursor: pointer;
+  font-family: var(--mono); font-size: var(--fs-micro); font-weight: 500;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2);
+  background: none; border: 0; padding: .35rem 0; cursor: pointer;
   text-decoration: underline; text-decoration-color: var(--line);
-  text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+  text-decoration-thickness: 1px; text-underline-offset: 3px;
 }
-.lexi-all:hover { text-decoration-color: var(--ink); }
+.lexi-all:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .lexi-all[hidden] { display: none; }
-.lexi-search { flex: 1 1 16rem; max-width: 28rem; }
-.lexi-search input {
-  width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
-  background: var(--card); border: 1.5px solid var(--ink); border-radius: var(--pill);
-  padding: .7rem 1.1rem; -webkit-appearance: none; appearance: none;
-}
-.lexi-search input::placeholder { color: var(--ink-2); opacity: 1; }
 .lexi-count {
   font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .06em;
-  text-transform: uppercase; color: var(--ink-2); margin: 0;
+  text-transform: uppercase; color: var(--ink-2); margin: 0; padding: .35rem 0;
 }
-.lexi-out:has(.lx), .lexi-out:has(.drill-head:not([hidden])) { margin-top: clamp(2rem, 4vw, 3rem); }
+.lexi-out:has(.lx), .lexi-out:has(.drill-head:not([hidden])) { margin-top: var(--lex-gap); }
 .lexi {
   list-style: none; margin: 0; padding: 0;
   display: grid; gap: clamp(.9rem, 1.8vw, 1.25rem); grid-template-columns: 1fr; align-items: start;
