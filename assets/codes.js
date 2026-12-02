@@ -621,16 +621,24 @@ const POSTS = [
 ];
 
 /* Häufige Fragen. Kurz gehalten, jede Antwort belegt. */
+/* 03.12.2026: Auf der Startseite stehen nur die drei Fragen mit „kurz“,
+   offen und ohne Aufklappen. „kurz“ ist die lange Antwort, gekürzt, ohne
+   neue Aussage. Die übrigen drei Fragen stehen nicht mehr auf der Seite,
+   weil So geht's, Und jetzt? und Wie das funktioniert dasselbe sagen
+   (siehe README, „Gekürzt am 2026-12-03“). */
 const FAQ = [
   { q: "Darf man Israel denn nicht kritisieren?",
+    kurz: "Doch. Antisemitisch wird es, wenn man den Staat angreift, nur weil es ihn gibt, alte Feindbilder auf ihn überträgt oder „die Juden“ insgesamt verantwortlich macht.",
     a: "Doch. Das passiert ständig, auch in Israel selbst. Antisemitisch wird es, wenn man den Staat angreift, nur weil es ihn gibt, alte Feindbilder auf ihn überträgt oder „die Juden“ insgesamt verantwortlich macht. Und „man darf ja nichts sagen“ ist ein alter Satz der radikalen Rechten. Wer ihn sagt, macht sich zum Opfer eines Redeverbots, das es nicht gibt.",
     src: "Amadeu Antonio Stiftung, nichts-gegen-juden.de" },
 
   { q: "Ich habe jüdische Freunde, dann bin ich doch kein Antisemit.",
+    kurz: "Freundschaften sagen nichts darüber, was jemand denkt. Antisemitismus ist eine Ideologie und hängt nicht an einzelnen Menschen.",
     a: "Freundschaften sagen nichts darüber, was jemand denkt. Antisemitismus ist eine Ideologie und hängt nicht an einzelnen Menschen. Die Soziologin Julia Bernstein nennt den Satz eine Abwehrstrategie: Wer merkt, dass die eigene Aussage problematisch ist, schiebt vorher die jüdischen Freunde vor. So soll das Unsagbare sagbar werden.",
     src: "Julia Bernstein, zit. n. nichts-gegen-juden.de" },
 
   { q: "Ist Antisemitismus nicht vor allem ein Problem von rechts?",
+    kurz: "Nein. Antisemitismus verbindet Rechtsextreme, Verschwörungsgläubige, Islamisten, christliche Fundamentalisten und Linke und reicht vom Rand bis in die Mitte.",
     a: "Nein. Antisemitismus verbindet Gruppen, die sonst wenig teilen: Rechtsextreme, Verschwörungsgläubige, Islamisten, christliche Fundamentalisten und Linke. Er reicht vom Rand bis in die Mitte. Antisemitismus, der die Erinnerung an den Holocaust abwehrt, gibt es links wie rechts.",
     src: "BfV S. 15–17 · Leipziger Autoritarismus-Studie 2024" },
 
@@ -664,33 +672,39 @@ const MECHANIK = [
 ];
 
 /* Zahlen, die die Relevanz belegen — jede mit Herkunft. */
+/* 03.12.2026: Auf der Startseite stehen die zwei Zahlen. „kurz“ lässt die
+   Deutung weg, „aus“ nimmt den Eintrag von der Startseite (die Aussage
+   steht in der Frage „Problem von rechts?“). */
 const FACTS = [
   { n: "15,6 %",
     p: "der Menschen in Deutschland übertragen ihre Ablehnung von Israels Politik auf „die Juden“.",
     src: "Leipziger Autoritarismus-Studie 2024, zit. n. BfV S. 16" },
   { n: "22,7 %",
     p: "stimmen zu, Israels Politik in Palästina sei so schlimm wie die der Nazis im Zweiten Weltkrieg. Der Vergleich dreht Täter und Opfer um und soll von deutscher Schuld ablenken.",
+    kurz: "stimmen zu, Israels Politik in Palästina sei so schlimm wie die der Nazis im Zweiten Weltkrieg.",
     src: "Leipziger Autoritarismus-Studie 2024, zit. n. BfV S. 16" },
-  { n: "Links wie rechts",
+  { n: "Links wie rechts", aus: true,
     p: "Antisemitismus, der die Erinnerung an den Holocaust abwehrt, gibt es überall. Egal, ob sich jemand links oder rechts sieht. Das ist kein Randproblem.",
     src: "Decker/Kiess/Brähler 2024, zit. n. BfV S. 16" }
 ];
 
 /* Was man konkret tun kann. Handlungswissen, keine Appelle. */
+/* 03.12.2026: Auf der Startseite steht je Schritt nur „kurz“, ein Satz
+   aus dem Text darunter. */
 const ACTIONS = [
-  { h: "Nicht weiterleiten",
+  { h: "Nicht weiterleiten", kurz: "Screenshot statt Teilen.",
     p: "Auch nicht, um dich aufzuregen. Jeder Repost bringt Reichweite, und genau darum geht es. Screenshot statt Teilen.",
     src: "BfV, „Erhöhung der Reichweite“, S. 19" },
-  { h: "Belegen",
+  { h: "Belegen", kurz: "Screenshot mit Datum, Profilname und dem, was drumherum steht.",
     p: "Screenshot mit Datum, Profilname und dem, was drumherum steht. Ohne Kontext kann später niemand etwas damit anfangen.",
     src: "Bundesverband RIAS, report-antisemitism.de" },
-  { h: "Kontext prüfen",
+  { h: "Kontext prüfen", kurz: "Schau, wo es steht, wer es schreibt, an wen und ob mehrere Codes zusammenkommen.",
     p: "Ein einzelnes Wort beweist nichts. Schau, wo es steht, wer es schreibt, an wen und ob mehrere Codes zusammenkommen.",
     src: "BfV, „Codes erkennen und einordnen“, S. 21" },
-  { h: "Widersprechen, nicht diskutieren",
+  { h: "Widersprechen, nicht diskutieren", kurz: "Sag kurz, was du siehst.",
     p: "Sag kurz, was du siehst. Lass dich nicht in eine Diskussion ziehen. Reine Fakten helfen gegen Verschwörungserzählungen nicht.",
     src: "Amadeu Antonio Stiftung, nichts-gegen-juden.de" },
-  { h: "Hilfe holen",
+  { h: "Hilfe holen", kurz: "Sprich mit einer Lehrkraft, einer Vertrauensperson oder einer Meldestelle.",
     p: "Du musst das nicht allein regeln. Sprich mit einer Lehrkraft, einer Vertrauensperson oder einer Meldestelle. Wenn du selbst betroffen bist, kannst du dir Beratung holen.",
     src: "RIAS · BfV-Hinweistelefon" }
 ];
@@ -756,25 +770,27 @@ const QUIZ = [
   }
 ];
 
+/* 03.12.2026: Auf der Startseite steht je Werkzeug nur „kurz“, eine Zeile
+   aus dem Text darunter. Text und Beispiele bleiben hier stehen. */
 const TOOLS = [
-  { n: "Werkzeug 1", h: "Vage Anspielung",
+  { n: "Werkzeug 1", h: "Vage Anspielung", kurz: "Andeutungen, die man nur mit Vorwissen versteht.",
     p: "Andeutungen, die man nur mit Vorwissen versteht. Wörtlich ergeben sie oft keinen Sinn. Aber sie machen Stimmung und säen Verdacht.",
     codes: ["Psychologischer Völkermord", "Schuldkult"] },
-  { n: "Werkzeug 2", h: "Personalisierung",
+  { n: "Werkzeug 2", h: "Personalisierung", kurz: "Ein Name steht für die ganze Gruppe.",
     p: "Ein Name steht für die ganze Gruppe. So wirkt es, als gäbe es eine „jüdische Macht“. Ständig kommen neue Namen dazu.",
     codes: ["Rothschild", "Rockefeller"] },
   /* 16.11.2026: Beispiele auf Social-Media-Codes umgestellt (Soros, Fink
      und JDN LGN sind im Archiv). */
-  { n: "Werkzeug 3", h: "Begriffsersetzung",
+  { n: "Werkzeug 3", h: "Begriffsersetzung", kurz: "Ein belastetes Wort wird durch ein harmlos klingendes ersetzt.",
     p: "Ein belastetes Wort wird durch ein harmlos klingendes ersetzt. Der Satz wirkt unauffällig. Wer widerspricht, bekommt zu hören, er interpretiere zu viel hinein.",
     codes: ["Globalisten", "Saftpäckchen / Juice / 🧃"] },
-  { n: "Werkzeug 4", h: "Abwertendes Bild",
+  { n: "Werkzeug 4", h: "Abwertendes Bild", kurz: "Tier- und Krankheitsbilder sprechen Menschen das Menschsein ab.",
     p: "Tier- und Krankheitsbilder sprechen Menschen das Menschsein ab und machen Angst. Sie legen nahe, man müsse sie „beseitigen“.",
     codes: ["Krake", "Ratte / 🐀", "Kakerlake / 🪳"] },
-  { n: "Werkzeug 5", h: "Zahlencode",
+  { n: "Werkzeug 5", h: "Zahlencode", kurz: "Für Außenstehende bedeuten Zahlen nichts, für Eingeweihte sind sie ein Erkennungszeichen.",
     p: "Zahlen lösen erst mal keine Bilder im Kopf aus. Genau das macht sie wirksam: Für Außenstehende bedeuten sie nichts, für Eingeweihte sind sie ein Erkennungszeichen.",
     codes: ["109 / 110", "271k / 271.000 / 271", "88"] },
-  { n: "Werkzeug 6", h: "Optisches Zeichen",
+  { n: "Werkzeug 6", h: "Optisches Zeichen", kurz: "Verzerrte Körpermerkmale, veränderte Schrift oder Emojis tarnen die Botschaft.",
     p: "Verzerrte Körpermerkmale, veränderte Schrift oder Emojis. Sie tarnen die Botschaft und markieren zugleich. Gleichgesinnte erkennen sich daran.",
     codes: ["(((Echo)))", "Geldsack- und Geldbündel-Emojis", "Seife / 🧼"] }
 ];

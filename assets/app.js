@@ -788,35 +788,25 @@
     });
   }
 
-  /* Die sechs Werkzeuge der Umwegkommunikation (BfV S. 71 f.). */
+  /* Die sechs Werkzeuge der Umwegkommunikation (BfV S. 71 f.).
+     Seit dem 03.12.2026 je Werkzeug Zeichen, Name und eine Zeile („kurz“),
+     ohne Kasten. Beispiele und langer Text bleiben in TOOLS stehen, die
+     Quelle steht einmal im Kopf des Abschnitts. */
   var mechEl = $("#mech");
-  TOOLS.forEach(function (m, i) {
-    var d = el("div", "mech-item");
-    var top = el("div", "mech-top");
+  if (mechEl) TOOLS.forEach(function (m, i) {
+    var d = el("li", "tool");
     var w = typeof WERKZEUGE !== "undefined" ? WERKZEUGE[i] : null;
-    if (w && !w.rand) top.appendChild(discIco("werkzeug-" + w.id, "mech-ico"));
-    top.appendChild(el("span", "n", m.n));
-    d.appendChild(top);
-    d.appendChild(el("h4", null, m.h));
-    d.appendChild(el("p", null, m.p));
-    /* Beispiele sind Einträge aus CODES. Sie stehen gestrichen und immer
-       mit ihrer Kurzbedeutung aus KURZ, damit kein Code ohne Erklärung
-       bleibt (so auch „109 / 110“, „271k / 271.000 / 271“ und „88“ bei
-       Werkzeug 5, Stand 16.11.2026). */
-    var ex = el("ul", "ex");
-    (m.codes || []).forEach(function (t) {
-      if (typeof KURZ === "undefined" || !KURZ[t]) return;
-      var li = el("li");
-      li.appendChild(el("s", "strike", t));
-      li.appendChild(el("span", "ex-k", KURZ[t]));
-      ex.appendChild(li);
-    });
-    d.appendChild(ex);
-    d.appendChild(el("span", "src", "Quelle: BfV, S. 71 f."));
+    if (w && !w.rand) d.appendChild(discIco("werkzeug-" + w.id, "tool-ico"));
+    var txt = el("div", "tool-txt");
+    txt.appendChild(el("h4", null, m.h));
+    txt.appendChild(el("p", null, m.kurz || m.p));
+    d.appendChild(txt);
     mechEl.appendChild(d);
   });
 
-  /* Die vier Wirkebenen (BfV S. 73) als Reihe mit Zeichen. */
+  /* Die vier Wirkebenen (BfV S. 73) stehen seit dem 03.12.2026 nicht mehr
+     auf der Startseite. Der Code bleibt für den Fall, dass #levels
+     zurückkommt. */
   var levelsEl = $("#levels");
   if (levelsEl && typeof LEVELS !== "undefined") {
     LEVELS.forEach(function (l, i) {
@@ -831,47 +821,42 @@
     });
   }
 
+  /* Zahlen: seit dem 03.12.2026 nur die Einträge ohne „aus“, mit „kurz“. */
   var factsEl = $("#facts");
-  FACTS.forEach(function (f) {
+  if (factsEl) FACTS.forEach(function (f) {
+    if (f.aus) return;
     var d = el("div", "fact");
     d.appendChild(el("span", /\d/.test(f.n) ? "fig" : "fig word", f.n));
-    d.appendChild(el("p", null, f.p));
+    d.appendChild(el("p", null, f.kurz || f.p));
     d.appendChild(el("span", "src", "Quelle: " + f.src));
     factsEl.appendChild(d);
   });
 
-  /* Was tun: fünf Schritte als Ablauf (Liste mit Linie und Pfeilen). */
+  /* Was tun: fünf Schritte als Ablauf (Liste mit Linie und Pfeilen),
+     seit dem 03.12.2026 mit einer Zeile („kurz“) je Schritt. */
   var actsEl = $("#acts");
-  ACTIONS.forEach(function (a, i) {
+  if (actsEl) ACTIONS.forEach(function (a, i) {
     var d = el("li", "step");
     d.appendChild(el("span", "step-n", String(i + 1)));
     d.appendChild(el("h3", null, a.h));
-    d.appendChild(el("p", null, a.p));
+    d.appendChild(el("p", null, a.kurz || a.p));
     d.appendChild(el("span", "src", "Quelle: " + a.src));
     actsEl.appendChild(d);
   });
 
 
   /* ---------------------------------------------------------
-     Häufige Fragen — Details/Summary, kein eigenes JS nötig
+     Häufige Fragen. Seit dem 03.12.2026 offen und ohne Aufklappen,
+     nur die Fragen mit kurzer Antwort („kurz“).
      --------------------------------------------------------- */
   var faqEl = $("#faq");
   if (faqEl) {
     FAQ.forEach(function (item) {
-      var d = el("details", "faq-item");
-      var sum = el("summary");
-      sum.appendChild(el("span", "faq-q", item.q));
-      sum.appendChild(el("span", "faq-plus", "+"));
-      d.appendChild(sum);
-      var body = el("div", "faq-a");
-      body.appendChild(el("p", null, item.a));
-      body.appendChild(el("span", "src", "Quelle: " + item.src));
-      d.appendChild(body);
-      /* Immer nur eine Frage offen. */
-      d.addEventListener("toggle", function () {
-        if (!d.open) return;
-        $$(".faq-item", faqEl).forEach(function (o) { if (o !== d) o.open = false; });
-      });
+      if (!item.kurz) return;
+      var d = el("div", "faq-item");
+      d.appendChild(el("h4", "faq-q", item.q));
+      d.appendChild(el("p", "faq-a", item.kurz));
+      d.appendChild(el("span", "src", "Quelle: " + item.src));
       faqEl.appendChild(d);
     });
   }

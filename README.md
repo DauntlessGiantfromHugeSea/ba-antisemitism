@@ -53,13 +53,13 @@ nur das Laufband ist ganz weg.
 
 | # | Abschnitt | Anker | Was passiert |
 |---|-----------|-------|--------------|
-| Start | **Kopf** | `#top` | Schlagzeile „HASS SAGT NICHT MEHR, WIE ER HEISST.“, Einstiegssatz mit zwei gestrichenen Codes, „Lies das Zeichen.“, zwei Knöpfe. Die große Zahl 73 steht nicht mehr im Kopf, der Satz dazu steht klein im Lexikon. |
-| Start | **Die vier Plakate** | `#plakate` | Vier Kacheln mit gestrichenem Emoji, Label und Satz, jede führt auf ihre Plakatseite. |
-| 01 | **So geht’s** | `#so` | Drei Schritte, wie ein Code funktioniert, jeder mit Quelle. |
+| Start | **Kopf** | `#top` | Schlagzeile „HASS SAGT NICHT MEHR, WIE ER HEISST.“, ein Satz, ein Knopf „Lexikon öffnen“ (seit 03.12.2026). Den Test startet der Knopf in der Kopfleiste. |
+| Start | **Die vier Plakate** | `#plakate` | Überschrift und vier Kacheln mit gestrichenem Emoji, Label und Plakatsatz, jede führt auf ihre Plakatseite. |
+| 01 | **So geht’s** | `#so` | Drei Schritte, wie ein Code funktioniert, je eine Zeile mit Quelle. |
 | 02 | **Scan** | `#scan` | Vier ausgedachte Posts im TikTok-Stil im Karussell mit 14 Codes. Aus jeder Sprechblase führt „Im Lexikon: …“ zur passenden Karte. |
 | 03 | **Lexikon** | `#lexikon` | Ein Bereich aus Lexikon und Erzählungen (siehe unten). |
-| 04 | **Und jetzt?** | `#tun`, `#melden` | Fünf Handlungsschritte als Ablaufgrafik, direkt darunter Melden mit BfV-Hinweistelefon und RIAS-Meldestelle. |
-| + | **Mehr wissen** | `#mehr` | Kapitelkopf, danach der Test „Code oder nicht?“ (`#test`), „Wie das funktioniert.“ mit sechs Werkzeugen und vier Wirkebenen (`#mechanik`), die drei Zahlen zur Verbreitung mit dem Hinweis „Nicht nur rechts.“ (`#zahlen`) und „Häufig gefragt.“ (`#fragen`). Die Überschriften der vier Teile sind h3. |
+| 04 | **Und jetzt?** | `#tun`, `#melden` | Fünf Handlungsschritte als Ablaufgrafik, je eine Zeile mit Quelle, direkt darunter Melden mit BfV-Hinweistelefon und RIAS-Meldestelle. |
+| + | **Mehr wissen** | `#mehr` | Kapitelkopf, danach der Test „Code oder nicht?“ (`#test`), „Wie das funktioniert.“ mit den sechs Werkzeugen, je Zeichen, Name und eine Zeile (`#mechanik`), zwei Zahlen zur Verbreitung (`#zahlen`) und drei offene Fragen (`#fragen`). Die Überschriften der vier Teile sind h3. |
 
 **Lexikon und Erzählungen zusammengelegt.** Vorher gab es das Lexikon mit
 Suche und Filterleiste (Abschnitt 02) und weiter unten die sieben Kacheln der
@@ -73,9 +73,8 @@ Erzählung und ihre Codes als Lexikonkarten, ein zweiter Klick oder
 über die Art („Emoji“) und den Namen der Erzählung. Ohne Auswahl steht keine
 Karte da. Der Knopf „Alle 73 Einträge zeigen“ öffnet die ganze Liste, die
 Plakat-Codes vorn, danach nach dem Alphabet. Die Filterleiste nach Art ist
-weg, das Werkzeug mit Zeichen steht weiter auf jeder Karte. Die Hinweise
-„Das hier ist keine vollständige Liste“ und zum Zeichen auf den Kacheln stehen
-klein unter dem Lexikon. Der Sprung aus dem Scan öffnet die Erzählung der
+weg, das Werkzeug mit Zeichen steht weiter auf jeder Karte. Der Hinweis
+„Das hier ist keine vollständige Liste“ steht klein unter dem Lexikon. Der Sprung aus dem Scan öffnet die Erzählung der
 Karte, rückt die Karte unter die Kopfzeile und gibt ihr den Fokus. Die
 Plakatseiten verlinken weiter auf `../#lexikon`.
 
@@ -96,6 +95,38 @@ Die Kurzbedeutungen im Lexikon sind die vorhandenen Sätze aus `KURZ`,
 der Plakatsatz. Sie sind nicht neu geschrieben.
 
 **Jede Aussage trägt eine Quellenangabe.**
+
+### Gekürzt am 2026-12-03
+
+Die Startseite soll für Jugendliche ab 14 übersichtlich sein. Alles, was
+bleibt, ist direkt sichtbar, aufgeklappt wird nur „Erklärung und Quelle“ auf
+den Lexikonkarten. Gekürzt wurde nur durch Weglassen oder knapperes Sagen
+vorhandener, belegter Sätze. Neue Aussagen gibt es nicht. Die vollständigen
+Texte von Werkzeugen, Schritten, Zahlen und Fragen stehen weiter in
+`assets/codes.js`, die Startseite zeigt jeweils das Feld `kurz`. Die sichtbare
+Startseite hatte bei 1280 px vorher 2154 Wörter und hat jetzt 1234
+(`document.body.innerText`, mit Quellenliste im Fuß).
+
+Gestrichen oder gekürzt:
+
+- Kopf: die zwei Beispiele „Marionetten“ und Geldsack-Emoji mit Erklärung, „Wer Bescheid weiß, versteht es sofort.“ (steht bei So geht’s), „Lies das Zeichen.“ und der Knopf „Test starten“ (steht in der Kopfleiste). Aus „solche Codes“ wird „Codes“.
+- Die vier Plakate: der Einleitungstext („Diese vier Zeichen stehen auf den Plakaten der Kampagne. Tipp eins an. Dann siehst du …“).
+- So geht’s: „So funktioniert ein Code im Netz.“ und der Erklärtext unter jedem der drei Schritte. Überschrift und Quelle je Schritt bleiben.
+- Scan: „Die vier Posts sind ausgedacht.“ (steht in der Quellzeile, im Hinweis vor dem Start und im Fuß), „Sie sind aber so gebaut wie Bildunterschriften und Kommentare …“ und „Auf den ersten Blick klingt jeder nach ganz normalem Gelaber.“
+- Lexikon: „Die meisten Wörter sind für sich allein nicht antisemitisch. Es kommt auf den Zusammenhang an.“ (steht bei So geht’s und Und jetzt?) und der zweite Hinweis zum Zeichen auf den Feldern (die siebte Kachel sagt „Werkzeug, keine Erzählung“ selbst).
+- Und jetzt?: je Schritt nur noch ein Satz aus dem vorhandenen Text (`ACTIONS.kurz`), gestrichen sind „Auch nicht, um dich aufzuregen. Jeder Repost bringt Reichweite …“, „Ohne Kontext kann später niemand etwas damit anfangen.“, „Ein einzelnes Wort beweist nichts.“, „Lass dich nicht in eine Diskussion ziehen. Reine Fakten helfen …“, „Du musst das nicht allein regeln.“ und „Wenn du selbst betroffen bist, kannst du dir Beratung holen.“
+- Melden: „Schau nicht weg.“
+- Mehr wissen: „Hier testest du dich selbst, liest, wie Codes funktionieren, und findest Antworten …“.
+- Test: „Mit „Kommt auf den Kontext an“ drückst du dich nicht. Oft ist genau das richtig.“ wird zu „Oft ist „Kommt auf den Kontext an“ genau richtig.“
+- Wie das funktioniert: „Wenn du sie kennst, erkennst du auch Codes, die in keiner Liste stehen.“ (ähnlich bei So geht’s), je Werkzeug der lange Text bis auf eine Zeile (`TOOLS.kurz`), die Beispiel-Codes je Werkzeug, die Nummer „Werkzeug 1“ bis „6“, die Quelle je Karte (steht einmal im Kopf) und die vier Wirkebenen (Emotional, Kognitiv, Moralisch, Handlung, BfV S. 73).
+- Zahlen: der dritte Eintrag „Links wie rechts“ und der Hinweis „Nicht nur rechts.“ zum Brückennarrativ (dieselbe Aussage steht in der Frage „Problem von rechts?“), bei 22,7 % der Satz „Der Vergleich dreht Täter und Opfer um und soll von deutscher Schuld ablenken.“
+- Fragen: offen statt aufklappbar, nur drei Fragen mit gekürzter Antwort (`FAQ.kurz`). Gestrichen sind die Fragen „Wird da nicht viel hineininterpretiert?“ (steht bei So geht’s und Kontext prüfen), „Warum reicht es nicht, einfach Fakten zu nennen?“ und „Woran erkenne ich einen Code, der in keiner Liste steht?“ (steht bei Wie das funktioniert), dazu in den Antworten „Das passiert ständig, auch in Israel selbst.“, der Satz zu „man darf ja nichts sagen“, Julia Bernsteins Begriff „Abwehrstrategie“ mit Erklärung und „Antisemitismus, der die Erinnerung an den Holocaust abwehrt, gibt es links wie rechts.“
+- Fuß, „Zum Inhalt“: „Text und Grafiken erklären, wie Codes arbeiten.“, der Satz zu Lexikon und Plakaten mit Bedeutung, „Codes lassen sich nie mechanisch entschlüsseln. Es kommt immer auf den Kontext an.“ Der Hinweis zum Studienprojekt und die Quellenliste bleiben vollständig.
+
+Gestaltung dazu (nur `body.start`, die Plakatseiten bleiben, wie sie sind):
+`--sec-y` 7 bis 13 rem, `--head-gap` 2,75 bis 5 rem, Fließtext und Unterzeilen
+etwas größer, keine Linien mehr über den Zahlen, zwischen den Fragen und über
+dem Fußraster, die Werkzeuge ohne Kasten.
 
 ### Scan: Beispielposts im TikTok-Stil (seit 02.12.2026)
 
