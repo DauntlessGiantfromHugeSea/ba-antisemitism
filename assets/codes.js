@@ -117,7 +117,9 @@ const CODES = [
   /* ---------- GELDMACHT ---------- */
   { t: "Hochfinanz", c: "geld", f: "geld", w: "ersetzung", src: "BfV · AAS",
     d: "Steht für eine angebliche „jüdische Weltfinanzkontrolle“ und zeichnet das Bild eines geheimen, staatenlenkenden Zirkels. Ähnelt dem NS-Terminus „internationales Finanzjudentum“." },
-  { t: "Globalisten", c: "geld", f: "verschwoerung", w: "ersetzung", src: "BfV · REG",
+  /* Globalisten: 02.12.2026 Kurzbedeutung um den Judenbezug und die Weltherrschaft
+     ergänzt (BfV, 2026, S. 26–27, 71; Chapelan, 2024, S. 176, 181). */
+  { t: "Globalisten", c: "geld", f: "verschwoerung", w: "ersetzung", src: "BfV · REG · DA",
     d: "Chiffre für eine „kosmopolitische Elite“ ohne Bindung an Vaterland, Kultur oder Tradition, die nationale Souveränität zugunsten internationaler Organisationen untergrabe." },
   { t: "Ostküste", c: "geld", f: "geld", w: "ersetzung", src: "BfV · AAS",
     d: "Geografischer Verweis auf den angeblich jüdisch kontrollierten Finanzstandort New York, und damit auf Jüdinnen und Juden im Allgemeinen." },
@@ -175,7 +177,7 @@ const CODES = [
 
   /* ---------- KRANKHEIT & BLUT ---------- */
   { t: "Ritualmordlegende", c: "bio", f: "glaube", w: "offen", src: "BfV · AAS · REG",
-    d: "Seit 1475 (Trient) tradierter Vorwurf, Jüdinnen und Juden töteten christliche Kinder, um deren Blut zu verwenden. Löste über Jahrhunderte Verfolgungswellen aus." },
+    d: "Vorwurf, Jüdinnen und Juden töteten christliche Kinder, um deren Blut zu verwenden. Die Legende reicht bis in die Antike zurück und wurde immer wieder neu belebt. Einer der bekanntesten Fälle ist Trient 1475. Löste über Jahrhunderte Verfolgungswellen aus." },
   { t: "Adrenochrom", c: "bio", f: "verschwoerung", w: "anspielung", src: "BfV · REG",
     d: "Fiktive Verjüngungsdroge, angeblich aus dem Blut gefolterter Kinder gewonnen. Die Ritualmordlegende in modernem Gewand." },
   { t: "Okkulte Kinderopfer", c: "bio", f: "glaube", w: "anspielung", src: "BfV",
@@ -199,7 +201,7 @@ const CODES = [
   /* Schlange: 16.11.2026 Schlangen-Emoji ergänzt (Becker et al., 2024, S. 101;
      Salhi & Goldhorn, 2025, S. 125). */
   { t: "Schlange / 🐍", c: "tier", f: "verschwoerung", w: "bild", src: "AAS · BPB · DA · SG",
-    d: "Steht für Hinterlist, Täuschung und Gefahr. „Der Jude“ nehme die Völker in den Würgegriff und vergifte die Menschheit. Verbreitet in Karikaturen im Iran und in der arabischen Welt. In Kommentaren steht heute auch das Schlangen-Emoji für Juden." },
+    d: "Steht für Hinterlist, Täuschung und Gefahr. „Der Jude“ nehme die Völker in den Würgegriff und vergifte die Menschheit. In Kommentaren steht heute auch das Schlangen-Emoji für Juden." },
   /* Spinne: 16.11.2026 Beleg als Meme ergänzt (BSAF, 2026a, S. 46). */
   { t: "Spinne", c: "tier", f: "verschwoerung", w: "bild", src: "BfV · REG · BSAF-G",
     d: "Netz und lüsterner Blick verbinden das Motiv der Kontrolle mit einer unterstellten sexuellen Bedrohlichkeit." },
@@ -371,7 +373,7 @@ const CODES = [
    „Belegprüfung Geldsack, Schlange und Kurzbedeutungen (2026-12-02)“. */
 const KURZ = {
   "Hochfinanz": "Steht für die Behauptung, Juden würden das Geld der ganzen Welt kontrollieren.",
-  "Globalisten": "Meint eine angebliche Elite ohne Bindung an Heimat und Kultur, die die einzelnen Staaten schwächen wolle.",
+  "Globalisten": "Meint eine angebliche Elite ohne Bindung an Heimat und Kultur, die die einzelnen Staaten schwächen wolle. Mit dieser Elite sind Juden gemeint. Ihnen wird unterstellt, sie wollten heimlich die Welt beherrschen.",
   "Ostküste": "Meint New York als Ort der großen Banken und behauptet, Juden würden ihn kontrollieren.",
   "Wall Street": "Das Finanzviertel von New York steht hier für eine angeblich heimatlose, jüdische Geldmacht in aller Welt.",
   "Rothschild": "Der Name einer Bankiersfamilie aus dem 18. und 19. Jahrhundert steht für eine geheime „jüdische Elite“. Sie lenke angeblich Kriege, Krisen und Katastrophen.",
@@ -389,7 +391,7 @@ const KURZ = {
   "Das allsehende Auge": "Das Auge ist ein Zeichen für Geheimbünde. Es soll das Gefühl geben, eine unsichtbare Macht beobachte alles.",
   "Pest / Geschwür / Krebs": "Vergleicht Jüdinnen und Juden mit einer Krankheit. Sie sollen als tödliche Gefahr für das eigene Volk erscheinen.",
   "Virus / Bazillus / #Covid1948": "Stellt Israel als Virus dar. Die 1948 steht für das Jahr, in dem Israel gegründet wurde.",
-  "Krake": "Die Krake ist eines der häufigsten Hetzbilder. Ihre Fangarme umschlingen die ganze Erde.",
+  "Krake": "Die Krake ist eines der häufigsten Hetzbilder. Ihre Fangarme umschlingen die ganze Erde. So soll das Bild zeigen, Juden beherrschten heimlich die Welt.",
   "Ratte / 🐀": "Stellt Jüdinnen und Juden als ekelhafte Schädlinge dar, die Krankheiten übertragen.",
   "Parasiten / Flöhe / Ungeziefer": "Stellt Juden als Schmarotzer dar, die von anderen Völkern leben und ihnen schaden.",
   "Kakerlake / 🪳": "Steht in Kommentaren statt des Wortes Juden.",
@@ -402,12 +404,12 @@ const KURZ = {
   "271k / 271.000 / 271": "Behauptet, in den Konzentrations- und Vernichtungslagern seien „nur“ 271.000 Menschen gestorben. Das ist Holocaustleugnung, denn ermordet wurden rund sechs Millionen Jüdinnen und Juden.",
   "ZOG / ZORG / JOG": "Die Abkürzungen stehen für eine „zionistisch“ oder „jüdisch besetzte Regierung“. Sie behaupten, westliche Regierungen seien Marionetten von Juden.",
   "IsraHell": "Verbindet Israel mit „Hell“, dem englischen Wort für Hölle. So wird der Staat als das absolut Böse dargestellt.",
-  "Rotes Dreieck": "Die Hamas markiert damit seit Ende 2023 in ihrer Propaganda, wen sie angreifen will.",
+  "Rotes Dreieck": "Die Hamas markiert damit seit Ende 2023 in ihrer Propaganda, wen sie angreifen will. Im Netz steht es auch in Drohnachrichten an Jüdinnen und Juden und markiert sie so als Ziel.",
   "Kindermörder Israel": "Überträgt die alte Ritualmordlegende auf Israel. Israel töte palästinensische Kinder mit Absicht.",
   "Organraub-Vorwurf": "Behauptet, Israel habe es auf die Organe palästinensischer Kinder abgesehen.",
   "Zionazis": "Setzt die Politik Israels mit der Politik der Nazis gleich.",
   "(((Echo)))": "Dreifache Klammern markieren Personen, Firmen, Organisationen oder Gruppen als „jüdisch“, ohne es auszusprechen.",
-  "Saftpäckchen / Juice / 🧃": "„Juice“ klingt fast wie „Jews“, das englische Wort für Juden.",
+  "Saftpäckchen / Juice / 🧃": "„Juice“ klingt fast wie „Jews“, das englische Wort für Juden. Deshalb steht das Saftpäckchen in Kommentaren für Jüdinnen und Juden, ohne dass das Wort dasteht. So kommt Hetze gegen sie leichter an den Filtern der Plattformen vorbei.",
   "109 / 110": "Behauptet, Jüdinnen und Juden seien aus 109 Ländern vertrieben worden. Die 110 fordert offen, sie auch aus dem Land zu vertreiben, in dem sie heute leben.",
   "88": "Steht für „Heil Hitler“, weil H der achte Buchstabe des Alphabets ist.",
   "„der Maler“ / „Austrian Painter“": "Deckname für Adolf Hitler, nach seiner frühen Tätigkeit als Maler.",
