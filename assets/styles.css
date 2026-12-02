@@ -604,6 +604,30 @@ html:not(.js) .ticker-box { display: none; }
   border-radius: 50%;
 }
 .post-handle { display: block; font-weight: 650; font-size: var(--fs-sm); color: var(--ink); }
+/* Seit 02.12.2026 im TikTok-Stil: Kontextzeile, Uhrzeit, Herzen. Bewusst
+   ohne Logo, Markenname oder nachgebaute App-Oberfläche, die Karte bleibt
+   die Karte aus dem Plakatdesign. */
+.post-time { font-weight: 450; color: var(--ink-2); }
+.post-ctx {
+  margin: 0; max-width: none;
+  padding: .7rem clamp(1.25rem, 2.4vw, 1.6rem);
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--mono); font-size: .6875rem; line-height: 1.4;
+  letter-spacing: .04em; color: var(--ink-2); background: var(--paper);
+}
+.post-stats {
+  display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap;
+  margin: 0; max-width: none;
+  padding: 0 clamp(1.25rem, 2.4vw, 1.6rem) 1.1rem;
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .04em;
+  color: var(--ink-2); font-variant-numeric: tabular-nums;
+}
+.post-stat { display: inline-flex; align-items: center; gap: .35rem; }
+.post-heart {
+  width: 1.05rem; height: 1.05rem; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linejoin: round; stroke-linecap: round;
+}
 .post-meta {
   display: block; font-family: var(--mono); font-size: .625rem;
   letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2);
@@ -715,6 +739,14 @@ html:not(.js) .ticker-box { display: none; }
   padding: .2rem .6rem; margin: 0 0 .7rem; max-width: none;
 }
 .bub-note { margin: 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink-2); max-width: none; }
+/* Sprung zur Lexikonkarte (02.12.2026) */
+.bub-lex {
+  display: block; margin: .7rem 0 0; padding: 0;
+  border: 0; background: none; cursor: pointer; text-align: left;
+  font: inherit; font-size: var(--fs-sm); font-weight: 600; color: var(--ink);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em;
+}
+.bub-lex:hover { text-decoration-color: var(--red); }
 .bub-x {
   position: absolute; top: .55rem; right: .6rem;
   width: 2rem; height: 2rem; border-radius: 50%;

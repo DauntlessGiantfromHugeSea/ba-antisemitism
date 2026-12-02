@@ -161,7 +161,8 @@
   }
 
   /* ---------------------------------------------------------
-     1 — SCAN: vier Posts im Karussell, jeder einzeln scannbar
+     1 — SCAN: vier ausgedachte Beiträge im TikTok-Stil im Karussell,
+         jeder einzeln scannbar
      --------------------------------------------------------- */
   var postsEl = $("#posts");
   var bubbleEl = $("#bubble");
@@ -177,12 +178,59 @@
 
   /* Sprechblase am angeklickten Code. Liegt ausserhalb des Scrollers,
      sonst wuerde sie vom overflow abgeschnitten. */
+  /* Seit dem 02.12.2026 trägt jeder Code im Post den Titel seines
+     Lexikoneintrags (lex). Werkzeug und Bedeutung kommen aus dem Lexikon,
+     damit der Scan genau dasselbe sagt wie die Lexikonkarte: bei den
+     Plakat-Codes der Plakatsatz, sonst KURZ, KURZ_LEXIKON oder der erste
+     Satz der Erklärung. */
+  var CODE_BY_T = {};
+  CODES.forEach(function (x) { CODE_BY_T[x.t] = x; });
+  var PLAKAT_SATZ = {};
+  if (typeof PLAKATE !== "undefined") PLAKATE.forEach(function (p) { PLAKAT_SATZ[p.t] = p.satz; });
+  function bedeutung(x) {
+    return PLAKAT_SATZ[x.t] || (typeof KURZ !== "undefined" && KURZ[x.t]) ||
+      (typeof KURZ_LEXIKON !== "undefined" && KURZ_LEXIKON[x.t]) ||
+      (x.d.match(/^.*?[^\d\s][.!?](?=\s+[A-ZÄÖÜ„"(]|$)/) || [x.d])[0];
+  }
+  POSTS.forEach(function (post) {
+    post.parts.forEach(function (part) {
+      if (part.mark && !CODE_BY_T[part.lex]) {
+        console.warn("Scan: Code ohne Lexikoneintrag:", part.mark, part.lex);
+      }
+    });
+  });
+
+  /* Sprung von der Sprechblase zur Lexikonkarte: Suche mit dem Titel
+     füllen, Filter auf „Alle“ und zum Lexikon scrollen. */
+  function zumLexikon(t) {
+    var q = $("#lexiQ"), sec = $("#lexikon");
+    if (!q || !sec) return;
+    var alle = $('#lexiFilter button[data-art="alle"]');
+    if (alle && alle.getAttribute("aria-pressed") !== "true") alle.click();
+    q.value = t;
+    q.dispatchEvent(new Event("input"));
+    closeBubble();
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+
   function openBubble(tok, part) {
     bubbleEl.innerHTML = "";
+    var x = CODE_BY_T[part.lex];
+    var tool = x && TOOL_BY_ID[x.w];
     var h = el("p", "bub-term", part.mark);
     bubbleEl.appendChild(h);
-    bubbleEl.appendChild(el("p", "bub-kind", part.kind));
-    bubbleEl.appendChild(el("p", "bub-note", part.note));
+    bubbleEl.appendChild(el("p", "bub-kind", tool ? tool.label : (part.kind || "Code")));
+    bubbleEl.appendChild(el("p", "bub-note", x ? bedeutung(x) : (part.note || "")));
+    if (x && $("#lexiQ")) {
+      var lx = el("button", "bub-lex", "Im Lexikon: " + x.t + " ");
+      lx.type = "button";
+      var arr = el("span", null, "→");
+      arr.setAttribute("aria-hidden", "true");
+      lx.appendChild(arr);
+      lx.addEventListener("click", function () { zumLexikon(x.t); });
+      bubbleEl.appendChild(lx);
+    }
     if (part.src) bubbleEl.appendChild(el("span", "src", "Quelle: " + part.src + KONTEXT));
 
     var close = el("button", "bub-x", "×");
@@ -207,13 +255,31 @@
     bubbleEl.style.setProperty("--tip", Math.round(Math.max(16, Math.min(tip, bw - 16))) + "px");
   }
 
+  /* Herz als Strichzeichen, gleiche Linie wie die übrigen Zeichen. */
+  function heart() {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "post-heart");
+    svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS(ns, "path");
+    path.setAttribute("d", "M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z");
+    svg.appendChild(path);
+    return svg;
+  }
+
   POSTS.forEach(function (post, pi) {
-    var card = el("article", "post");
+    var card = el("article", "post" + (post.format ? " is-" + post.format.toLowerCase() : ""));
+
+    /* Kontextzeile: wo der ausgedachte Beitrag steht (seit 02.12.2026). */
+    if (post.kontext) card.appendChild(el("p", "post-ctx", post.kontext));
 
     var head = el("div", "post-head");
     head.appendChild(el("span", "post-av", String(pi + 1)));
     var who = el("div");
-    who.appendChild(el("span", "post-handle", post.handle));
+    var line = el("span", "post-handle", post.handle);
+    if (post.zeit) line.appendChild(el("span", "post-time", " · " + post.zeit));
+    who.appendChild(line);
     who.appendChild(el("span", "post-meta", post.meta));
     head.appendChild(who);
     card.appendChild(head);
@@ -242,6 +308,23 @@
       body.appendChild(b);
     });
     card.appendChild(body);
+
+    /* Herzen und Antworten wie unter einem Beitrag in der App, erfunden
+       wie der Beitrag selbst. Nur Anzeige, nichts davon ist klickbar. */
+    if (post.herzen) {
+      var stats = el("p", "post-stats");
+      var hz = el("span", "post-stat");
+      hz.appendChild(heart());
+      hz.appendChild(el("span", null, post.herzen));
+      hz.setAttribute("aria-label", post.herzen + " Herzen");
+      stats.appendChild(hz);
+      if (post.antw != null) {
+        var an = el("span", "post-stat",
+          post.format === "Kommentar" ? post.antw + " Antworten" : post.antw + " Kommentare");
+        stats.appendChild(an);
+      }
+      card.appendChild(stats);
+    }
 
     var bar = el("div", "post-bar");
     var btn = el("button", "btn mark", "Codes markieren");

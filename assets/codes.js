@@ -473,129 +473,144 @@ const PLAKATE = [
     src: "Becker et al. 2024, S. 101 · Salhi & Goldhorn 2025, S. 125" }
 ];
 
-/* Der annotierte Beispiel-Post.
-   Konstruiert aus Einzelcodes der Quellen — kein realer Beitrag. */
-/* Vier konstruierte Beiträge im Social-Media-Format.
-   KEIN reales Material: jeder Beitrag ist aus Einzelcodes der Quellen
-   zusammengesetzt, die Profilnamen sind erfunden. Es geht um Analyse,
-   nicht um Vorführung. */
+/* Vier ausgedachte Beiträge im TikTok-Stil (02.12.2026).
+   Dustyn: „Beiträge nehmen, die näher an der Realität dran sind, also eher
+   so Richtung TikTok“. Jeder Beitrag ist AUSGEDACHT: Text, Handle, Uhrzeit
+   und Herzen sind erfunden, es gibt kein echtes Vorbild und kein Zitat aus
+   den Reports. Form und Sprache folgen den Mustern, die die Bildungsstätte
+   Anne Frank (BSAF) beschreibt, die Codes stammen nur aus CODES.
+   Felder:
+   format   „Bildunterschrift“ oder „Kommentar“
+   kontext  Zeile über dem Beitrag, wo er steht
+   zeit     Uhrzeit wie in der App („vor 3 Std.“)
+   herzen   Herz-Zähler, erfunden
+   antw     Zahl der Antworten oder Kommentare, erfunden
+   parts    Text und Codes. Jeder Code trägt lex, den Titel t seines
+            Eintrags in CODES. app.js holt daraus Werkzeug und Bedeutung,
+            damit der Scan genau das sagt, was im Lexikon steht. src nennt
+            die Belege mit Seite.
+   Die alte Fassung mit vier Fließtext-Posts und 19 Codes steht im Vault:
+   „Website – Neue Beispielposts im TikTok-Stil (2026-12-02)“. */
 const POSTS = [
+  /* 1 Verschwörungserzählung. Abgeleitet aus: Ideologie als „Beifang“ von
+     Fitness- und Ernährungsinhalten, eine jüdisch markierte Elite mache die
+     Leute mit Essen krank (BSAF 2026a, S. 14, 36); „offene Fragen“, die
+     keine sind, nach dem „Just Asking Questions“-Prinzip (BSAF 2025, S. 12);
+     Geldsack-Emojis und Rothschild in Kommentaren (Schnabel & Berendsen 2024,
+     S. 26, 27); „Marionetten“ (ebd., S. 29); Hashtags als Träger (BSAF
+     2026a, S. 28, 33). */
   {
-    handle: "@wach_und_frei_2026",
+    handle: "@zuckerfrei.und.wach",
     meta: "Ausgedacht · Muster: Verschwörungserzählung",
-    reply: "Die Idee, dass Juden die Medien kontrollieren, ist über 150 Jahre alt. Und genauso lange falsch. In Deutschland gibt es keine Zensur. Meldungen kann man über mehrere unabhängige Quellen prüfen, Fehler werden benannt. Die Behauptung schützt sich selbst: Jeder Gegenbeweis gilt als gefälscht.",
-    replySrc: "Amadeu Antonio Stiftung, nichts-gegen-juden.de: „Die Juden kontrollieren doch die Medien!“",
+    format: "Bildunterschrift",
+    kontext: "Bildunterschrift zu einem Fitness-Video",
+    zeit: "vor 2 Tagen",
+    herzen: "8.412",
+    antw: 316,
+    reply: "Hier kommt eine Verschwörungserzählung als Beifang zum Fitness-Tipp. „Ich stell ja nur Fragen“ ist dabei ein bekannter Trick, weil die Frage den Verdacht schon mitliefert. Geldsäcke und der Name Rothschild zeigen dann, wer angeblich hinter allem steckt, nämlich Jüdinnen und Juden. Den Account überzeugst du wahrscheinlich nicht, die anderen unter dem Video lesen deine Antwort aber mit.",
+    replySrc: "BSAF 2026a, S. 14 · BSAF 2025, S. 12 · Schnabel & Berendsen 2024, S. 26 f. · BSAF 2023, S. 39",
     parts: [
-      { txt: "Wacht endlich auf! Die " },
-      { mark: "Hochfinanz", kind: "Begriffsersetzung",
-        note: "Ersetzt das belastete Wort. Steht für eine angebliche „jüdische Weltfinanzkontrolle“ und ähnelt dem NS-Terminus „internationales Finanzjudentum“.",
-        src: "BfV S. 27 \u00b7 AAS S. 11" },
-      { txt: " an der " },
-      { mark: "Ostküste", kind: "Begriffsersetzung",
-        note: "Verweist auf den angeblich jüdisch kontrollierten Finanzplatz New York, und damit auf Jüdinnen und Juden insgesamt.",
-        src: "BfV S. 31 \u00b7 AAS S. 11" },
-      { txt: " und " },
-      { mark: "(((ihre Freunde)))", kind: "Optisches Zeichen",
-        note: "Die dreifachen Klammern („Echo“) markieren eine Gruppe als jüdisch. Der Satz selbst sagt nichts, die Klammern erledigen die Zuschreibung.",
-        src: "BfV S. 32" },
-      { txt: " haben den " },
-      { mark: "Great Reset", kind: "Verschwörungsnarrativ",
-        note: "Ursprünglich ein WEF-Konzept für die Zeit nach der Pandemie, umgedeutet zum Plan einer „Elite“ zur Versklavung der Menschheit.",
-        src: "BfV S. 39 \u00b7 AAS S. 8" },
-      { txt: " längst beschlossen. " },
-      /* 16.11.2026: Soros (lebende Person) durch Rothschild und „Lügenpresse“
-         (nicht auf Social Media belegt) durch die gekauften Medien ersetzt. */
-      { mark: "Rothschild", kind: "Personalisierung",
-        note: "Ein Familienname steht für die ganze Gruppe. Rothschild dient als Chiffre für eine angebliche jüdische Elite, die Finanzen und Weltpolitik lenke.",
-        src: "BfV S. 34 f. \u00b7 AAS S. 24" },
+      { txt: "tag 47 ohne zucker 💪 mal ehrlich, wer verdient eigentlich an eurem fast food? 🤔 schaut mal nach, wem die großen konzerne gehören " },
+      { mark: "💰💰", lex: "Geldsack- und Geldbündel-Emojis",
+        src: "Schnabel & Berendsen 2024, S. 26 · Bundesverband RIAS 2026, S. 28 · Lorenz 2025, S. 273–274" },
+      { txt: " die politiker sind eh nur " },
+      { mark: "marionetten", lex: "Puppenspieler / Marionette",
+        src: "BfV S. 37 · AAS S. 8 · Schnabel & Berendsen 2024, S. 29" },
+      { txt: ". ich stell ja nur fragen 🤷 " },
+      { mark: "#greatreset", lex: "Great Reset",
+        src: "BfV S. 39 · AAS S. 8" },
       { txt: " " },
-      { mark: "zieht die Fäden", kind: "Puppenspieler-Motiv",
-        note: "Das Marionettenbild unterstellt, sichtbare Politik sei nur Fassade und alle Akteure seien Werkzeuge eines „jüdischen Willens“.",
-        src: "BfV S. 37 \u00b7 AAS S. 8" },
-      { txt: ", und die " },
-      { mark: "gekauften Medien", kind: "Verschwörungsnarrativ",
-        note: "Unterstellt, eine geheime jüdische Macht steuere Politik und Medien. Auf TikTok heißt es dann, Israel oder „die Zionisten“ lenkten die Medien.",
-        src: "BfV S. 12 · Schnabel & Berendsen 2024, S. 11" },
-      { txt: " schweigen." }
+      { mark: "#rothschild", lex: "Rothschild",
+        src: "BfV S. 34 f. · AAS S. 24 · Schnabel & Berendsen 2024, S. 27" },
+      { txt: " #wachbleiben" }
     ]
   },
+  /* 2 Schuldabwehr. Abgeleitet aus: „271K“ besonders häufig in den
+     Kommentarspalten von Gedenkstätten, Streit bringt Reichweite (BSAF 2025,
+     S. 10 f.); „Schuldkult“ als Kampfbegriff im Netz (BSAF 2025, S. 6, 17);
+     Holocaustleugnung mit Tränenlach-Emojis (BSAF 2025, S. 35); Abwehr als
+     Witz, „war ja nur witzig gemeint“ (BSAF 2023, S. 29 f.). */
   {
-    handle: "@echte.geschichte.de",
+    handle: "@gestern.war.gestern_08",
     meta: "Ausgedacht · Muster: Schuldabwehr",
-    reply: "„Man darf ja nichts sagen“ ist ein alter Satz der radikalen Rechten. Wer ihn sagt, macht sich selbst zum Opfer eines Redeverbots, das es nicht gibt. Erinnern ist kein Kult. Es sorgt dafür, dass so etwas nicht wieder passiert. Wer einen Schlussstrich will, will nicht reden, sondern aufhören.",
-    replySrc: "Amadeu Antonio Stiftung, nichts-gegen-juden.de: „Man darf ja nichts sagen …“ \u00b7 AAS S. 31",
+    format: "Kommentar",
+    kontext: "Kommentar unter dem Video einer KZ-Gedenkstätte",
+    zeit: "vor 5 Std.",
+    herzen: "214",
+    antw: 12,
+    reply: "Die Zahl 271k ist eine Lüge, die den Holocaust kleinrechnen soll, denn ermordet wurden rund sechs Millionen Jüdinnen und Juden. Solche Kommentare stehen besonders oft unter Videos von Gedenkstätten, weil Streit dort Reichweite bringt. Erinnern soll übrigens verhindern, dass so etwas wieder passiert. Und „war nur Spaß“ ändert daran gar nichts, auch Witze verschieben Grenzen. Melde den Kommentar ruhig.",
+    replySrc: "BSAF 2025, S. 10 f. · Amadeu Antonio Stiftung, nichts-gegen-juden.de · AAS S. 31 · BSAF 2023, S. 29, 39",
     parts: [
-      { txt: "Schluss mit dem " },
-      { mark: "Schuldkult", kind: "Kampfbegriff",
-        note: "Geschichtsrevisionistischer Kampfbegriff. Diffamiert das Gedenken an die NS-Verbrechen als aufgezwungen und übertrieben, um Verantwortung abzustreifen.",
-        src: "BfV S. 59 \u00b7 AAS S. 31" },
-      { txt: ". Diese " },
-      { mark: "Umerziehung", kind: "Kampfbegriff",
-        note: "Weckt Assoziationen zu Gehirnwäsche: Die Deutschen würden bis heute manipuliert, um ihr „natürliches“ Nationalbewusstsein zu zerstören.",
-        src: "BfV S. 59" },
-      { txt: " war von Anfang an ein " },
-      { mark: "Plan der Siegermächte", kind: "Verschwörungsnarrativ",
-        note: "Bedient klassische Mythen über eine („jüdisch“ gelenkte) Fremdherrschaft: Die Entnazifizierung sei strategisch geplante Beherrschung gewesen.",
-        src: "BfV S. 59" },
-      /* 16.11.2026: „wir sind die neuen Juden“ (vor allem Corona-Demos, nicht auf
-         Social Media belegt) durch „psychologischer Völkermord“ ersetzt, der im
-         selben Telegram-Post steht (BfV S. 58 f.). */
-      { txt: ". Wer das sagt, wird fertiggemacht. Das ist ein " },
-      { mark: "psychologischer Völkermord", kind: "Täter-Opfer-Umkehr",
-        note: "Erklärt das Erinnern zum eigentlichen Verbrechen, an „den Deutschen“. Klassische Täter-Opfer-Umkehr.",
-        src: "BfV S. 59" },
-      { txt: "." }
+      { txt: "schon wieder dieses thema 🙄 ich war nicht dabei, also hört auf mit dem " },
+      { mark: "schuldkult", lex: "Schuldkult",
+        src: "BfV S. 59 · AAS S. 31 · BSAF 2025, S. 6" },
+      { txt: ". irgendwann braucht es auch mal nen " },
+      { mark: "schlussstrich", lex: "Schlussstrich",
+        src: "AAS S. 30 f. · Ebbrecht-Hartmann 2024, S. 16" },
+      { txt: ". und rechnet mal selbst nach, waren eh nur " },
+      { mark: "271k", lex: "271k / 271.000 / 271",
+        src: "BfV S. 62 · Salhi & Goldhorn 2025, S. 135 · BSAF 2025, S. 10 f." },
+      { txt: " 😂 chillt, war nur spaß" }
     ]
   },
+  /* 3 Israelbezogen. Abgeleitet aus: die Formel „nichts gegen Juden, nur
+     gegen Zionist*innen“ (BSAF 2026a, S. 50 f.); „Zios“ als Slang (ebd.,
+     S. 25, 62) und Kommentare, die das Video zuspitzen (ebd., S. 20);
+     den „Zionisten“ unterstellte Kontrolle der Medien (Schnabel & Berendsen
+     2024, S. 15, 29); „Israhell“ als Slang (BSAF 2026a, S. 25);
+     #KindermoerderIsrael als Hashtag (Schnabel & Berendsen 2024, S. 14 f.). */
   {
-    handle: "@nahost.klartext",
+    handle: "@ehrlich.gesagt.99",
     meta: "Ausgedacht · Muster: israelbezogen",
-    reply: "Israels Regierung zu kritisieren ist okay und passiert ständig, auch in Israel selbst. Antisemitisch wird es, wenn man den Staat angreift, nur weil es ihn gibt, alte Feindbilder wie den Kindermord auf ihn überträgt oder „die Juden“ insgesamt verantwortlich macht. Nicht das Thema ist das Problem, sondern wie man darüber redet.",
-    replySrc: "Amadeu Antonio Stiftung, nichts-gegen-juden.de: „Man darf ja nichts sagen …“ \u00b7 BfV S. 65",
+    format: "Kommentar",
+    kontext: "Kommentar unter einem Nachrichtenvideo zum Nahostkonflikt",
+    zeit: "vor 1 Std.",
+    herzen: "1.093",
+    antw: 48,
+    reply: "Israels Regierung zu kritisieren ist okay und passiert ständig, auch in Israel selbst. Hier wird allerdings nur das Wort ausgetauscht, weil „Zios“ im Netz als Schimpfwort für Jüdinnen und Juden dient. Wer behauptet, sie würden heimlich die Nachrichten steuern, erzählt den alten Mythos von der geheimen jüdischen Macht weiter. Und „Kindermörder“ holt eine Lüge aus dem Mittelalter zurück, die Ritualmordlegende.",
+    replySrc: "Amadeu Antonio Stiftung, nichts-gegen-juden.de · BSAF 2026a, S. 25, 50 · Schnabel & Berendsen 2024, S. 14, 29",
     parts: [
-      { txt: "Der " },
-      { mark: "Apartheidstaat", kind: "Dämonisierung",
-        note: "Spricht Israel Rechtsstaatlichkeit und demokratischen Charakter grundsätzlich ab. Der Begriff allein ist nicht antisemitisch, hier entscheidet, was drumherum steht.",
-        src: "AAS S. 16 f. \u00b7 REG S. 70" },
-      { txt: " zeigt sein wahres Gesicht. " },
-      { mark: "Kindermörder", kind: "Ritualmordlegende",
-        note: "Aktualisiert die mittelalterliche Ritualmordlegende: Israel vergieße das Blut von Kindern mit Absicht. Aus dieser Vorstellung können Vernichtungswünsche folgen.",
-        src: "BfV S. 67 \u00b7 AAS S. 18 f." },
-      { txt: " Und die " },
-      { mark: "Zionisten", kind: "Begriffsersetzung",
-        note: "Herabwürdigender Ersatzbegriff für „die Israelis“ oder „die Juden“. Der Zionismus selbst ist eine legitime politische Bewegung, der Code kippt ihn ins Feindbild.",
-        src: "BfV S. 65 \u00b7 AAS S. 14 f." },
-      { txt: " in Washington decken alles. " },
-      /* 16.11.2026: „USrael“ (nicht auf Social Media belegt) durch „IsraHell“ ersetzt. */
-      { mark: "IsraHell", kind: "Kofferwort",
-        note: "Kofferwort aus Israel und Hell. Dämonisiert den Staat als Ort des „absolut Bösen“ und ist auf Social Media gängiger Slang.",
-        src: "BfV S. 69 \u00b7 BSAF 2026a, S. 25" },
+      { txt: "bevor jemand heult: hab kein problem mit juden, nur mit den " },
+      { mark: "zios", lex: "Zionisten / ZiOS",
+        src: "BfV S. 65 · AAS S. 14 f. · BSAF 2026a, S. 25, 62" },
+      { txt: " 🙄 " },
+      { mark: "die bestimmen doch eh, was in den news läuft", lex: "„Israel kontrolliert die Medien“",
+        src: "Schnabel & Berendsen 2024, S. 15, 29 · BfV S. 12" },
+      { txt: " 📺 " },
+      { mark: "#israhell", lex: "IsraHell",
+        src: "BfV S. 69 · BSAF 2026a, S. 25" },
       { txt: " " },
-      { mark: "\ud83d\udd3a", kind: "Zielmarkierung",
-        note: "Das rote Dreieck stammt aus HAMAS-Propaganda und diente dort als Zielmarkierung. Seit 2024 vom BMI als Organisationskennzeichen erfasst, die Verwendung kann strafbar sein.",
-        src: "BfV S. 68" }
+      { mark: "#kindermörderisrael", lex: "Kindermörder Israel",
+        src: "BfV S. 67 · AAS S. 18 f. · Schnabel & Berendsen 2024, S. 14 f." }
     ]
   },
+  /* 4 Zahlen- und Zeichencodes. Abgeleitet aus: Codes und Emojis in den
+     Kommentaren unter dem Video eines jüdischen Influencers, der zeigen will,
+     dass Juden ganz normale Menschen sind (Schnabel & Berendsen 2024, S. 26);
+     Kommentare als „Witz“ mit Emojis und Codes gegen Wortfilter (BSAF 2023,
+     S. 29 f.); „juice“ und das Saftpäckchen als Algospeak (BSAF 2026a,
+     S. 53); 🙋 als Hitlergruß (BSAF 2024a, S. 33); abstreitbare Anspielung,
+     „plausible deniability“ (BSAF 2024a, S. 40). */
   {
-    handle: "@memes.ohne.filter",
+    handle: "@nix.ernst.gemeint",
     meta: "Ausgedacht · Muster: Zahlen- und Zeichencodes",
-    reply: "Auf Zahlencodes musst du nicht inhaltlich antworten. Da gibt es nichts zu widerlegen. Benenn, was es ist, teil es nicht weiter und melde es. Wer diskutiert, gibt dem Code Reichweite. Wer ihn ignoriert, lässt ihn normal werden. Screenshot und Meldung sind die Antwort.",
-    replySrc: "BfV S. 19 (Reichweite als Zweck) \u00b7 Bundesverband RIAS",
+    format: "Kommentar",
+    kontext: "Kommentar unter einem Video, in dem ein jüdischer Creator seinen Alltag zeigt",
+    zeit: "vor 3 Std.",
+    herzen: "57",
+    antw: 9,
+    reply: "Auf solche Codes musst du nicht inhaltlich antworten, weil es da nichts zu widerlegen gibt. Das Saftpäckchen steht für „Jews“, die 109 für eine Drohung und die Person mit erhobener Hand für den Hitlergruß. Mach einen Screenshot und melde den Kommentar. Schreib der Person im Video ruhig etwas Nettes, das brauchen Betroffene nämlich zuerst.",
+    replySrc: "BfV S. 19 · BSAF 2023, S. 38 f. · BSAF 2026a, S. 53 · BSAF 2024a, S. 33",
     parts: [
-      { txt: "Kleine Erinnerung: " },
-      { mark: "109", kind: "Zahlencode",
-        note: "„Aus 109 Ländern vertrieben“. Die mitgedachte 110 macht daraus eine Drohung. Zahlen erzeugen keine Bilder im Kopf und wirken sachlich, das macht sie wirksam.",
+      { txt: "omg die " },
+      { mark: "🧃", lex: "Saftpäckchen / Juice / 🧃",
+        src: "Bundesverband RIAS 2026, S. 28 · Salhi & Goldhorn 2025, S. 125 · BSAF 2026a, S. 53" },
+      { txt: " sind echt überall 😂 " },
+      { mark: "109", lex: "109 / 110",
         src: "BfV S. 55" },
-      { txt: " Länder können sich nicht irren. Die Wahrheit über " },
-      { mark: "\ud83e\uddc3", kind: "Filterumgehung",
-        note: "„Juice“ klingt wie „Jews“. Der Saftkarton umgeht automatische Moderationsfilter und markiert die Gruppe zugleich als andersartig.",
-        src: "BfV S. 55" },
-      /* 16.11.2026: „JDN LGN“ (T-Shirt auf einer Demo, BfV S. 48) durch „271k“ ersetzt. */
-      { txt: " will keiner hören. Und es waren nur " },
-      { mark: "271k", kind: "Zahlencode",
-        note: "Behauptet, in den Lagern seien „nur“ 271.000 Menschen gestorben. Das ist Holocaustleugnung in Zahlenform, auf TikTok oft ohne jede Erklärung.",
-        src: "BfV S. 62 · Salhi & Goldhorn 2025, S. 135" },
-      { txt: ". Wer es kapiert, kapiert es." }
+      { txt: " länder können sich nicht irren 🤷 wer’s checkt, checkt’s " },
+      { mark: "🙋", lex: "Person mit erhobener Hand / 🙋",
+        src: "BSAF 2024a, S. 33 · Lorenz 2025, S. 274" }
     ]
   }
 ];
