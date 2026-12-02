@@ -6,3 +6,11 @@
 <FilesMatch "^OFL-.*\.txt$">
   Require all granted
 </FilesMatch>
+
+# Seiten immer frisch laden, damit neue Fassungen sofort sichtbar sind.
+# CSS und JS tragen eine Versionsnummer (?v=JJJJMMTT) und werden bei jeder Änderung neu geladen.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
