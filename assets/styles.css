@@ -93,6 +93,7 @@
   /* Schriftgrößen, eine Skala für alle Abschnitte */
   --fs-hero:  clamp(3rem, 1rem + 8.4vw, 9.5rem);
   --fs-h2:    clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem);
+  --fs-h2s:   clamp(2.125rem, 1.3rem + 3vw, 4rem);   /* Teile unter „Mehr wissen“ */
   --fs-h3:    clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
   --fs-h4:    clamp(1.1875rem, 1.08rem + .45vw, 1.4375rem);
   --fs-lead:  clamp(1.0625rem, 1rem + .3vw, 1.25rem);
@@ -103,14 +104,16 @@
 
   /* Abstände, Radien, Linien */
   --pad: clamp(1rem, 4vw, 3.5rem);
-  --sec-y: clamp(4rem, 8vw, 7.5rem);
-  --head-gap: clamp(2rem, 4.5vw, 3.75rem);
+  /* Seit dem 02.12.2026 mehr Luft zwischen den Abschnitten und kürzere
+     Zeilen im Fließtext (vorher 4 bis 7,5 rem, 2 bis 3,75 rem, 60ch). */
+  --sec-y: clamp(5.5rem, 11vw, 10rem);
+  --head-gap: clamp(2.5rem, 5.5vw, 4.5rem);
   --gap: clamp(.75rem, 1.4vw, 1rem);
   --r-sm: 4px;
   --r: 8px;
   --r-lg: 12px;
   --pill: 999px;
-  --measure: 60ch;
+  --measure: 54ch;
   --head-h: 3.75rem;
   --ease: cubic-bezier(.2,.7,.2,1);
   --strike-w: .075em;     /* Stärke des Strichs über großen Emojis */
@@ -438,76 +441,15 @@ mark.emo { margin-inline: .12em .2em; }
   align-items: end;
   padding-block: clamp(2rem, 4vw, 3.25rem) clamp(2.5rem, 5vw, 4rem);
 }
+/* Seit dem 02.12.2026 ohne die große Zahl: Satz links, Knöpfe rechts. */
 @media (min-width: 52rem) {
-  .hero-foot { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
-  .hero-foot .cta-row { grid-column: 1 / -1; }
-}
-@media (min-width: 90rem) {
-  .hero-foot { grid-template-columns: minmax(0, 34rem) minmax(0, 1fr) auto; }
-  .hero-foot .cta-row { grid-column: auto; justify-self: end; }
+  .hero-foot { grid-template-columns: minmax(0, 36rem) auto; justify-content: space-between; }
 }
 .claim {
   font-size: var(--fs-lead); line-height: 1.45;
   margin: 0; font-weight: 450; max-width: 38ch;
 }
 
-.stat { margin: 0; display: flex; align-items: flex-end; gap: 1rem; }
-.stat b {
-  font-family: var(--display); font-weight: var(--display-wt); font-stretch: var(--display-st);
-  font-size: clamp(3.5rem, 7vw, 6rem); line-height: .8;
-  color: var(--ink); font-variant-numeric: tabular-nums;
-}
-.stat span {
-  font-family: var(--mono); font-size: var(--fs-label); font-weight: 500;
-  letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2);
-  line-height: 1.5; max-width: 18ch; padding-bottom: .15rem;
-}
-
-/* ---------- Laufband ----------
-   Gestrichene Codes mit Bedeutung, Regel für Kampagnenmedien. Seit dem
-   21.11.2026 auf der zweiten Fläche statt auf Schwarz, die Codes in
-   Schrift, der Strich rot, die Bedeutung klein in Mono. */
-
-.ticker-box {
-  position: relative; background: var(--surface); color: var(--ink);
-  border-block: 1px solid var(--line-soft);
-}
-html:not(.js) .ticker-box { display: none; }
-.ticker { overflow: hidden; padding-block: clamp(1rem, 2vw, 1.4rem) 2.25rem; }
-.ticker-track { display: flex; align-items: flex-start; width: max-content; animation: roll 400s linear infinite; }
-.ticker:hover .ticker-track, .ticker-box.is-paused .ticker-track { animation-play-state: paused; }
-.tk {
-  display: inline-grid; justify-items: start; row-gap: .45rem;
-  margin-inline: clamp(.9rem, 2vw, 1.5rem); white-space: nowrap;
-}
-.tk-code {
-  position: relative;
-  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
-  font-size: clamp(1.375rem, 2.6vw, 2.25rem); line-height: 1.05;
-  letter-spacing: -.01em; color: var(--ink);
-}
-.tk-code::after {
-  content: ""; position: absolute; left: -.06em; right: -.06em; top: 54%;
-  height: .1em; background: var(--red); transform: rotate(-2deg);
-}
-.tk-k {
-  font-family: var(--mono); font-size: .625rem; font-weight: 450; line-height: 1.45;
-  letter-spacing: .01em; color: var(--ink-2);
-  white-space: normal; width: max-content; max-width: 30ch;
-}
-.ticker-btn {
-  position: absolute; right: var(--pad); bottom: .45rem;
-  font-family: var(--mono); font-size: .625rem; font-weight: 500; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--ink); background: var(--card);
-  border: 1px solid var(--line); border-radius: var(--pill); padding: .25rem .65rem; cursor: pointer;
-}
-.ticker-btn:hover { border-color: var(--ink); }
-@keyframes roll { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none; }
-  .ticker { overflow-x: auto; scrollbar-width: none; }
-  .ticker::-webkit-scrollbar { display: none; }
-}
 
 /* =========================================================
    ABSCHNITTE
@@ -519,17 +461,16 @@ html:not(.js) .ticker-box { display: none; }
 }
 @supports not (overflow-x: clip) { .sec { overflow-x: hidden; } }
 
-/* Zweite Fläche für den Wechsel der Abschnitte. Seit dem 01.12.2026:
-   Kopf und Plakate Seidenweiß, Laufband Fläche, So geht's Seidenweiß,
-   Lexikon Fläche, Test Seidenweiß, Was tun Fläche, Melden Seidenweiß,
-   Mehr Fläche, Scan Seidenweiß, Erzählungen Fläche, Werkzeuge
-   Seidenweiß, Zahlen Fläche, Fragen Seidenweiß, Fuß Seidenweiß.
-   Die Übersicht (Fläche) ist seit dem 02.12.2026 weg. */
+/* Zweite Fläche für den Wechsel der Abschnitte. Seit dem 02.12.2026:
+   Kopf und Plakate Seidenweiß, So geht's Fläche, Scan Seidenweiß,
+   Lexikon Fläche, Und jetzt? Seidenweiß, Mehr wissen mit Test Fläche,
+   Werkzeuge Seidenweiß, Zahlen Fläche, Fragen Seidenweiß, Fuß Seidenweiß.
+   Laufband, Übersicht und der Linkblock „Mehr“ sind weg. */
 .sec.alt { background: var(--surface); }
 
 /* Abschnittskopf, gleich für alle Abschnitte, die Wirkebenen und
    Melden: feine Linie, Label, Überschrift links, Unterzeile rechts. */
-.sec-head, .levels-head, .melden {
+.sec-head, .levels-head, .melden, .kap {
   display: grid; grid-template-columns: 1fr; gap: 1rem 3rem;
   border-top: 1px solid var(--ink);
   padding-top: clamp(1rem, 2vw, 1.25rem);
@@ -537,20 +478,25 @@ html:not(.js) .ticker-box { display: none; }
 }
 /* Der rote Anstrich auf den Kopflinien (21.11.2026) ist seit dem
    01.12.2026 weg: Rot steht nur noch als Strich über Codes. */
-.sec-head h2, .melden h2 { font-size: var(--fs-h2); line-height: 1.02; }
-.sec-head .sub, .levels-head .sub, .melden .sub {
+.sec-head h2, .kap h2 { font-size: var(--fs-h2); line-height: 1.02; }
+.sec-head h3.d, .melden h3.d { font-size: var(--fs-h2s); line-height: 1.02; }
+.sec-head .sub, .levels-head .sub, .melden .sub, .kap .sub {
   margin: 0; font-size: var(--fs-lead); line-height: 1.5;
 }
 .sec-head .src, .levels-head .src { margin-top: 0; }
 @media (min-width: 62rem) {
-  .sec-head, .levels-head, .melden {
+  .sec-head, .levels-head, .melden, .kap {
     grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); align-items: end;
   }
-  .sec-head .eyebrow, .levels-head .eyebrow, .melden .eyebrow {
+  .sec-head .eyebrow, .levels-head .eyebrow, .melden .eyebrow, .kap .eyebrow {
     grid-column: 1 / -1; margin-bottom: .75rem;
   }
   .sec-head .src, .levels-head .src { grid-column: 2; }
 }
+
+/* Kapitelkopf „Mehr wissen“ (02.12.2026): wie ein Abschnittskopf, darunter
+   ein ganzer Abschnittsabstand bis zum ersten Teil (Test). */
+.kap { margin-bottom: var(--sec-y); }
 
 /* ---------- Scroll-Reveal (fail-safe) ---------- */
 
@@ -560,7 +506,7 @@ html:not(.js) .ticker-box { display: none; }
 
 /* ---------- Karte: eine Form für Posts, Test, Kacheln, Lexikon,
    Werkzeuge, Melde-Links, Sprechblase und Hinweis ---------- */
-.post, .quiz, .glyph-tile, .card, .mech-item, .mlink, .bubble, .gate {
+.post, .quiz, .glyph-tile, .mech-item, .mlink, .bubble, .gate {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
 }
 
@@ -821,7 +767,7 @@ html:not(.js) .ticker-box { display: none; }
 .verdict.ok .head { color: var(--safe); }
 .verdict.no .head { color: var(--hit); }
 .verdict.grey .head { color: var(--maybe); }
-.verdict p { margin: 0; color: var(--ink-2); max-width: 64ch; }
+.verdict p { margin: 0; color: var(--ink-2); max-width: 54ch; }
 .quiz-foot { display: flex; justify-content: flex-end; margin-top: 1.5rem; }
 
 .result .big {
@@ -833,24 +779,30 @@ html:not(.js) .ticker-box { display: none; }
 .result p { color: var(--ink-2); font-size: var(--fs-lead); max-width: 46ch; }
 
 /* =========================================================
-   03 CODES
+   LEXIKON: Brücke (jetzt im Zahlenband), Hinweise, Kacheln, Kopf der Erzählung
    ========================================================= */
 
 .bruecke {
   display: grid; grid-template-columns: 1fr; gap: 1rem 3rem;
   padding-block: clamp(1.25rem, 2.5vw, 1.75rem);
   border-block: 1px solid var(--line);
-  margin-bottom: clamp(2rem, 4vw, 3rem);
+  margin-top: var(--head-gap);
 }
 @media (min-width: 52rem) { .bruecke { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; } }
 .bruecke p.bruecke-h { font-size: var(--fs-h3); max-width: none; color: var(--ink); }
-.bruecke p { margin: 0; color: var(--ink-2); max-width: 58ch; }
+.bruecke p { margin: 0; color: var(--ink-2); max-width: 52ch; }
 .bruecke strong { color: var(--ink); font-weight: 650; }
 
 .lex-note {
-  max-width: 62ch; color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.55;
-  margin: 0 0 clamp(1.25rem, 3vw, 1.75rem);
+  max-width: 52ch; color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.55;
+  margin: 0;
 }
+/* Hinweise unter dem Lexikon, klein und ohne Kasten (02.12.2026). */
+.lex-notes {
+  display: grid; gap: 1.25rem 3rem; grid-template-columns: 1fr;
+  margin-top: var(--head-gap); padding-top: 1.25rem; border-top: 1px solid var(--line);
+}
+@media (min-width: 56rem) { .lex-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Kacheln: Zahl oben, Zeichen, Name unten. Seit dem 01.12.2026 beim
    Überfahren schwarze Kontur, aktiv in Fläche 2 mit schwarzer Kontur und
@@ -899,8 +851,9 @@ html:not(.js) .ticker-box { display: none; }
 .glyph-tile.is-on { background: var(--surface-2); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .glyph-tile.is-on .ico-disc { background: var(--ink); color: var(--card); box-shadow: none; }
 
-.drill:not(:empty) { margin-top: clamp(2rem, 4vw, 3rem); animation: fade .5s ease both; }
-@media (prefers-reduced-motion: reduce) { .drill:not(:empty) { animation: none; } }
+.drill-head[hidden] { display: none; }
+.drill-head { animation: fade .5s ease both; }
+@media (prefers-reduced-motion: reduce) { .drill-head { animation: none; } }
 .drill-head {
   display: flex; align-items: center; gap: 1rem 1.25rem; flex-wrap: wrap;
   border-top: 1px solid var(--ink); padding-top: 1.25rem; margin-bottom: 1.5rem;
@@ -913,53 +866,6 @@ html:not(.js) .ticker-box { display: none; }
   font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.01em;
   margin: 0; color: var(--ink); max-width: none;
 }
-
-/* Lexikon: Karten im Raster. Geschlossen ein Satz Einordnung, offen die
-   ganze Erklärung. Nichts gestrichen (21.11.2026). */
-.lex {
-  display: grid; grid-template-columns: 1fr; gap: var(--gap);
-  align-items: start;
-}
-@media (min-width: 46rem) { .lex { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 76rem) { .lex { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-.card {
-  text-align: left; padding: 1rem 1.1rem 1.05rem; cursor: pointer; color: var(--ink); font: inherit;
-  display: flex; flex-direction: column; gap: .5rem;
-  transition: border-color .2s ease, background .2s ease;
-}
-.card:hover { border-color: var(--ink); }
-/* Offene Karte in Fläche 2 mit schwarzer Kontur (01.12.2026). */
-.card[aria-expanded="true"] { background: var(--surface-2); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.card-tool {
-  display: inline-flex; align-items: center; gap: .45rem;
-  font-family: var(--mono); font-size: .625rem; font-weight: 500;
-  letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2);
-}
-.card-tool .ico { font-size: 18px; }
-.card .term {
-  font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
-  font-size: var(--fs-h4); line-height: 1.15; letter-spacing: -.005em;
-  display: flex; align-items: flex-start; gap: .75rem; justify-content: space-between;
-}
-.card .term .emo { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
-.card .term .plus { width: 1.75rem; height: 1.75rem; font-size: 1.125rem; color: var(--ink); margin-top: -.05rem; }
-.card:hover .term .plus { background: var(--surface); }
-.card[aria-expanded="true"] .term .plus { transform: rotate(45deg); background: var(--ink); border-color: var(--ink); color: var(--card); }
-.card .cat { font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .02em; line-height: 1.55; color: var(--ink-2); }
-.card .def { font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-2); display: none; max-width: 52ch; }
-.card[aria-expanded="true"] .def { display: block; }
-.card .kurz { font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); margin: 0; max-width: 52ch; }
-.card[aria-expanded="true"] .kurz { display: none; }
-.card .flag, .card .lvl {
-  align-self: flex-start; font-family: var(--mono); font-size: .625rem; font-weight: 500;
-  letter-spacing: .06em; text-transform: uppercase;
-  border-radius: var(--pill); padding: .2rem .6rem;
-}
-.card .flag { color: var(--ink); border: 1px solid var(--ink); display: none; }
-.card[aria-expanded="true"] .flag { display: inline-block; }
-.card .lvl { color: var(--maybe); border: 1px dashed var(--maybe); }
-.empty { padding: 4rem 1rem; text-align: center; font-family: var(--mono); font-size: var(--fs-xs); color: var(--ink-2); grid-column: 1/-1; }
 
 /* =========================================================
    04 WERKZEUGE
@@ -979,7 +885,7 @@ html:not(.js) .ticker-box { display: none; }
   font-family: var(--mono); font-size: var(--fs-label); font-weight: 500;
   letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
 }
-.mech-item h3 {
+.mech-item h4 {
   font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: var(--fs-h3); line-height: 1.05; letter-spacing: -.01em; margin: 0 0 .7rem;
 }
@@ -1038,13 +944,13 @@ html:not(.js) .ticker-box { display: none; }
 .faq-item summary:hover .faq-plus { background: var(--surface-2); }
 .faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--ink); border-color: var(--ink); color: var(--card); }
 .faq-a { padding: 0 0 clamp(1.25rem, 2.5vw, 1.75rem); }
-.faq-a p { margin: 0; font-size: var(--fs-lead); line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
+.faq-a p { margin: 0; font-size: var(--fs-lead); line-height: 1.6; color: var(--ink-2); max-width: 54ch; }
 
 /* =========================================================
    06 WAS TUN
    ========================================================= */
 
-.tun-top .sec-head { margin-bottom: var(--head-gap); }
+
 
 @media (prefers-reduced-motion: reduce) {
   .post { transition: none; }
@@ -1056,7 +962,8 @@ html:not(.js) .ticker-box { display: none; }
    Rot steht nur noch auf den kleinen Pfeilen, wo gehandelt wird.
    ========================================================= */
 
-.melden { margin-bottom: 0; }
+/* Seit dem 02.12.2026 direkt unter den fünf Schritten im selben Abschnitt. */
+.melden { margin: var(--sec-y) 0 0; }
 .melden-side { display: grid; gap: 1.25rem; }
 .melden-links { display: grid; gap: .6rem; }
 .mlink {
@@ -1180,7 +1087,7 @@ html:not(.js) .ticker-box { display: none; }
   letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2);
 }
 .level-ico { font-size: 34px; }
-.level h4 {
+.level h5 {
   font-family: var(--body); font-weight: 700; font-stretch: var(--body-st);
   font-size: var(--fs-h3); line-height: 1.05; letter-spacing: -.01em;
   margin: 0 0 .6rem;
@@ -1244,12 +1151,6 @@ html:not(.js) .ticker-box { display: none; }
   margin: .45rem 0 .5rem;
 }
 .step p { margin: 0; font-size: var(--fs-sm); color: var(--ink-2); max-width: 40ch; }
-
-.flow-end { margin: clamp(.5rem, 2vw, 1.5rem) 0 0; max-width: none; }
-.flow-end a {
-  font-family: var(--mono); font-size: var(--fs-label); font-weight: 500; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--ink);
-}
 
 @media (min-width: 62rem) {
   .flow { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2rem); }
@@ -1388,12 +1289,21 @@ mark::after { clip-path: inset(0 calc((1 - var(--draw, 1)) * 100%) 0 0); }
 .how-step p { margin: 0; color: var(--ink-2); max-width: 38ch; }
 
 /* =========================================================
-   02 LEXIKON (einfach): Suche, Filter, Karten
+   03 LEXIKON: Kacheln, Suche, Karten (seit 02.12.2026 ein Bereich)
    ========================================================= */
 .lexi-bar {
-  display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center;
-  margin-bottom: 1rem;
+  display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center;
+  margin: clamp(1.75rem, 3.5vw, 2.5rem) 0 .75rem;
 }
+.lexi-all {
+  font-family: var(--mono); font-size: var(--fs-label); font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--ink);
+  background: none; border: 0; padding: .5rem 0; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--line);
+  text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+}
+.lexi-all:hover { text-decoration-color: var(--ink); }
+.lexi-all[hidden] { display: none; }
 .lexi-search { flex: 1 1 16rem; max-width: 28rem; }
 .lexi-search input {
   width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
@@ -1401,22 +1311,14 @@ mark::after { clip-path: inset(0 calc((1 - var(--draw, 1)) * 100%) 0 0); }
   padding: .7rem 1.1rem; -webkit-appearance: none; appearance: none;
 }
 .lexi-search input::placeholder { color: var(--ink-2); opacity: 1; }
-.lexi-filter { display: flex; flex-wrap: wrap; gap: .4rem; }
-.lexi-filter button {
-  font-family: var(--mono); font-size: var(--fs-label); font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
-  color: var(--ink); background: transparent; border: 1.5px solid var(--ink);
-  border-radius: var(--pill); padding: .5rem .85rem; min-height: 2.5rem;
-}
-.lexi-filter button:hover { background: var(--surface-2); }
-.lexi-filter button[aria-pressed="true"] { background: var(--ink); color: var(--card); }
 .lexi-count {
   font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .06em;
-  text-transform: uppercase; color: var(--ink-2); margin: 0 0 1rem;
+  text-transform: uppercase; color: var(--ink-2); margin: 0;
 }
+.lexi-out:has(.lx), .lexi-out:has(.drill-head:not([hidden])) { margin-top: clamp(2rem, 4vw, 3rem); }
 .lexi {
   list-style: none; margin: 0; padding: 0;
-  display: grid; gap: var(--gap); grid-template-columns: 1fr; align-items: start;
+  display: grid; gap: clamp(.9rem, 1.8vw, 1.25rem); grid-template-columns: 1fr; align-items: start;
 }
 @media (min-width: 46rem) { .lexi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 76rem) { .lexi { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -1461,29 +1363,6 @@ mark::after { clip-path: inset(0 calc((1 - var(--draw, 1)) * 100%) 0 0); }
   align-self: flex-start; font-family: var(--mono); font-size: var(--fs-micro); font-weight: 600;
   letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
 }
-
-/* =========================================================
-   MEHR: Einstieg in die ausführlichen Teile
-   ========================================================= */
-.mehr-links {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; gap: 0 var(--gap); grid-template-columns: 1fr;
-}
-@media (min-width: 46rem) { .mehr-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 76rem) { .mehr-links { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.mehr-links a {
-  display: grid; gap: .2rem; padding: .9rem 0 1rem; border-top: 1px solid var(--ink);
-  text-decoration: none; color: var(--ink);
-}
-.mehr-links span {
-  font-family: var(--display); font-weight: var(--display-wt); font-stretch: var(--display-st);
-  text-transform: uppercase; font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: .95;
-}
-.mehr-links small {
-  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .06em;
-  text-transform: uppercase; color: var(--ink-2);
-}
-.mehr-links a:hover span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
 
 /* =========================================================
    PLAKATSEITEN /saftpaeckchen/, /ratte/, /geldsack/, /schlange/
@@ -1548,7 +1427,6 @@ mark::after { clip-path: inset(0 calc((1 - var(--draw, 1)) * 100%) 0 0); }
 .pk-foot { padding-block: clamp(2.5rem, 6vw, 4rem) 1.5rem; }
 .pk-foot .d { font-size: clamp(2.75rem, 12vw, 5.5rem); margin-bottom: 2rem; }
 .pk-foot p { font-size: var(--fs-xs); color: var(--ink-2); max-width: 52ch; margin: 0 0 .75rem; }
-.lexi-more-row { margin: 1.5rem 0 0; max-width: none; }
 .hero-title { letter-spacing: -.005em; }
 .pk-code.pk-col { margin-inline: auto; }
 .pk-foot .d { color: var(--ink); }

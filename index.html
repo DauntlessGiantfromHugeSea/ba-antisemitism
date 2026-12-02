@@ -14,7 +14,7 @@
      <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css">
      Dasselbe in saftpaeckchen/, ratte/, geldsack/ und schlange/index.html.
      Bis dahin zeigt die Seite Archivo als Ersatz (siehe README). -->
-<link rel="stylesheet" href="assets/styles.css?v=20261202d">
+<link rel="stylesheet" href="assets/styles.css?v=20261202e">
 <script>
   /* Scroll-Reveal nur aktivieren, wenn JS läuft — sonst bleibt alles sichtbar.
      Sicherheitsnetz: Falls app.js nicht lädt, nach 2 s alles einblenden. */
@@ -55,7 +55,8 @@
 </dialog>
 
 
-<!-- ========== KOPFLEISTE ========== -->
+<!-- ========== KOPFLEISTE ==========
+     Navigation in der Reihenfolge der Seite (02.12.2026). -->
 <div class="progress-top" aria-hidden="true"><i id="readBar"></i></div>
 
 <header class="topbar" id="topbar">
@@ -67,11 +68,10 @@
     <nav class="nav" id="nav" aria-label="Abschnitte">
       <a href="#plakate"><span>→</span>Plakate</a>
       <a href="#so"><span>01</span>So geht’s</a>
-      <a href="#lexikon"><span>02</span>Lexikon</a>
-      <a href="#test"><span>03</span>Test</a>
-      <a href="#tun"><span>04</span>Was tun</a>
-      <a href="#melden"><span>05</span>Melden</a>
-      <a href="#mehr"><span>+</span>Mehr</a>
+      <a href="#scan"><span>02</span>Scan</a>
+      <a href="#lexikon"><span>03</span>Lexikon</a>
+      <a href="#tun"><span>04</span>Und jetzt?</a>
+      <a href="#mehr"><span>+</span>Mehr wissen</a>
     </nav>
     <a class="btn mark sm topbar-cta" href="#test">Test starten</a>
   </div>
@@ -79,7 +79,9 @@
 
 
 
-<!-- ========== HERO ========== -->
+<!-- ========== HERO ==========
+     Seit dem 02.12.2026 ohne die große Zahl. Die Zahl der Einträge steht
+     jetzt klein im Lexikon. -->
 <section class="hero" id="top">
   <div class="shell">
     <div class="hero-meta">
@@ -102,10 +104,6 @@
         und spielt auf die alte Lüge an, Juden seien besonders gierig und reich. Wer Bescheid weiß,
         versteht es sofort. Hier siehst du, wie solche Codes funktionieren und warum sie wirken.
         <strong class="claim-end">Lies das Zeichen.</strong>
-      </p>
-      <p class="stat">
-        <b id="total">73</b>
-        <span>Einträge aus Fachquellen, jeder mit Beleg.</span>
       </p>
       <div class="cta-row">
         <a class="btn mark" href="#test">Test starten <span class="arr" aria-hidden="true">→</span></a>
@@ -177,21 +175,10 @@
 </section>
 
 
-<!-- Laufband: gestrichene Codes mit Kurzbedeutung aus codes.js.
-     Für Screenreader versteckt, die Alternative steht direkt davor. -->
-<div class="ticker-box">
-  <p class="sr-only">Hier läuft ein Band mit gestrichenen Codes und ihrer Bedeutung durch. Alle Codes stehen mit Erklärung und Quelle im Abschnitt 02 Lexikon.</p>
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track" id="ticker"></div>
-  </div>
-  <button type="button" class="ticker-btn" id="tickerBtn" aria-pressed="false" hidden>Laufband anhalten</button>
-</div>
-
-
 <!-- ========== 01 SO GEHT'S ==========
      Drei Schritte, wie ein Code arbeitet (01.12.2026). Jeder Satz steht
      schon an anderer Stelle der Seite und ist hier nur zusammengezogen. -->
-<section id="so" class="sec">
+<section id="so" class="sec alt">
   <div class="shell">
     <div class="sec-head rv">
       <p class="eyebrow"><span class="secnum">01</span>So geht’s</p>
@@ -222,159 +209,11 @@
 </section>
 
 
-<!-- ========== 02 LEXIKON ==========
-     Einfaches Lexikon (01.12.2026): alle Einträge aus codes.js als Karten,
-     Code ungestrichen, Werkzeug in Mono, ein Satz Bedeutung, Erklärung und
-     Quelle zum Aufklappen. Filter nach Art und Suche baut app.js. -->
-<section id="lexikon" class="sec alt">
-  <div class="shell">
-    <div class="sec-head rv">
-      <p class="eyebrow"><span class="secnum">02</span>Lexikon</p>
-      <h2 class="d">Codes<br>nachschlagen.</h2>
-      <p class="sub">
-        Hier stehen alle Einträge aus Fachquellen. Jeder mit Werkzeug, Bedeutung und Quelle.
-        Such nach einem Wort oder wähl eine Art.
-      </p>
-    </div>
-    <p class="lex-note rv">
-      Das hier ist keine vollständige Liste. Codes kommen und gehen schnell. Die meisten
-      Wörter sind für sich allein nicht antisemitisch. Es kommt auf den Zusammenhang an.
-      <span class="src">Quelle: BfV S. 7 · AAS S. 6</span>
-    </p>
-    <div class="lexi-bar rv">
-      <label class="lexi-search">
-        <span class="sr-only">Lexikon durchsuchen</span>
-        <input type="search" id="lexiQ" placeholder="Suchen, zum Beispiel Ratte" autocomplete="off" spellcheck="false">
-      </label>
-      <div class="lexi-filter" id="lexiFilter" role="group" aria-label="Nach Art filtern">
-        <button type="button" data-art="alle" aria-pressed="true">Alle</button>
-        <button type="button" data-art="emoji" aria-pressed="false">Emoji</button>
-        <button type="button" data-art="wort" aria-pressed="false">Wort</button>
-        <button type="button" data-art="zahl" aria-pressed="false">Zahl</button>
-        <button type="button" data-art="zeichen" aria-pressed="false">Zeichen</button>
-      </div>
-    </div>
-    <p class="lexi-count" id="lexiCount" aria-live="polite"></p>
-    <ul class="lexi" id="lexi"></ul>
-    <p class="lexi-more-row"><button type="button" class="btn" id="lexiMore" hidden>Alle Einträge zeigen</button></p>
-    <noscript><p class="lex-note">Das Lexikon braucht JavaScript. Die Codes mit Bedeutung stehen auch auf den vier Plakatseiten oben.</p></noscript>
-  </div>
-</section>
-
-
-<!-- ========== 03 TEST ========== -->
-<section id="test" class="sec">
-  <div class="shell">
-    <div class="sec-head rv">
-      <p class="eyebrow"><span class="secnum">03</span>Test</p>
-      <h2 class="d">Code<br>oder nicht?</h2>
-      <p class="sub">
-        Acht Sätze, drei Antworten. Mit „Kommt auf den Kontext an“ drückst du dich nicht.
-        Oft ist genau das richtig.
-      </p>
-      <span class="src">Quelle: BfV, „Codes erkennen und einordnen“, S. 21</span>
-    </div>
-
-    <div class="quiz rv">
-      <div class="quiz-bar">
-        <span id="qPos">1 / 8</span>
-        <span class="score" id="qScore">0 richtig</span>
-      </div>
-      <div class="progress"><i id="qBar" style="width:0%"></i></div>
-      <div class="quiz-body">
-        <p class="prompt d" id="qPrompt"></p>
-        <p class="prompt-ctx" id="qCtx"></p>
-        <div class="choices" id="qChoices"></div>
-        <div id="qVerdict" aria-live="polite"></div>
-        <div class="quiz-foot" id="qFoot"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ========== 04 WAS TUN ========== -->
-<section id="tun" class="sec alt">
-  <div class="shell">
-    <div class="tun-top rv">
-      <div class="sec-head">
-        <p class="eyebrow"><span class="secnum">04</span>Was tun</p>
-        <h2 class="d">Du siehst so was.<br>Und jetzt?</h2>
-        <p class="sub">
-          Fünf Dinge, die du tun kannst.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Ablauf als Grafik (Umbau 07.11.2026), Daten aus ACTIONS. -->
-  <div class="shell">
-    <ol class="flow rv" id="acts" aria-label="Fünf Schritte nacheinander"></ol>
-    <p class="flow-end rv"><a href="#melden">Weiter zu 05 Melden <span aria-hidden="true">↓</span></a></p>
-  </div>
-</section>
-
-
-<!-- ========== 05 MELDEN ========== -->
-<section id="melden" class="sec">
-  <div class="shell">
-    <div class="melden rv">
-      <p class="eyebrow"><span class="secnum">05</span>Melden</p>
-      <h2 class="d">Etwas<br>gesehen?</h2>
-      <div class="melden-side">
-        <p class="sub">
-          Schau nicht weg. Antisemitische Vorfälle kannst du melden, auch wenn sie nicht
-          strafbar sind.
-        </p>
-        <div class="melden-links">
-          <a class="mlink" href="https://www.verfassungsschutz.de/DE/service/buerger-und-betroffene/hinweistelefon/hinweis-geben_node.html" target="_blank" rel="noopener noreferrer">
-            <span class="mlink-k">BfV</span>
-            <span class="mlink-t">Hinweis geben</span>
-            <span class="arr" aria-hidden="true">↗</span>
-          </a>
-          <a class="mlink" href="https://report-antisemitism.de" target="_blank" rel="noopener noreferrer">
-            <span class="mlink-k">RIAS</span>
-            <span class="mlink-t">Vorfall melden</span>
-            <span class="arr" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ========== MEHR ==========
-     Seit dem 01.12.2026 stehen die ausführlichen Teile hier unten:
-     Scan, Codes nach Erzählungen, Werkzeuge mit Wirkebenen, Zahlen
-     und Fragen. Die Codes-Übersicht (Formen mal Werkzeuge) ist seit dem
-     02.12.2026 auf Dustyns Wunsch von der Seite genommen und steht in
-     der Git-Historie. -->
-<section id="mehr" class="sec alt mehr">
-  <div class="shell">
-    <div class="sec-head rv">
-      <p class="eyebrow">Mehr</p>
-      <h2 class="d">Mehr<br>wissen.</h2>
-      <p class="sub">
-        Für alle, die tiefer einsteigen wollen. Hier kannst du Posts selbst scannen,
-        die Codes nach Erzählungen ansehen und mehr über die Werkzeuge lesen.
-      </p>
-    </div>
-    <ul class="mehr-links rv">
-      <li><a href="#scan"><span>Scan</span><small>Vier ausgedachte Posts</small></a></li>
-      <li><a href="#codes"><span>Erzählungen</span><small>Codes nach Thema</small></a></li>
-      <li><a href="#mechanik"><span>Werkzeuge</span><small>Sechs Werkzeuge, vier Ebenen</small></a></li>
-      <li><a href="#fragen"><span>Fragen</span><small>Sechs typische Einwände</small></a></li>
-    </ul>
-  </div>
-</section>
-
-
-<!-- ========== MEHR: SCAN ========== -->
+<!-- ========== 02 SCAN ========== -->
 <section id="scan" class="sec">
   <div class="shell">
     <div class="sec-head rv">
-      <p class="eyebrow"><span class="secnum">Mehr</span>Scan</p>
+      <p class="eyebrow"><span class="secnum">02</span>Scan</p>
       <h2 class="d">Vier Posts.<br>Vierzehn Codes.</h2>
       <p class="sub">
         Die vier Posts sind ausgedacht. Sie sind aber so gebaut wie Bildunterschriften und Kommentare,
@@ -400,65 +239,164 @@
 </section>
 
 
-<!-- ========== MEHR: CODES NACH ERZÄHLUNGEN ========== -->
-<section id="codes" class="sec alt">
+<!-- ========== 03 LEXIKON ==========
+     Seit dem 02.12.2026 ein Bereich statt zwei: Die sieben Kacheln der
+     Erzählungen sind der Einstieg ins Lexikon. Ein Klick auf eine Kachel
+     zeigt darunter die Codes dieser Erzählung als Lexikonkarten. Die Suche
+     findet über alle Einträge. Die Filterleiste nach Art ist weg, die
+     Werkzeug-Zeichen auf den Karten bleiben. Vorher gab es das Lexikon
+     (Abschnitt 02) und die Erzählungen (unter Mehr) getrennt. -->
+<section id="lexikon" class="sec alt" aria-labelledby="lexikonTitle">
   <div class="shell">
     <div class="sec-head rv">
-      <p class="eyebrow"><span class="secnum">Mehr</span>Erzählungen</p>
-      <h2 class="d">Sechs<br>Erzählungen.</h2>
+      <p class="eyebrow"><span class="secnum">03</span>Lexikon</p>
+      <h2 class="d" id="lexikonTitle">Codes<br>nachschlagen.</h2>
       <p class="sub">
-        Jede Erzählung hat ihre eigenen Bilder. Das Zeichen auf jedem Feld zeigt, wie die Erzählung
-        funktioniert. Ihre Bilder zeigt es bewusst nicht. Wähl ein Feld und du siehst die Codes dahinter.
-        Das siebte Feld ist keine Erzählung: Zahlen und Zeichen sind Werkzeuge, mit denen alle sechs
-        verschlüsselt werden.
+        Jede Erzählung hat ihre eigenen Bilder. Wähl ein Feld und du siehst die Codes dahinter.
+        Du kannst auch direkt nach einem Wort suchen.
       </p>
       <span class="src">Quelle: BfV, Kap. 2 · Werkzeuge S. 71 f.</span>
     </div>
 
-    <aside class="bruecke rv">
-      <p class="bruecke-h d">Nicht nur rechts.</p>
-      <div>
-        <p>
-          Antisemitismus verbindet Gruppen, die sonst wenig gemeinsam haben:
-          Rechtsextreme, Verschwörungsgläubige, Islamisten, christliche Fundamentalisten und Linke.
-          Fachleute nennen das <strong>Brückennarrativ</strong>. Auch in der Mitte der Gesellschaft ist
-          Antisemitismus verbreitet. Wer ihn nur bei Rechten sucht, übersieht den größeren Teil.
-        </p>
-        <span class="src">Quelle: BfV, „Ideologie als Brückennarrativ“, S. 15–17 · Regishut gliedert die Codes genau nach diesen Spektren</span>
-      </div>
-    </aside>
-
-
     <div class="glyphs rv" id="glyphs" role="group" aria-label="Erzählung wählen"></div>
 
-    <div class="drill" id="drill" aria-live="polite"></div>
+    <div class="lexi-bar">
+      <label class="lexi-search">
+        <span class="sr-only">Alle Einträge durchsuchen</span>
+        <input type="search" id="lexiQ" placeholder="Oder suchen, zum Beispiel Ratte" autocomplete="off" spellcheck="false" aria-controls="lexiOut">
+      </label>
+      <button type="button" class="lexi-all" id="lexiAll" aria-controls="lexiOut" aria-expanded="false" hidden>Alle Einträge zeigen</button>
+    </div>
+    <p class="lexi-count" id="lexiCount" aria-live="polite">73 Einträge aus Fachquellen, jeder mit Beleg.</p>
+
+    <div class="lexi-out" id="lexiOut">
+      <div class="drill-head" id="drillHead" hidden></div>
+      <ul class="lexi" id="lexi"></ul>
+    </div>
+
+    <div class="lex-notes">
+      <p class="lex-note">
+        Das hier ist keine vollständige Liste. Codes kommen und gehen schnell. Die meisten
+        Wörter sind für sich allein nicht antisemitisch. Es kommt auf den Zusammenhang an.
+        <span class="src">Quelle: BfV S. 7 · AAS S. 6</span>
+      </p>
+      <p class="lex-note">
+        Das Zeichen auf jedem Feld zeigt, wie die Erzählung funktioniert. Ihre Bilder zeigt es bewusst nicht.
+        Das siebte Feld ist keine Erzählung: Zahlen und Zeichen sind Werkzeuge, mit denen alle sechs
+        verschlüsselt werden.
+      </p>
+    </div>
+    <noscript><p class="lex-note">Das Lexikon braucht JavaScript. Die Codes mit Bedeutung stehen auch auf den vier Plakatseiten oben.</p></noscript>
   </div>
 </section>
 
 
-<!-- ========== MEHR: WERKZEUGE ========== -->
-<section id="mechanik" class="sec">
+<!-- ========== 04 UND JETZT? ==========
+     Seit dem 02.12.2026 stehen Was tun und Melden in einem Abschnitt. -->
+<section id="tun" class="sec">
   <div class="shell">
     <div class="sec-head rv">
-      <p class="eyebrow"><span class="secnum">Mehr</span>Werkzeuge</p>
-      <h2 class="d">Wie das<br>funktioniert.</h2>
+      <p class="eyebrow"><span class="secnum">04</span>Was tun</p>
+      <h2 class="d">Du siehst so was.<br>Und jetzt?</h2>
+      <p class="sub">
+        Fünf Dinge, die du tun kannst.
+      </p>
+    </div>
+
+    <!-- Ablauf als Grafik (Umbau 07.11.2026), Daten aus ACTIONS. -->
+    <ol class="flow rv" id="acts" aria-label="Fünf Schritte nacheinander"></ol>
+
+    <div class="melden rv" id="melden">
+      <p class="eyebrow">Melden</p>
+      <h3 class="d">Etwas<br>gesehen?</h3>
+      <div class="melden-side">
+        <p class="sub">
+          Schau nicht weg. Antisemitische Vorfälle kannst du melden, auch wenn sie nicht
+          strafbar sind.
+        </p>
+        <div class="melden-links">
+          <a class="mlink" href="https://www.verfassungsschutz.de/DE/service/buerger-und-betroffene/hinweistelefon/hinweis-geben_node.html" target="_blank" rel="noopener noreferrer">
+            <span class="mlink-k">BfV</span>
+            <span class="mlink-t">Hinweis geben</span>
+            <span class="arr" aria-hidden="true">↗</span>
+          </a>
+          <a class="mlink" href="https://report-antisemitism.de" target="_blank" rel="noopener noreferrer">
+            <span class="mlink-k">RIAS</span>
+            <span class="mlink-t">Vorfall melden</span>
+            <span class="arr" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== MEHR WISSEN ==========
+     Seit dem 02.12.2026 gesammelt am Ende: Test, Werkzeuge mit
+     Wirkebenen, Zahlen mit dem Hinweis zum Brückennarrativ und Fragen.
+     Der frühere Block „Mehr“ mit Links auf weiter unten liegende
+     Abschnitte ist weg. Die Überschriften der Teile sind h3. -->
+<section id="mehr" class="sec alt" aria-labelledby="mehrTitle">
+  <div class="shell">
+    <div class="kap rv">
+      <p class="eyebrow"><span class="secnum">+</span>Mehr wissen</p>
+      <h2 class="d" id="mehrTitle">Mehr<br>wissen.</h2>
+      <p class="sub">
+        Für alle, die tiefer einsteigen wollen. Hier testest du dich selbst, liest, wie Codes
+        funktionieren, und findest Antworten auf Sätze, die du oft hörst.
+      </p>
+    </div>
+
+    <div id="test" class="teil">
+      <div class="sec-head rv">
+        <p class="eyebrow">Test</p>
+        <h3 class="d">Code<br>oder nicht?</h3>
+        <p class="sub">
+          Acht Sätze, drei Antworten. Mit „Kommt auf den Kontext an“ drückst du dich nicht.
+          Oft ist genau das richtig.
+        </p>
+        <span class="src">Quelle: BfV, „Codes erkennen und einordnen“, S. 21</span>
+      </div>
+
+      <div class="quiz rv">
+        <div class="quiz-bar">
+          <span id="qPos">1 / 8</span>
+          <span class="score" id="qScore">0 richtig</span>
+        </div>
+        <div class="progress"><i id="qBar" style="width:0%"></i></div>
+        <div class="quiz-body">
+          <p class="prompt d" id="qPrompt"></p>
+          <p class="prompt-ctx" id="qCtx"></p>
+          <div class="choices" id="qChoices"></div>
+          <div id="qVerdict" aria-live="polite"></div>
+          <div class="quiz-foot" id="qFoot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== MEHR WISSEN: WERKZEUGE ========== -->
+<section id="mechanik" class="sec" aria-labelledby="mechTitle">
+  <div class="shell">
+    <div class="sec-head rv">
+      <p class="eyebrow">Werkzeuge</p>
+      <h3 class="d" id="mechTitle">Wie das<br>funktioniert.</h3>
       <p class="sub">
         Hinter den Codes stecken immer wieder dieselben sechs Werkzeuge. Wenn du sie kennst,
         erkennst du auch Codes, die in keiner Liste stehen.
       </p>
       <span class="src">Quelle: BfV, „Werkzeugkasten der Umwegkommunikation“, S. 71 f.</span>
     </div>
-  </div>
 
-  <div class="shell">
     <div class="mech rv" id="mech"></div>
-  </div>
 
-  <!-- Vier Wirkebenen als Grafik (Umbau 07.11.2026), Daten aus LEVELS. -->
-  <div class="shell">
+    <!-- Vier Wirkebenen als Grafik (Umbau 07.11.2026), Daten aus LEVELS. -->
     <div class="levels rv">
       <div class="levels-head">
-        <h3 class="eyebrow">Was ein Code mit dir macht</h3>
+        <h4 class="eyebrow">Was ein Code mit dir macht</h4>
         <p class="levels-title d">Vier Ebenen.</p>
         <p class="sub">
           Ein Code wirkt nicht nur auf eine Art. Das BfV unterscheidet vier Ebenen.
@@ -472,21 +410,36 @@
 </section>
 
 
-<!-- Zahlen zur Verbreitung, Band auf der Fläche (01.12.2026) -->
-<section class="facts-band" aria-label="Zahlen zur Verbreitung">
+<!-- ========== MEHR WISSEN: ZAHLEN ==========
+     Band auf der Fläche (01.12.2026). Seit dem 02.12.2026 steht hier auch
+     der Hinweis zum Brückennarrativ, vorher bei den Erzählungen. -->
+<section id="zahlen" class="facts-band" aria-labelledby="zahlenTitle">
   <div class="shell">
-    <p class="eyebrow">So verbreitet ist das</p>
+    <h3 class="eyebrow" id="zahlenTitle">So verbreitet ist das</h3>
     <div class="facts rv" id="facts"></div>
+
+    <aside class="bruecke rv">
+      <p class="bruecke-h d">Nicht nur rechts.</p>
+      <div>
+        <p>
+          Antisemitismus verbindet Gruppen, die sonst wenig gemeinsam haben:
+          Rechtsextreme, Verschwörungsgläubige, Islamisten, christliche Fundamentalisten und Linke.
+          Fachleute nennen das <strong>Brückennarrativ</strong>. Auch in der Mitte der Gesellschaft ist
+          Antisemitismus verbreitet. Wer ihn nur bei Rechten sucht, übersieht den größeren Teil.
+        </p>
+        <span class="src">Quelle: BfV, „Ideologie als Brückennarrativ“, S. 15–17 · Regishut gliedert die Codes genau nach diesen Spektren</span>
+      </div>
+    </aside>
   </div>
 </section>
 
 
-<!-- ========== MEHR: FRAGEN ========== -->
-<section id="fragen" class="sec">
+<!-- ========== MEHR WISSEN: FRAGEN ========== -->
+<section id="fragen" class="sec" aria-labelledby="fragenTitle">
   <div class="shell">
     <div class="sec-head rv">
-      <p class="eyebrow"><span class="secnum">Mehr</span>Fragen</p>
-      <h2 class="d">Häufig<br>gefragt.</h2>
+      <p class="eyebrow">Fragen</p>
+      <h3 class="d" id="fragenTitle">Häufig<br>gefragt.</h3>
       <p class="sub">
         Sätze, die du oft hörst, und was die Quellen dazu sagen.
       </p>
@@ -509,7 +462,7 @@
       </p>
       <p>
         <b>Zum Inhalt.</b> Die Posts sind ausgedacht. Die Seite zeigt keine Bilder aus der Propaganda.
-        Text und Grafiken erklären, wie Codes arbeiten. Im Lexikon steht jeder Code mit seiner Erklärung. Auf den Plakaten, ihren Seiten, im Laufband und in den Beispielen erscheint er durchgestrichen und immer mit seiner Bedeutung.
+        Text und Grafiken erklären, wie Codes arbeiten. Im Lexikon steht jeder Code mit seiner Erklärung. Auf den Plakaten, ihren Seiten und in den Beispielen erscheint er durchgestrichen und immer mit seiner Bedeutung.
         Ohne Erklärung stehen sie nur im Test und in den Posts vor dem Scan, damit du selbst prüfen kannst.
         Codes lassen sich nie mechanisch entschlüsseln. Es kommt immer auf den Kontext an.
       </p>
@@ -548,11 +501,11 @@
   </div>
 </footer>
 
-<script src="assets/codes.js?v=20261202d"></script>
-<script src="assets/app.js?v=20261202d"></script>
+<script src="assets/codes.js?v=20261202e"></script>
+<script src="assets/app.js?v=20261202e"></script>
 <!-- GSAP 3.12.5 und ScrollTrigger lokal (GSAP Standard License, siehe README) -->
-<script src="assets/vendor/gsap-3.12.5/gsap.min.js?v=20261202d"></script>
-<script src="assets/vendor/gsap-3.12.5/ScrollTrigger.min.js?v=20261202d"></script>
-<script src="assets/motion.js?v=20261202d"></script>
+<script src="assets/vendor/gsap-3.12.5/gsap.min.js?v=20261202e"></script>
+<script src="assets/vendor/gsap-3.12.5/ScrollTrigger.min.js?v=20261202e"></script>
+<script src="assets/motion.js?v=20261202e"></script>
 </body>
 </html>

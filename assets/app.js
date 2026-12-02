@@ -200,27 +200,21 @@
     });
   });
 
-  /* Sprung von der Sprechblase zur Lexikonkarte: Suche mit dem Titel
-     füllen, Filter auf „Alle“ und zum Lexikon scrollen.
+  /* Sprung von der Sprechblase zur Lexikonkarte.
      02.12.2026: Ziel ist die Karte selbst und nicht mehr der Abschnitt.
      Sie steht knapp unter der klebenden Kopfzeile, auch auf dem Handy, und
      bekommt den Fokus, damit Tastatur und Screenreader dort weitermachen.
-     Bei mehreren Treffern (etwa Rothschild und Rockefeller) zählt die
-     Karte, deren Titel genau passt. */
+     Seit dem Zusammenlegen von Lexikon und Erzählungen (02.12.2026, abends)
+     öffnet der Sprung die Erzählung, zu der die Karte gehört. Gesucht wird
+     über den genauen Titel, so zählt bei Rothschild und Rockefeller die
+     richtige Karte. */
+  var lexApi = null;
   function zumLexikon(t) {
-    var q = $("#lexiQ"), sec = $("#lexikon");
-    if (!q || !sec) return;
-    var alle = $('#lexiFilter button[data-art="alle"]');
-    if (alle && alle.getAttribute("aria-pressed") !== "true") alle.click();
-    q.value = t;
-    q.dispatchEvent(new Event("input"));
+    var sec = $("#lexikon");
+    if (!sec) return;
     closeBubble();
+    var card = lexApi ? lexApi.open(t) : null;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var card = null;
-    $$("#lexi .lx").forEach(function (li) {
-      var h = $(".lx-t", li);
-      if (!card && !li.hidden && h && h.textContent === t) card = li;
-    });
     var ziel = card || sec;
     var kopf = $("#topbar");
     var abstand = (kopf ? kopf.getBoundingClientRect().height : 0) + 16;
@@ -231,7 +225,8 @@
       card.addEventListener("blur", function () { card.removeAttribute("tabindex"); }, { once: true });
       card.focus({ preventScroll: true });
     } else {
-      q.focus({ preventScroll: true });
+      var q = $("#lexiQ");
+      if (q) q.focus({ preventScroll: true });
     }
   }
 
@@ -554,127 +549,30 @@
   renderQuestion();
 
   /* ---------------------------------------------------------
-     3 — CODES: Glyphen-Raster mit Drill-down
-     Sechs Erzählungen und ein Werkzeugfeld. Erst antippen zeigt die Codes.
+     3 — LEXIKON mit Erzählungen (02.12.2026)
+     Ein Bereich statt zwei. Die sieben Kacheln (sechs Erzählungen und das
+     Werkzeugfeld Zeichen & Zahlen) sind der Einstieg. Ein Klick zeigt
+     darunter die Codes dieser Erzählung als Lexikonkarten, in der
+     Reihenfolge aus CODES. Die Suche findet über alle Einträge, die
+     Plakat-Codes vorn, danach alphabetisch. Ohne Auswahl steht keine Karte
+     da, der Knopf „Alle Einträge zeigen“ öffnet die ganze Liste.
+     Jede Karte: Werkzeug mit Zeichen in Mono, Titel ungestrichen, ein Satz
+     Bedeutung (bei den vier Plakat-Codes der Plakatsatz, sonst KURZ,
+     KURZ_LEXIKON oder der erste Satz der Erklärung), Erklärung und Quelle
+     zum Aufklappen. Es gibt keine neuen Texte, nur vorhandene.
+     Die frühere Filterleiste nach Art (Emoji, Wort, Zahl, Zeichen) ist weg.
+     Die Art steht weiter auf der Karte und im Suchtext, „Emoji“ findet
+     also alle Emojis.
      --------------------------------------------------------- */
-  var glyphsEl = $("#glyphs");
-  var drillEl  = $("#drill");
-  var openCat  = null;
+  (function () {
+    var glyphsEl = $("#glyphs"), lexiEl = $("#lexi"), headEl = $("#drillHead");
+    if (!glyphsEl || !lexiEl || !headEl) return;
+    var lexiQ = $("#lexiQ"), countEl = $("#lexiCount"), allBtn = $("#lexiAll");
 
-  /* Kachel: Knopf mit Zahl, Zeichen und Name. Seit dem 21.11.2026 zeigt
-     jede Kachel ein neutrales Zeichen, das den Mechanismus der Erzählung
-     zeigt und keinen Code. Strich und Satz zum alten Zeichen entfallen. */
-  CATEGORIES.forEach(function (cat) {
-    var n = CODES.filter(function (x) { return x.c === cat.id; }).length;
-    var tile = el("div", "glyph-tile");
-    tile.dataset.cat = cat.id;
-    var b = el("button", "glyph");
-    b.type = "button";
-    b.dataset.cat = cat.id;
-    b.setAttribute("aria-pressed", "false");
-    if (cat.icon) b.appendChild(discIco(cat.icon, "gl-ico"));
-    else b.classList.add("no-ico");
-    var lab = el("span", "gl-label", cat.label);
-    if (cat.tool) lab.appendChild(el("small", "gl-tag", "Werkzeug, keine Erzählung"));
-    b.appendChild(lab);
-    b.appendChild(el("span", "gl-n", String(n)));
-    b.addEventListener("click", function () { toggleCat(cat); });
-    tile.appendChild(b);
-    glyphsEl.appendChild(tile);
-  });
-
-  function toggleCat(cat) {
-    var same = openCat === cat.id;
-    openCat = same ? null : cat.id;
-
-    $$(".glyph", glyphsEl).forEach(function (g) {
-      g.setAttribute("aria-pressed", String(g.dataset.cat === openCat));
-    });
-    $$(".glyph-tile", glyphsEl).forEach(function (t) {
-      t.classList.toggle("is-on", t.dataset.cat === openCat);
-    });
-
-    drillEl.innerHTML = "";
-    if (!openCat) return;
-
-    var head = el("div", "drill-head");
-    if (cat.icon) head.appendChild(discIco(cat.icon, "drill-ico"));
-    var left = el("div", "drill-txt");
-    left.appendChild(el("p", "drill-claim", cat.claim));
-    if (cat.catSrc) left.appendChild(el("span", "src", "Quelle: " + cat.catSrc));
-    head.appendChild(left);
-    var close = el("button", "btn", "Schließen");
-    close.type = "button";
-    close.addEventListener("click", function () { toggleCat(cat); });
-    head.appendChild(close);
-    drillEl.appendChild(head);
-
-    var list = el("div", "lex");
-    CODES.filter(function (x) { return x.c === cat.id; }).forEach(function (x) {
-      var b = el("button", x.lvl === "kontext" ? "card is-kontext" : "card");
-      b.type = "button";
-      b.dataset.t = x.t;
-      b.setAttribute("aria-expanded", "false");
-
-      var term = el("div", "term");
-      /* Seit dem 21.11.2026 steht im Lexikon nichts gestrichen, weil jeder
-         Eintrag seine Einordnung direkt daneben zeigt. Titel mit Emoji heißen
-         „Name / Emoji“, etwa „Ratte / 🐀“, wie auf den Plakaten. */
-      var name = el("span", "term-t");
-      x.t.split(" / ").forEach(function (part, i) {
-        if (i) name.appendChild(document.createTextNode(" / "));
-        var isEmo = /\p{Extended_Pictographic}/u.test(part);
-        name.appendChild(el("span", isEmo ? "emo" : null, part));
-      });
-      term.appendChild(name);
-      term.appendChild(el("span", "plus", "+"));
-      /* Werkzeug des Eintrags mit seinem Zeichen, wie im Abschnitt
-         Werkzeuge (Feld w in CODES). */
-      var tool = TOOL_BY_ID[x.w];
-      if (tool) {
-        var tw = el("span", "card-tool");
-        tw.appendChild(ico("werkzeug-" + tool.id));
-        tw.appendChild(document.createTextNode(tool.label));
-        b.appendChild(tw);
-      }
-      b.appendChild(term);
-      /* Urteilsstufe wie im Test. Solche Einträge gelten nicht als Code
-         und stehen deshalb ungestrichen, aber immer mit dieser Marke. */
-      if (x.lvl === "kontext") b.appendChild(el("span", "lvl", "Kommt auf den Kontext an"));
-      /* Seit dem 21.11.2026 steht jeder Code schon in der geschlossenen Karte
-         mit einem Satz Einordnung: die Kurzbedeutung aus KURZ oder der erste
-         Satz der Erklärung. Die ganze Erklärung klappt darunter auf. */
-      var kurzSatz = (typeof KURZ !== "undefined" && KURZ[x.t]) || (typeof KURZ_LEXIKON !== "undefined" && KURZ_LEXIKON[x.t]) || (x.d.match(/^.*?[^\d\s][.!?](?=\s+[A-ZÄÖÜ„"(]|$)/) || [x.d])[0];
-      b.appendChild(el("p", "kurz", kurzSatz));
-      b.appendChild(el("div", "def", x.d));
-      b.appendChild(el("div", "cat", "Quelle: " + x.src + KONTEXT));
-      if (x.flag) b.appendChild(el("span", "flag", x.flag));
-
-      b.addEventListener("click", function () {
-        var open = b.getAttribute("aria-expanded") === "true";
-        b.setAttribute("aria-expanded", String(!open));
-      });
-      list.appendChild(b);
-    });
-    drillEl.appendChild(list);
-  }
-
-  $("#total").textContent = String(CODES.length);
-
-  /* ---------------------------------------------------------
-     2 — EINFACHES LEXIKON (01.12.2026)
-     Alle Einträge aus CODES als Karten, alphabetisch. Code ungestrichen
-     wie im Lexikon üblich, Werkzeug in Mono, ein Satz Bedeutung (bei den
-     vier Plakat-Codes der Plakatsatz, sonst KURZ oder der erste Satz der
-     Erklärung), Erklärung und Quelle zum Aufklappen. Filter nach Art und
-     Suche. Es gibt keine neuen Texte, nur vorhandene.
-     Art: Zahl (Werkzeug Zahlencode), Emoji (Emoji im Titel oder „Emoji“
-     im Namen), Zeichen (übrige optische Zeichen), Wort (alles andere).
-     --------------------------------------------------------- */
-  var lexiEl = $("#lexi");
-  if (lexiEl) {
     var PLAKAT_BY_T = {};
     if (typeof PLAKATE !== "undefined") PLAKATE.forEach(function (p) { PLAKAT_BY_T[p.t] = p; });
+    var CAT_BY_ID = {};
+    CATEGORIES.forEach(function (c) { CAT_BY_ID[c.id] = c; });
     var EMO_RE = /\p{Extended_Pictographic}/u;
     var ART_LABEL = { emoji: "Emoji", wort: "Wort", zahl: "Zahl", zeichen: "Zeichen" };
     var artOf = function (x) {
@@ -686,23 +584,21 @@
     var firstSentence = function (d) {
       return (d.match(/^.*?[^\d\s][.!?](?=\s+[A-ZÄÖÜ„"(]|$)/) || [d])[0];
     };
+    var plain = function (t) { return String(t).replace(/\u00AD/g, ""); };
     var sortKey = function (t) { return t.replace(/^[^0-9A-Za-zÄÖÜäöü]+/, "").toLowerCase(); };
-    var norm = function (t) { return String(t).toLowerCase(); };
-
-    /* Die vier Plakat-Codes stehen vorn, danach alles alphabetisch. */
+    var norm = function (t) { return plain(t).toLowerCase(); };
     var pkRank = function (x) {
       if (typeof PLAKATE === "undefined") return 99;
       for (var k = 0; k < PLAKATE.length; k++) if (PLAKATE[k].t === x.t) return k;
       return 99;
     };
-    var items = CODES.slice().sort(function (a, b) {
-      return (pkRank(a) - pkRank(b)) || sortKey(a.t).localeCompare(sortKey(b.t), "de");
-    }).map(function (x) {
+
+    /* Alle Karten einmal bauen. Angezeigt wird je nach Auswahl ein Teil. */
+    var items = CODES.map(function (x) {
       var pk = PLAKAT_BY_T[x.t];
       var art = artOf(x);
       var tool = TOOL_BY_ID[x.w];
-      /* 02.12.2026: Einträge ohne KURZ nehmen die einfache Fassung aus
-         KURZ_LEXIKON, erst danach den ersten Satz der Erklärung. */
+      var cat = CAT_BY_ID[x.c];
       var kurz = pk ? pk.satz : ((typeof KURZ !== "undefined" && KURZ[x.t]) ||
         (typeof KURZ_LEXIKON !== "undefined" && KURZ_LEXIKON[x.t]) || firstSentence(x.d));
 
@@ -738,53 +634,142 @@
         a.appendChild(arr);
         li.appendChild(a);
       }
-      lexiEl.appendChild(li);
-      return { li: li, art: art, hay: norm([x.t, kurz, x.d, tool ? tool.label : "", ART_LABEL[art]].join(" ")) };
+      return {
+        x: x, li: li,
+        hay: norm([x.t, kurz, x.d, tool ? tool.label : "", ART_LABEL[art], cat ? cat.label : ""].join(" "))
+      };
+    });
+    var alpha = items.slice().sort(function (a, b) {
+      return (pkRank(a.x) - pkRank(b.x)) || sortKey(a.x.t).localeCompare(sortKey(b.x.t), "de");
     });
 
-    /* Ohne Suche und Filter stehen zuerst nur zwölf Karten da, der Knopf
-       darunter zeigt alle. Mit Suche oder Filter steht jeder Treffer da. */
-    var LIMIT = 12, showAll = false;
-    var lexiQ = $("#lexiQ"), lexiCount = $("#lexiCount"), filterBtns = $$("#lexiFilter button");
-    var moreBtn = $("#lexiMore");
-    var curArt = "alle";
-    var applyLexi = function () {
+    /* Kacheln: Knopf mit Zahl, Zeichen und Name. Seit dem 21.11.2026 zeigt
+       jede Kachel ein neutrales Zeichen, das den Mechanismus der Erzählung
+       zeigt und keinen Code. */
+    CATEGORIES.forEach(function (cat) {
+      var n = CODES.filter(function (x) { return x.c === cat.id; }).length;
+      var tile = el("div", "glyph-tile");
+      tile.dataset.cat = cat.id;
+      var b = el("button", "glyph");
+      b.type = "button";
+      b.dataset.cat = cat.id;
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-controls", "lexiOut");
+      if (cat.icon) b.appendChild(discIco(cat.icon, "gl-ico"));
+      else b.classList.add("no-ico");
+      var lab = el("span", "gl-label", cat.label);
+      if (cat.tool) lab.appendChild(el("small", "gl-tag", "Werkzeug, keine Erzählung"));
+      b.appendChild(lab);
+      b.appendChild(el("span", "gl-n", String(n)));
+      b.addEventListener("click", function () { toggleCat(cat.id, true); });
+      tile.appendChild(b);
+      glyphsEl.appendChild(tile);
+    });
+
+    /* mode: "none" (nichts gewählt), "cat" (eine Erzählung),
+       "search" (Suche) oder "all" (ganze Liste). */
+    var mode = "none", curCat = null;
+
+    function render() {
       var q = norm(lexiQ ? lexiQ.value.trim() : "");
-      var filtered = !!q || curArt !== "alle";
-      var n = 0, shown = 0;
-      items.forEach(function (it) {
-        var ok = (curArt === "alle" || it.art === curArt) && (!q || it.hay.indexOf(q) !== -1);
-        if (ok) n++;
-        var vis = ok && (filtered || showAll || shown < LIMIT);
-        if (vis) shown++;
-        it.li.hidden = !vis;
+      var list = [];
+      if (mode === "cat") list = items.filter(function (it) { return it.x.c === curCat; });
+      else if (mode === "search") list = alpha.filter(function (it) { return it.hay.indexOf(q) !== -1; });
+      else if (mode === "all") list = alpha;
+
+      $$(".glyph", glyphsEl).forEach(function (g) {
+        g.setAttribute("aria-pressed", String(mode === "cat" && g.dataset.cat === curCat));
       });
-      if (moreBtn) moreBtn.hidden = filtered || showAll || n <= LIMIT;
-      if (lexiCount) {
-        lexiCount.textContent = !filtered
-          ? (shown < n ? shown + " von " + n + " Einträgen" : n + " Einträge")
-          : (n ? n + " von " + items.length + " Einträgen" : "Nichts gefunden. Versuch ein anderes Wort.");
+      $$(".glyph-tile", glyphsEl).forEach(function (t) {
+        t.classList.toggle("is-on", mode === "cat" && t.dataset.cat === curCat);
+      });
+
+      /* Kopf der gewählten Erzählung: Zeichen, Satz, Quelle, Schließen. */
+      headEl.innerHTML = "";
+      headEl.hidden = mode !== "cat";
+      var cat = mode === "cat" ? CAT_BY_ID[curCat] : null;
+      if (cat) {
+        if (cat.icon) headEl.appendChild(discIco(cat.icon, "drill-ico"));
+        var txt = el("div", "drill-txt");
+        txt.appendChild(el("p", "drill-claim", cat.claim));
+        if (cat.catSrc) txt.appendChild(el("span", "src", "Quelle: " + cat.catSrc));
+        headEl.appendChild(txt);
+        var close = el("button", "btn", "Schließen");
+        close.type = "button";
+        close.addEventListener("click", function () {
+          var id = curCat;
+          toggleCat(id, false);
+          var g = $('.glyph[data-cat="' + id + '"]', glyphsEl);
+          if (g) g.focus();
+        });
+        headEl.appendChild(close);
+      }
+
+      lexiEl.textContent = "";
+      list.forEach(function (it) { lexiEl.appendChild(it.li); });
+
+      var total = items.length;
+      if (countEl) {
+        if (mode === "cat") countEl.textContent = plain(cat.label) + ": " + list.length + (list.length === 1 ? " Eintrag" : " Einträge");
+        else if (mode === "search") countEl.textContent = list.length ? list.length + " von " + total + " Einträgen" : "Nichts gefunden. Versuch ein anderes Wort.";
+        else if (mode === "all") countEl.textContent = "Alle " + total + " Einträge. Die Plakat-Codes stehen vorn, danach geht es nach dem Alphabet.";
+        else countEl.textContent = total + " Einträge aus Fachquellen, jeder mit Beleg.";
+      }
+      if (allBtn) {
+        allBtn.hidden = false;
+        allBtn.textContent = mode === "all" ? "Liste schließen" : "Alle " + total + " Einträge zeigen";
+        allBtn.setAttribute("aria-expanded", String(mode === "all"));
+      }
+    }
+
+    /* Liegt der Anfang der Codes unter dem Bildschirm (etwa auf dem Handy
+       unter den Kacheln), rückt die Seite ihn in den Blick. */
+    function bringIntoView() {
+      var r = headEl.getBoundingClientRect();
+      if (r.top < window.innerHeight - 120) return;
+      var kopf = $("#topbar");
+      var abstand = (kopf ? kopf.getBoundingClientRect().height : 0) + 16;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: r.top + window.pageYOffset - abstand, behavior: reduce ? "auto" : "smooth" });
+    }
+
+    function toggleCat(id, fromTile) {
+      var same = mode === "cat" && curCat === id;
+      mode = same ? "none" : "cat";
+      curCat = same ? null : id;
+      if (lexiQ) lexiQ.value = "";
+      render();
+      if (!same && fromTile) bringIntoView();
+    }
+
+    if (lexiQ) lexiQ.addEventListener("input", function () {
+      mode = lexiQ.value.trim() ? "search" : "none";
+      curCat = null;
+      render();
+    });
+    if (allBtn) allBtn.addEventListener("click", function () {
+      mode = mode === "all" ? "none" : "all";
+      curCat = null;
+      if (lexiQ) lexiQ.value = "";
+      render();
+    });
+
+    /* Für den Sprung aus dem Scan: Erzählung der Karte öffnen und die
+       Karte zurückgeben. */
+    lexApi = {
+      open: function (t) {
+        var hit = null;
+        items.forEach(function (it) { if (!hit && it.x.t === t) hit = it; });
+        if (!hit) return null;
+        mode = "cat"; curCat = hit.x.c;
+        if (lexiQ) lexiQ.value = "";
+        render();
+        return hit.li;
       }
     };
-    if (moreBtn) {
-      moreBtn.textContent = "Alle " + items.length + " Einträge zeigen";
-      moreBtn.addEventListener("click", function () {
-        showAll = true;
-        applyLexi();
-        var next = items[LIMIT] && items[LIMIT].li.querySelector("summary");
-        if (next) next.focus({ preventScroll: true });
-      });
-    }
-    filterBtns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        curArt = b.dataset.art;
-        filterBtns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-        applyLexi();
-      });
-    });
-    if (lexiQ) lexiQ.addEventListener("input", applyLexi);
-    applyLexi();
-  }
+
+    render();
+  })();
 
   /* ---------------------------------------------------------
      4 — MECHANIK · ZAHLEN · WAS TUN
@@ -796,7 +781,7 @@
   if (stilEl) {
     MECHANIK.forEach(function (m) {
       var d = el("div", "mech-item stil-item");
-      d.appendChild(el("h3", null, m.h));
+      d.appendChild(el("h4", null, m.h));
       d.appendChild(el("p", null, m.p));
       d.appendChild(el("span", "src", "Quelle: " + m.src));
       stilEl.appendChild(d);
@@ -812,7 +797,7 @@
     if (w && !w.rand) top.appendChild(discIco("werkzeug-" + w.id, "mech-ico"));
     top.appendChild(el("span", "n", m.n));
     d.appendChild(top);
-    d.appendChild(el("h3", null, m.h));
+    d.appendChild(el("h4", null, m.h));
     d.appendChild(el("p", null, m.p));
     /* Beispiele sind Einträge aus CODES. Sie stehen gestrichen und immer
        mit ihrer Kurzbedeutung aus KURZ, damit kein Code ohne Erklärung
@@ -840,7 +825,7 @@
       top.appendChild(el("span", "level-n", "Ebene " + (i + 1)));
       if (l.icon) top.appendChild(discIco(l.icon, "level-ico"));
       li.appendChild(top);
-      li.appendChild(el("h4", null, l.h));
+      li.appendChild(el("h5", null, l.h));
       li.appendChild(el("p", null, l.p));
       levelsEl.appendChild(li);
     });
@@ -889,48 +874,6 @@
       });
       faqEl.appendChild(d);
     });
-  }
-
-  /* ---------------------------------------------------------
-     5 — LAUFBAND
-     Gestrichene Codes, jeder mit seiner Kurzbedeutung aus KURZ.
-     Ohne Personennamen, ohne offen Gesagtes und ohne Kontextstufe
-     (Regeln aus dem fachlichen Abgleich vom 25.10.2026). Die Liste
-     steht zweimal da, damit die Schleife nahtlos läuft. Das Band ist
-     für Screenreader versteckt, die Alternative steht im HTML.
-     --------------------------------------------------------- */
-  var tickerEl = $("#ticker");
-  if (tickerEl && typeof KURZ !== "undefined") {
-    var tickCodes = CODES.filter(function (x) {
-      return KURZ[x.t] && x.w !== "person" && x.w !== "offen" && x.lvl !== "kontext";
-    });
-    tickCodes.concat(tickCodes).forEach(function (x) {
-      var item = el("span", "tk");
-      item.appendChild(el("span", "tk-code", x.t));
-      item.appendChild(el("span", "tk-k", KURZ[x.t]));
-      tickerEl.appendChild(item);
-    });
-    var tickerBox = tickerEl.parentElement;
-    var tickBtn = $("#tickerBtn");
-    var tickReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    /* Gleichmäßiges Tempo, egal wie viele Codes im Band stehen. */
-    var setSpeed = function () {
-      var half = tickerEl.scrollWidth / 2;
-      if (half > 0) tickerEl.style.animationDuration = Math.round(half / 60) + "s";
-    };
-    if (!tickReduce) {
-      setSpeed();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(setSpeed);
-    }
-    /* Anhalten per Knopf, damit auch die Tastatur das Band stoppen kann. */
-    if (tickBtn && !tickReduce) {
-      tickBtn.hidden = false;
-      tickBtn.addEventListener("click", function () {
-        var paused = tickerBox.classList.toggle("is-paused");
-        tickBtn.setAttribute("aria-pressed", String(paused));
-        tickBtn.textContent = paused ? "Laufband weiter" : "Laufband anhalten";
-      });
-    }
   }
 
   /* ---------------------------------------------------------
@@ -996,31 +939,6 @@
     window.addEventListener("resize", function () {
       if (window.innerWidth >= 896 && nav.classList.contains("open")) setMenu(false);
     });
-  }
-
-  /* ---------------------------------------------------------
-     8 — ZAHL IM KOPF zählt hoch
-     Ohne JS steht die Zahl fest im HTML.
-     --------------------------------------------------------- */
-  var totalEl = $("#total");
-  if (totalEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var target = CODES.length, t0 = null;
-    totalEl.textContent = "0";
-    var tick = function (ts) {
-      if (t0 === null) t0 = ts;
-      var k = Math.min((ts - t0) / 1400, 1);
-      totalEl.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) window.requestAnimationFrame(tick);
-    };
-    var startCount = function () {
-      window.setTimeout(function () { window.requestAnimationFrame(tick); }, 450);
-    };
-    /* Hinter dem Eingangshinweis liefe die Zahl ungesehen ab. */
-    if (document.documentElement.classList.contains("gated")) {
-      $("#gate").addEventListener("close", startCount, { once: true });
-    } else {
-      startCount();
-    }
   }
 
   /* ---------------------------------------------------------
