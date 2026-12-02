@@ -213,7 +213,7 @@ const CODES = [
     d: "Nutzt die religiösen Speisegesetze zur Verhöhnung. Die älteste „Judensau“ am Brandenburger Dom stammt aus dem 13. Jahrhundert. Heute werden auch Schweine-Emojis verwendet, um antisemitische Aussagen zu transportieren." },
   /* Hund: 16.11.2026 Beleg aus Kommentaren ergänzt (Becker et al., 2024, S. 76). */
   { t: "Hund", c: "tier", f: "koerper", w: "bild", src: "BPB · DA",
-    d: "Abwertung als minderwertig, mit langer Tradition besonders im arabischen Raum; verwendet bei den Pogromen in Palästina der 1920er- und 1930er-Jahre." },
+    d: "Abwertung als minderwertig, mit langer Tradition; verwendet bei den Pogromen in Palästina der 1920er- und 1930er-Jahre." },
   /* Parasiten: 16.11.2026 Belege aus TikTok und Kommentaren ergänzt (BSAF, 2024a, S. 34; Becker et al., 2024, S. 77). */
   { t: "Parasiten / Flöhe / Ungeziefer", c: "tier", f: "koerper", w: "bild", src: "BfV · REG · BSAF-R · DA",
     d: "„Schmarotzer ohne eigene Schöpfungskraft“, die vom „Wirtsvolk“ lebten. Markiert jüdisches Leben als biologische Gefahr." },
@@ -439,7 +439,7 @@ const KURZ_LEXIKON = {
   "Satan / Teufel / kleiner Satan / 😈": "Setzt Jüdinnen und Juden mit dem Teufel gleich. Dieses Bild kommt aus dem Christentum.",
   "Spinne": "Das Netz der Spinne steht für Kontrolle. Ihr Blick voller Begierde soll Juden außerdem als sexuelle Bedrohung zeigen.",
   "Schwein / Judensau / 🐷": "Verhöhnt Juden mit einem Tier, das sie nach ihren religiösen Regeln nicht essen dürfen.",
-  "Hund": "Stellt Juden als minderwertig dar. Das Bild hat besonders im arabischen Raum eine lange Geschichte und wurde bei Angriffen auf Juden in Palästina in den 1920er- und 1930er-Jahren benutzt.",
+  "Hund": "Stellt Juden als minderwertig dar. Das Bild hat eine lange Geschichte und wurde bei Angriffen auf Juden in Palästina in den 1920er- und 1930er-Jahren benutzt.",
   "Gharqad-Baum": "Der Baum kommt aus einer religiösen Erzählung über das Ende der Welt. Dort heißt er „Baum der Juden“, weil er sie dann schütze.",
   "Umerziehung": "Das Wort soll an Gehirnwäsche erinnern. Es behauptet, die Deutschen würden bis heute manipuliert, damit ihr „natürliches“ Gefühl für die eigene Nation verschwindet.",
   "Holohoax / 6-Millionen-Lüge / Auschwitzlüge": "Behauptet offen, den Holocaust habe es nicht gegeben.",
