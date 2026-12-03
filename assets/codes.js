@@ -117,7 +117,9 @@ const CODES = [
   /* ---------- GELDMACHT ---------- */
   { t: "Hochfinanz", c: "geld", f: "geld", w: "ersetzung", src: "BfV · AAS",
     d: "Steht für eine angebliche „jüdische Weltfinanzkontrolle“ und zeichnet das Bild eines geheimen, staatenlenkenden Zirkels. Ähnelt dem NS-Terminus „internationales Finanzjudentum“." },
-  { t: "Globalisten", c: "geld", f: "verschwoerung", w: "ersetzung", src: "BfV · REG",
+  /* Globalisten: 02.12.2026 Kurzbedeutung um den Judenbezug und die Weltherrschaft
+     ergänzt (BfV, 2026, S. 26–27, 71; Chapelan, 2024, S. 176, 181). */
+  { t: "Globalisten", c: "geld", f: "verschwoerung", w: "ersetzung", src: "BfV · REG · DA",
     d: "Chiffre für eine „kosmopolitische Elite“ ohne Bindung an Vaterland, Kultur oder Tradition, die nationale Souveränität zugunsten internationaler Organisationen untergrabe." },
   { t: "Ostküste", c: "geld", f: "geld", w: "ersetzung", src: "BfV · AAS",
     d: "Geografischer Verweis auf den angeblich jüdisch kontrollierten Finanzstandort New York, und damit auf Jüdinnen und Juden im Allgemeinen." },
@@ -148,7 +150,7 @@ const CODES = [
     d: "„Der Jude“ ziehe im Verborgenen die Fäden und lenke so das Weltgeschehen. Verbindet alle Verschwörungsnarrative miteinander." },
   { t: "Großer Austausch / Umvolkung", c: "welt", f: "verschwoerung", w: "anspielung", src: "AAS · REG",
     d: "Behauptet, eine, jüdisch gedachte, globale Elite wolle die weiße Bevölkerung durch Einwanderung ersetzen. Bezugspunkt der Attentäter von Christchurch und Halle 2019." },
-  { t: "Great Reset", c: "welt", f: "verschwoerung", w: "anspielung", src: "BfV · AAS · REG",
+  { t: "Great Reset", c: "welt", f: "verschwoerung", w: "anspielung", src: "BfV · AAS · REG · DA",
     d: "Ursprünglich ein WEF-Konzept für die Zeit nach der Coronapandemie, umgedeutet zum Plan einer jüdisch gedachten „Elite“ zur Versklavung oder Vernichtung der Menschheit." },
   { t: "New World Order (NWO)", c: "welt", f: "verschwoerung", w: "anspielung", src: "BfV · AAS · REG",
     d: "Sammelbegriff für eine drohende „totalitäre Weltregierung“, hinter der „jüdische Strippenzieher“ stünden, um Nationalstaaten aufzulösen." },
@@ -156,10 +158,13 @@ const CODES = [
     d: "1776 gegründeter, 1785 verbotener Geheimorden. Sein Name dient heute als Chiffre für eine fiktive, im Verborgenen agierende „Weltregierung“." },
   { t: "Protokolle der Weisen von Zion", c: "welt", f: "verschwoerung", w: "anspielung", src: "REG",
     d: "Anfang des 20. Jh. verbreitete Fälschung, die einen jüdischen Plan zur Weltherrschaft behauptet. Bis heute Grundtext antisemitischer Verschwörungsideologie." },
-  { t: "QAnon / WWG1WGA", c: "welt", f: "verschwoerung", w: "anspielung", src: "AAS · REG",
+  { t: "QAnon / WWG1WGA", c: "welt", f: "verschwoerung", w: "anspielung", src: "AAS · REG · DA",
     d: "Erzählung von einer satanistischen Elite, die Kinder entführe, foltere und töte. Strukturell die Ritualmordlegende in digitaler Form." },
-  { t: "Kabale", c: "welt", f: "verschwoerung", w: "ersetzung", src: "BfV · REG",
-    d: "Ursprünglich ein Begriff der jüdischen Mystik, umgedeutet zu bösartigen „Drahtziehern“ eines industriellen Kinderhandels." },
+  /* Kabale: 03.12.2026 „Kinderhandel“ ersetzt, weil die Quelle von Entführung
+     und ritueller Folter spricht (BfV, 2026, S. 47); Mehrdeutigkeit von „cabal“
+     ergänzt (Bolton et al., 2024, S. 154). Fachliche Gegenprüfung 02.12.2026. */
+  { t: "Kabale", c: "welt", f: "verschwoerung", w: "ersetzung", src: "BfV · REG · DA",
+    d: "Ursprünglich ein Begriff der jüdischen Mystik. In antisemitischen Kreisen markiert er Juden als bösartige „Drahtzieher“, die angeblich Kinder entführen und rituell foltern. Im Englischen meint „cabal“ aber oft einfach eine kleine, mächtige Gruppe, deshalb entscheidet erst der Zusammenhang." },
   /* Neu 07.11.2026: auf TikTok belegt, mit zweiter Quelle bestätigt
      (Schnabel & Berendsen, 2024, S. 11, 14, 15, 29; BfV S. 12; AAS S. 36–37; Becker, 2024a, S. 160–162). */
   { t: "„Israel kontrolliert die Medien“", c: "welt", f: "verschwoerung", w: "anspielung", src: "BSAF · BfV · AAS · DA",
@@ -170,12 +175,17 @@ const CODES = [
   /* Neu 16.11.2026: auf TikTok und in Memes belegt (Salhi & Goldhorn, 2025,
      S. 121, 124; Jensen, 2025, S. 26; Becker et al., 2024, S. 185), von Delberg
      als „goy“ und „guter goy“ genannt (E-Mail vom 15.11.2026). */
-  { t: "„Goy“ / „guter Goy“", c: "welt", f: "verschwoerung", w: "anspielung", src: "SG · DA",
-    d: "„Goy“ ist das jiddische Wort für Nichtjuden. Im Netz wird es abwertend benutzt: Ein „guter Goy“ sei, wer sich von Juden lenken und täuschen lässt. Dahinter steckt die Erzählung einer heimlichen jüdischen Macht." },
+  /* 03.12.2026: „hebräisch und jiddisch“ nach BSAF (2026a, S. 36). */
+  { t: "„Goy“ / „guter Goy“", c: "welt", f: "verschwoerung", w: "anspielung", src: "SG · DA · BSAF-G",
+    d: "„Goy“ ist das hebräische und jiddische Wort für Nichtjuden. Im Netz wird es abwertend benutzt: Ein „guter Goy“ sei, wer sich von Juden lenken und täuschen lässt. Dahinter steckt die Erzählung einer heimlichen jüdischen Macht." },
 
   /* ---------- KRANKHEIT & BLUT ---------- */
+  /* Ritualmordlegende: 03.12.2026 Antike-Bezug gestrichen, weil er nur auf
+     Botsch (2014) steht und Botsch nicht in SOURCES ist. Jetzt „seit dem
+     Mittelalter“ wie in der Gegenrede zu Post 3 (AAS, 2021, S. 18 f.) und
+     Trient 1475 (BfV, 2026, S. 46). Fachliche Gegenprüfung 02.12.2026. */
   { t: "Ritualmordlegende", c: "bio", f: "glaube", w: "offen", src: "BfV · AAS · REG",
-    d: "Seit 1475 (Trient) tradierter Vorwurf, Jüdinnen und Juden töteten christliche Kinder, um deren Blut zu verwenden. Löste über Jahrhunderte Verfolgungswellen aus." },
+    d: "Vorwurf, Jüdinnen und Juden töteten christliche Kinder, um deren Blut zu verwenden. Die Legende gibt es seit dem Mittelalter, sie wurde über Jahrhunderte weitererzählt und taucht heute in neuen Formen wieder auf. Einer der bekanntesten Fälle ist Trient 1475. Dort wurden 14 Juden hingerichtet, nachdem man sie unter Folter zu Geständnissen gezwungen hatte." },
   { t: "Adrenochrom", c: "bio", f: "verschwoerung", w: "anspielung", src: "BfV · REG",
     d: "Fiktive Verjüngungsdroge, angeblich aus dem Blut gefolterter Kinder gewonnen. Die Ritualmordlegende in modernem Gewand." },
   { t: "Okkulte Kinderopfer", c: "bio", f: "glaube", w: "anspielung", src: "BfV",
@@ -199,7 +209,7 @@ const CODES = [
   /* Schlange: 16.11.2026 Schlangen-Emoji ergänzt (Becker et al., 2024, S. 101;
      Salhi & Goldhorn, 2025, S. 125). */
   { t: "Schlange / 🐍", c: "tier", f: "verschwoerung", w: "bild", src: "AAS · BPB · DA · SG",
-    d: "Steht für Hinterlist, Täuschung und Gefahr. „Der Jude“ nehme die Völker in den Würgegriff und vergifte die Menschheit. Verbreitet in Karikaturen im Iran und in der arabischen Welt. In Kommentaren steht heute auch das Schlangen-Emoji für Juden." },
+    d: "Steht für Hinterlist, Täuschung und Gefahr. „Der Jude“ nehme die Völker in den Würgegriff und vergifte die Menschheit. In Kommentaren steht heute auch das Schlangen-Emoji für Juden." },
   /* Spinne: 16.11.2026 Beleg als Meme ergänzt (BSAF, 2026a, S. 46). */
   { t: "Spinne", c: "tier", f: "verschwoerung", w: "bild", src: "BfV · REG · BSAF-G",
     d: "Netz und lüsterner Blick verbinden das Motiv der Kontrolle mit einer unterstellten sexuellen Bedrohlichkeit." },
@@ -211,7 +221,7 @@ const CODES = [
     d: "Nutzt die religiösen Speisegesetze zur Verhöhnung. Die älteste „Judensau“ am Brandenburger Dom stammt aus dem 13. Jahrhundert. Heute werden auch Schweine-Emojis verwendet, um antisemitische Aussagen zu transportieren." },
   /* Hund: 16.11.2026 Beleg aus Kommentaren ergänzt (Becker et al., 2024, S. 76). */
   { t: "Hund", c: "tier", f: "koerper", w: "bild", src: "BPB · DA",
-    d: "Abwertung als minderwertig, mit langer Tradition besonders im arabischen Raum; verwendet bei den Pogromen in Palästina der 1920er- und 1930er-Jahre." },
+    d: "Abwertung als minderwertig, mit langer Tradition; verwendet bei den Pogromen in Palästina der 1920er- und 1930er-Jahre." },
   /* Parasiten: 16.11.2026 Belege aus TikTok und Kommentaren ergänzt (BSAF, 2024a, S. 34; Becker et al., 2024, S. 77). */
   { t: "Parasiten / Flöhe / Ungeziefer", c: "tier", f: "koerper", w: "bild", src: "BfV · REG · BSAF-R · DA",
     d: "„Schmarotzer ohne eigene Schöpfungskraft“, die vom „Wirtsvolk“ lebten. Markiert jüdisches Leben als biologische Gefahr." },
@@ -266,19 +276,25 @@ const CODES = [
     d: "„Zionist“ bzw. „Jewish Occupied Government“: Westliche Regierungen seien Marionetten einer zionistischen bzw. jüdischen Besatzung." },
   { t: "IsraHell", c: "israel", f: "israel", w: "bild", src: "BfV · BSAF-G · DA",
     d: "Kofferwort aus Israel und Hell. Dämonisiert den Staat als Ort des „absolut Bösen“." },
+  /* Rotes Dreieck: 03.12.2026 Vorbehalt ergänzt (BfV, 2026, S. 68;
+     Bundesverband RIAS, 2026, S. 29). */
   { t: "Rotes Dreieck", c: "israel", f: "israel", w: "zeichen", src: "BfV · REG · RIAS · EH",
-    d: "Seit Ende 2023 in HAMAS-Propaganda als Zielmarkierung verwendet. 2024 vom BMI als Kennzeichen in die Verbotsverfügung aufgenommen, die Verwendung kann strafbar sein. Als Emoji 🔻 steht es auch in Drohnachrichten an Jüdinnen und Juden.", flag: "kennzeichenverbot" },
+    d: "Seit Ende 2023 in HAMAS-Propaganda als Zielmarkierung verwendet. 2024 vom BMI als Kennzeichen in die Verbotsverfügung aufgenommen, die Verwendung kann strafbar sein. Als Emoji 🔻 steht es auch in Drohnachrichten an Jüdinnen und Juden. Manche benutzen es aber nur als Zeichen des Protests für die Palästinenser, weil es an deren Flagge erinnert. Deshalb kommt es auf den Zusammenhang an.", flag: "kennzeichenverbot" },
   { t: "Kindermörder Israel", c: "israel", f: "israel", w: "anspielung", src: "BfV · AAS · REG",
     d: "Aktualisiert die Ritualmordlegende: Israel vergieße das Blut palästinensischer Kinder mit Absicht. Aus dieser Vorstellung können Vernichtungswünsche folgen." },
   /* Neu 07.11.2026: auf TikTok belegt, mit zweiter Quelle bestätigt
      (Schnabel & Berendsen, 2024, S. 18; Placzynta, 2024a, S. 64–65; Chapelan, 2024, S. 181). */
   { t: "Organraub-Vorwurf", c: "israel", f: "israel", w: "anspielung", src: "BSAF · DA",
-    d: "Behauptet, Israel habe es auf die Organe palästinensischer Kinder abgesehen. Das ist die extremste Form der alten Ritualmordlegende, nach der Juden Kindern etwas antun, um ihren Körper zu benutzen." },
+    /* 03.12.2026: „die extremste Form“ durch „eine der extremsten Formen“
+       ersetzt, wie bei Placzynta (2024a, S. 64: „In its most extreme forms“). */
+    d: "Behauptet, Israel habe es auf die Organe palästinensischer Kinder abgesehen. Das ist eine der extremsten Formen der alten Ritualmordlegende, nach der Juden Kindern etwas antun, um ihren Körper zu benutzen." },
   { t: "Apartheidstaat / Unrechtsstaat", c: "israel", f: "israel", w: "anspielung", src: "AAS · REG",
     d: "Spricht Israel Rechtsstaatlichkeit und demokratischen Charakter grundsätzlich ab. Der Begriff selbst ist nicht antisemitisch, entscheidend ist der Kontext." },
   /* Zionazis und Krebsgeschwür: 16.11.2026 Belege aus Social Media ergänzt
      (BSAF, 2026a, S. 25; Becker, 2024b, S. 376; Becker et al., 2024, S. 194, 474). */
-  { t: "Zionazis", c: "israel", f: "israel", w: "ersetzung", src: "REG · BSAF · DA",
+  /* 03.12.2026: Kürzel BSAF (Schnabel & Berendsen 2024) durch BSAF-G
+     (BSAF 2026a) ersetzt, der Beleg steht dort auf S. 25 und 62. */
+  { t: "Zionazis", c: "israel", f: "israel", w: "ersetzung", src: "REG · BSAF-G · DA",
     d: "Gleichsetzung israelischer Politik mit dem Nationalsozialismus. Verharmlost die NS-Verbrechen und kehrt Täter und Opfer um." },
   { t: "Krebsgeschwür (auf Israel bezogen)", c: "israel", f: "israel", w: "bild", src: "REG · DA",
     d: "Von islamistischen Regimen und Gruppen zur Dämonisierung Israels genutzt: Der Staat müsse „entfernt“ werden." },
@@ -322,7 +338,9 @@ const CODES = [
      S. 274, Tab. 1), von Delberg als erhobene Hand und Personen-Emojis genannt
      (E-Mail vom 15.11.2026). */
   { t: "Person mit erhobener Hand / 🙋", c: "zeichen", f: "koerper", w: "zeichen", src: "BSAF-R · LOR · CB",
-    d: "Die Person, die den rechten Arm hebt, steht in Kommentaren für den Hitlergruß. Unter Beiträgen zu Jüdinnen und Juden feiert sie den Nationalsozialismus und damit den Holocaust." },
+    /* 03.12.2026: Vorbehalt „kann“ ergänzt, weil die Bedeutung von Emojis
+       je nach Nutzung schwankt (Lorenz, 2025, S. 273). */
+    d: "Die Person, die den rechten Arm hebt, kann in Kommentaren für den Hitlergruß stehen. Unter Beiträgen zu Jüdinnen und Juden feiert sie dann den Nationalsozialismus und damit den Holocaust. Was ein Emoji bedeutet, hängt aber vom Zusammenhang ab." },
   /* Neu 16.11.2026: auf TikTok belegt (Salhi & Goldhorn, 2025, S. 136, 141),
      von Delberg als Emoji und Meme-Motiv genannt (E-Mail vom 15.11.2026). */
   { t: "Seife / 🧼", c: "zeichen", f: "koerper", w: "zeichen", src: "SG",
@@ -368,10 +386,19 @@ const CODES = [
    02.12.2026: Schwere Kurzbedeutungen für 14-Jährige vereinfacht (kurze
    Sätze, Fremdwörter ersetzt oder erklärt). Sie sind damit nicht mehr
    wörtlich aus d, sagen aber dasselbe. Liste alt → neu im Vault:
-   „Belegprüfung Geldsack, Schlange und Kurzbedeutungen (2026-12-02)“. */
+   „Belegprüfung Geldsack, Schlange und Kurzbedeutungen (2026-12-02)“.
+   02.12.2026, nach Ergänzung von Tabelle 5 im Theorieteil: Great Reset,
+   das allsehende Auge und Zionazis hier sowie Illuminati, QAnon und Kabale
+   in KURZ_LEXIKON sagen jetzt, dass bzw. wann Juden gemeint sind.
+   03.12.2026, nach der fachlichen Gegenprüfung vom 02.12.2026: Auge,
+   Globalisten, Rotes Dreieck, 🙋 und Goy hier sowie Großer Austausch,
+   Illuminati, QAnon, Kabale, Gharqad-Baum und Zionisten in KURZ_LEXIKON
+   haben einen Vorbehalt oder eine Korrektur bekommen. Liste alt → neu
+   mit Beleg im Vault, im Abschnitt „Korrekturen Website (2026-12-03)“ des
+   Berichts „Fachliche Gegenprüfung vor Schultest (2026-12-02)“. */
 const KURZ = {
   "Hochfinanz": "Steht für die Behauptung, Juden würden das Geld der ganzen Welt kontrollieren.",
-  "Globalisten": "Meint eine angebliche Elite ohne Bindung an Heimat und Kultur, die die einzelnen Staaten schwächen wolle.",
+  "Globalisten": "Meint eine angebliche Elite ohne Bindung an Heimat und Kultur, die die einzelnen Staaten schwächen wolle. Als Code sind mit dieser Elite oft Juden gemeint. Ihnen wird unterstellt, sie wollten heimlich die Welt beherrschen.",
   "Ostküste": "Meint New York als Ort der großen Banken und behauptet, Juden würden ihn kontrollieren.",
   "Wall Street": "Das Finanzviertel von New York steht hier für eine angeblich heimatlose, jüdische Geldmacht in aller Welt.",
   "Rothschild": "Der Name einer Bankiersfamilie aus dem 18. und 19. Jahrhundert steht für eine geheime „jüdische Elite“. Sie lenke angeblich Kriege, Krisen und Katastrophen.",
@@ -380,16 +407,16 @@ const KURZ = {
   "Geldsack- und Geldbündel-Emojis": "Spielen auf die alte Lüge an, Juden seien besonders gierig und reich.",
   "Puppenspieler / Marionette": "Behauptet, alle in der Politik seien nur Marionetten. Sie folgten einem „jüdischen Willen“.",
   "Strippenzieher / Drahtzieher": "„Der Jude“ ziehe im Verborgenen die Fäden und lenke so das Weltgeschehen.",
-  "Great Reset": "So nannte das Weltwirtschaftsforum einen Plan für die Zeit nach Corona. Umgedeutet wird daraus der Plan einer jüdisch gedachten „Elite“, die Menschheit zu versklaven oder zu vernichten.",
+  "Great Reset": "So nannte das Weltwirtschaftsforum einen Plan für die Zeit nach Corona. Umgedeutet wird daraus der Plan einer jüdisch gedachten „Elite“, die Menschheit zu versklaven oder zu vernichten. Ohne Bezug auf Juden oder Israel ist das Wort aber noch nicht antisemitisch. Es kommt auf den Zusammenhang an.",
   "New World Order (NWO)": "Warnt vor einer angeblichen Weltregierung, die alles bestimmen will. Dahinter stünden „jüdische Strippenzieher“.",
   "„Israel kontrolliert die Medien“": "Behauptet, Israel oder „die Zionisten“ steuerten heimlich Medien, Wirtschaft und Regierungen der Welt.",
   "„Inside-Job“ / „falsche Flagge“": "Behauptet, Israel habe den Angriff vom 7. Oktober selbst inszeniert.",
-  "„Goy“ / „guter Goy“": "„Goy“ ist das jiddische Wort für Nichtjuden. Ein „guter Goy“ sei, wer sich von Juden lenken und täuschen lässt.",
+  "„Goy“ / „guter Goy“": "„Goy“ ist das hebräische und jiddische Wort für Nichtjuden. Ein „guter Goy“ sei, wer sich von Juden lenken und täuschen lässt.",
   "Adrenochrom": "Gemeint ist eine erfundene Droge, die jung halten soll. Sie werde angeblich aus dem Blut gequälter Kinder gewonnen. Das ist die alte Ritualmordlegende in neuer Form.",
-  "Das allsehende Auge": "Das Auge ist ein Zeichen für Geheimbünde. Es soll das Gefühl geben, eine unsichtbare Macht beobachte alles.",
+  "Das allsehende Auge": "Das Auge ist ein Zeichen für Geheimbünde. In antisemitischen Posts kann es für die Illuminati stehen und damit für die Lüge, Juden würden sich heimlich verschwören, um die Welt zu beherrschen. Für sich allein ist das Auge kein antisemitisches Zeichen. Es kommt auf den Zusammenhang an.",
   "Pest / Geschwür / Krebs": "Vergleicht Jüdinnen und Juden mit einer Krankheit. Sie sollen als tödliche Gefahr für das eigene Volk erscheinen.",
   "Virus / Bazillus / #Covid1948": "Stellt Israel als Virus dar. Die 1948 steht für das Jahr, in dem Israel gegründet wurde.",
-  "Krake": "Die Krake ist eines der häufigsten Hetzbilder. Ihre Fangarme umschlingen die ganze Erde.",
+  "Krake": "Die Krake ist eines der häufigsten Hetzbilder. Ihre Fangarme umschlingen die ganze Erde. So soll das Bild zeigen, Juden beherrschten heimlich die Welt.",
   "Ratte / 🐀": "Stellt Jüdinnen und Juden als ekelhafte Schädlinge dar, die Krankheiten übertragen.",
   "Parasiten / Flöhe / Ungeziefer": "Stellt Juden als Schmarotzer dar, die von anderen Völkern leben und ihnen schaden.",
   "Kakerlake / 🪳": "Steht in Kommentaren statt des Wortes Juden.",
@@ -402,16 +429,16 @@ const KURZ = {
   "271k / 271.000 / 271": "Behauptet, in den Konzentrations- und Vernichtungslagern seien „nur“ 271.000 Menschen gestorben. Das ist Holocaustleugnung, denn ermordet wurden rund sechs Millionen Jüdinnen und Juden.",
   "ZOG / ZORG / JOG": "Die Abkürzungen stehen für eine „zionistisch“ oder „jüdisch besetzte Regierung“. Sie behaupten, westliche Regierungen seien Marionetten von Juden.",
   "IsraHell": "Verbindet Israel mit „Hell“, dem englischen Wort für Hölle. So wird der Staat als das absolut Böse dargestellt.",
-  "Rotes Dreieck": "Die Hamas markiert damit seit Ende 2023 in ihrer Propaganda, wen sie angreifen will.",
+  "Rotes Dreieck": "Die Hamas markiert damit seit Ende 2023 in ihrer Propaganda, wen sie angreifen will. Im Netz steht es auch in Drohnachrichten an Jüdinnen und Juden und markiert sie so als Ziel. Manche benutzen es aber nur als Zeichen des Protests für die Palästinenser. Nicht jedes rote Dreieck ist also eine Drohung, es kommt auf den Zusammenhang an.",
   "Kindermörder Israel": "Überträgt die alte Ritualmordlegende auf Israel. Israel töte palästinensische Kinder mit Absicht.",
   "Organraub-Vorwurf": "Behauptet, Israel habe es auf die Organe palästinensischer Kinder abgesehen.",
-  "Zionazis": "Setzt die Politik Israels mit der Politik der Nazis gleich.",
+  "Zionazis": "Setzt die Politik Israels mit der Politik der Nazis gleich. Das Wort meint dabei auch Jüdinnen und Juden insgesamt. So werden ausgerechnet die Opfer des Holocaust zu Tätern gemacht.",
   "(((Echo)))": "Dreifache Klammern markieren Personen, Firmen, Organisationen oder Gruppen als „jüdisch“, ohne es auszusprechen.",
-  "Saftpäckchen / Juice / 🧃": "„Juice“ klingt fast wie „Jews“, das englische Wort für Juden.",
+  "Saftpäckchen / Juice / 🧃": "„Juice“ klingt fast wie „Jews“, das englische Wort für Juden. Deshalb steht das Saftpäckchen in Kommentaren für Jüdinnen und Juden, ohne dass das Wort dasteht. So kommt Hetze gegen sie leichter an den Filtern der Plattformen vorbei.",
   "109 / 110": "Behauptet, Jüdinnen und Juden seien aus 109 Ländern vertrieben worden. Die 110 fordert offen, sie auch aus dem Land zu vertreiben, in dem sie heute leben.",
   "88": "Steht für „Heil Hitler“, weil H der achte Buchstabe des Alphabets ist.",
   "„der Maler“ / „Austrian Painter“": "Deckname für Adolf Hitler, nach seiner frühen Tätigkeit als Maler.",
-  "Person mit erhobener Hand / 🙋": "Die Person, die den rechten Arm hebt, steht in Kommentaren für den Hitlergruß.",
+  "Person mit erhobener Hand / 🙋": "Die Person, die den rechten Arm hebt, kann in Kommentaren für den Hitlergruß stehen. Was ein Emoji bedeutet, hängt aber vom Zusammenhang ab.",
   "Seife / 🧼": "Verhöhnt die Ermordeten des Holocaust.",
   "Feuer / 🔥": "Unter Beiträgen zu Jüdinnen und Juden steht das Feuer für die Lager des Holocaust und ihre Öfen.",
   "Israelfahne neben Ratte oder Schwein": "Die Fahne steht in solchen Kommentaren für Jüdinnen und Juden, das Tier daneben wertet sie ab.",
@@ -427,22 +454,22 @@ const KURZ = {
 const KURZ_LEXIKON = {
   "BlackRock": "Der Name einer großen Firma, die Geld anlegt, wird als Code benutzt. Er steht dann für die Behauptung, Juden würden das Geld der Welt kontrollieren.",
   "Geldjude / Wucherer": "Das Hetzbild zeigt Juden als gierige Ausbeuter. Dazu gehören Geldsäcke, Dollarzeichen und ein dicker Mann neben dünnen, ausgebeuteten Menschen.",
-  "Großer Austausch / Umvolkung": "Behauptet, eine Elite wolle die weiße Bevölkerung durch Einwanderung ersetzen. Mit der Elite sind Juden gemeint.",
-  "Illuminati": "Der Geheimbund wurde 1776 gegründet und 1785 verboten. Sein Name steht heute für eine erfundene, geheime Weltregierung.",
+  "Großer Austausch / Umvolkung": "Behauptet, eine Elite wolle die weiße Bevölkerung durch Einwanderung ersetzen. Mit der Elite sind oft Juden gemeint.",
+  "Illuminati": "Der Geheimbund wurde 1776 gegründet und 1785 verboten. Sein Name steht heute für eine erfundene, geheime Weltregierung. In antisemitischen Kreisen ist damit die Lüge gemeint, Juden würden sich heimlich verschwören, um die Welt zu beherrschen. Wer von Illuminati redet, meint aber nicht immer Juden. Es kommt auf den Zusammenhang an.",
   "Protokolle der Weisen von Zion": "Der gefälschte Text wurde Anfang des 20. Jahrhunderts verbreitet. Er behauptet, Juden hätten einen Plan, die Welt zu beherrschen.",
-  "QAnon / WWG1WGA": "Die Erzählung behauptet, eine Elite bete den Teufel an und entführe, quäle und töte Kinder.",
-  "Kabale": "Das Wort kommt aus der jüdischen Mystik. Heute meint es böse „Drahtzieher“, die angeblich in großem Stil mit Kindern handeln.",
+  "QAnon / WWG1WGA": "Die Erzählung behauptet, eine Elite bete den Teufel an und entführe, quäle und töte Kinder. Das ist die alte Lüge vom Ritualmord in neuer Form, und mit der Elite sind oft Juden gemeint. Viele Anhänger streiten das allerdings ab.",
+  "Kabale": "Das Wort kommt aus der jüdischen Mystik. Heute meint es böse „Drahtzieher“, die angeblich Kinder entführen und quälen. Antisemiten meinen damit Juden. Im Deutschen heißt Kabale aber auch einfach Intrige, und im Englischen heißt „cabal“ eine kleine, mächtige Gruppe. Ob Juden gemeint sind, zeigt deshalb erst der Zusammenhang.",
   "Ritualmordlegende": "Der falsche Vorwurf lautet, Juden töteten christliche Kinder, um ihr Blut zu benutzen.",
   "Okkulte Kinderopfer": "Steht für die Behauptung, „jüdische Kreise“ quälten und töteten nichtjüdische Kinder bei Ritualen für den Teufel.",
   "Satan / Teufel / kleiner Satan / 😈": "Setzt Jüdinnen und Juden mit dem Teufel gleich. Dieses Bild kommt aus dem Christentum.",
   "Spinne": "Das Netz der Spinne steht für Kontrolle. Ihr Blick voller Begierde soll Juden außerdem als sexuelle Bedrohung zeigen.",
   "Schwein / Judensau / 🐷": "Verhöhnt Juden mit einem Tier, das sie nach ihren religiösen Regeln nicht essen dürfen.",
-  "Hund": "Stellt Juden als minderwertig dar. Das Bild hat besonders im arabischen Raum eine lange Geschichte und wurde bei Angriffen auf Juden in Palästina in den 1920er- und 1930er-Jahren benutzt.",
-  "Gharqad-Baum": "Der Baum kommt aus einer religiösen Erzählung über das Ende der Welt. Dort heißt er „Baum der Juden“, weil er sie dann schütze.",
+  "Hund": "Stellt Juden als minderwertig dar. Das Bild hat eine lange Geschichte und wurde bei Angriffen auf Juden in Palästina in den 1920er- und 1930er-Jahren benutzt.",
+  "Gharqad-Baum": "Der Baum kommt aus einer religiösen Erzählung über das Ende der Welt. Dort heißt er „Baum der Juden“, weil er sie dann schütze. In der Erzählung kommt es am Ende zu einem Kampf, in dem sich Juden hinter Bäumen und Steinen verstecken, die sie aber verraten. Antisemitisch ist das Bild, weil es Juden als Feinde zeigt, denen ihr Untergang vorhergesagt ist. So kann es die Hemmschwelle für Gewalt gegen sie senken.",
   "Umerziehung": "Das Wort soll an Gehirnwäsche erinnern. Es behauptet, die Deutschen würden bis heute manipuliert, damit ihr „natürliches“ Gefühl für die eigene Nation verschwindet.",
   "Holohoax / 6-Millionen-Lüge / Auschwitzlüge": "Behauptet offen, den Holocaust habe es nicht gegeben.",
   "„Auschwitz = Gaza“": "Setzt Israel mit den Nazis und Gaza mit dem Vernichtungslager Auschwitz gleich.",
-  "Zionisten / ZiOS": "Wird abwertend als Ersatzwort für „die Israelis“ oder „die Juden“ benutzt.",
+  "Zionisten / ZiOS": "Zionisten sind eigentlich Menschen, die einen jüdischen Staat befürworten. Als Code wird das Wort abwertend als Ersatz für „die Israelis“ oder „die Juden“ benutzt.",
   "Apartheidstaat / Unrechtsstaat": "Behauptet, Israel sei grundsätzlich kein Rechtsstaat und keine Demokratie. Der Begriff allein ist noch kein Antisemitismus, entscheidend ist der Zusammenhang.",
   "Krebsgeschwür (auf Israel bezogen)": "Islamistische Regierungen und Gruppen nennen Israel so. Gemeint ist, der Staat müsse wie ein Geschwür „entfernt“ werden.",
   "From the river to the sea": "Viele Fachstellen lesen die Parole so, dass es Israel nicht mehr geben soll. Deutsche Gerichte haben sie teils als strafbar bewertet.",
@@ -502,8 +529,11 @@ const POSTS = [
      Leute mit Essen krank (BSAF 2026a, S. 14, 36); „offene Fragen“, die
      keine sind, nach dem „Just Asking Questions“-Prinzip (BSAF 2025, S. 12);
      Geldsack-Emojis und Rothschild in Kommentaren (Schnabel & Berendsen 2024,
-     S. 26, 27); „Marionetten“ (ebd., S. 29); Hashtags als Träger (BSAF
-     2026a, S. 28, 33). */
+     S. 26, 27); „Marionetten“ (BfV 2026, S. 35, 37; AAS 2021, S. 8 f.,
+     korrigiert am 03.12.2026, weil Schnabel & Berendsen 2024, S. 29 das Wort
+     nur für linke Israelis nennt); Hashtags als Träger (BSAF 2026a, S. 28, 33).
+     03.12.2026: Alle vier Gegenreden enden mit einem Sicherheitshinweis
+     (BSAF 2023, S. 38 f.). */
   {
     handle: "@zuckerfrei.und.wach",
     meta: "Ausgedacht · Muster: Verschwörungserzählung",
@@ -512,15 +542,15 @@ const POSTS = [
     zeit: "vor 2 Tagen",
     herzen: "8.412",
     antw: 316,
-    reply: "Hier kommt eine Verschwörungserzählung als Beifang zum Fitness-Tipp. „Ich stell ja nur Fragen“ ist dabei ein bekannter Trick, weil die Frage den Verdacht schon mitliefert. Geldsäcke und der Name Rothschild zeigen dann, wer angeblich hinter allem steckt, nämlich Jüdinnen und Juden. Den Account überzeugst du wahrscheinlich nicht, die anderen unter dem Video lesen deine Antwort aber mit.",
-    replySrc: "BSAF 2026a, S. 14 · BSAF 2025, S. 12 · Schnabel & Berendsen 2024, S. 26 f. · BSAF 2023, S. 39",
+    reply: "Hier kommt eine Verschwörungserzählung als Beifang zum Fitness-Tipp. „Ich stell ja nur Fragen“ ist dabei ein bekannter Trick, weil die Frage den Verdacht schon mitliefert. Geldsäcke und der Name Rothschild zeigen dann, wer angeblich hinter allem steckt, nämlich Jüdinnen und Juden. Den Account überzeugst du wahrscheinlich nicht, die anderen unter dem Video lesen deine Antwort aber mit. Du musst trotzdem nicht antworten, denn Melden und Blockieren reicht auch.",
+    replySrc: "BSAF 2026a, S. 14 · BSAF 2025, S. 12 · Schnabel & Berendsen 2024, S. 26 f. · BSAF 2023, S. 38 f.",
     parts: [
       { txt: "tag 47 ohne zucker 💪 mal ehrlich, wer verdient eigentlich an eurem fast food? 🤔 schaut mal nach, wem die großen konzerne gehören " },
       { mark: "💰💰", lex: "Geldsack- und Geldbündel-Emojis",
         src: "Schnabel & Berendsen 2024, S. 26 · Bundesverband RIAS 2026, S. 28 · Lorenz 2025, S. 273–274" },
       { txt: " die politiker sind eh nur " },
       { mark: "marionetten", lex: "Puppenspieler / Marionette",
-        src: "BfV S. 37 · AAS S. 8 · Schnabel & Berendsen 2024, S. 29" },
+        src: "BfV 2026, S. 35, 37 · AAS 2021, S. 8 f." },
       { txt: ". ich stell ja nur fragen 🤷 " },
       { mark: "#greatreset", lex: "Great Reset",
         src: "BfV S. 39 · AAS S. 8" },
@@ -543,8 +573,8 @@ const POSTS = [
     zeit: "vor 5 Std.",
     herzen: "214",
     antw: 12,
-    reply: "Die Zahl 271k ist eine Lüge, die den Holocaust kleinrechnen soll, denn ermordet wurden rund sechs Millionen Jüdinnen und Juden. Solche Kommentare stehen besonders oft unter Videos von Gedenkstätten, weil Streit dort Reichweite bringt. Erinnern soll übrigens verhindern, dass so etwas wieder passiert. Und „war nur Spaß“ ändert daran gar nichts, auch Witze verschieben Grenzen. Melde den Kommentar ruhig.",
-    replySrc: "BSAF 2025, S. 10 f. · Amadeu Antonio Stiftung, nichts-gegen-juden.de · AAS S. 31 · BSAF 2023, S. 29, 39",
+    reply: "Die Zahl 271k ist eine Lüge, die den Holocaust kleinrechnen soll, denn ermordet wurden rund sechs Millionen Jüdinnen und Juden. Solche Kommentare stehen besonders oft unter Videos von Gedenkstätten, weil Streit dort Reichweite bringt. Erinnern soll übrigens verhindern, dass so etwas wieder passiert. Und „war nur Spaß“ ändert daran gar nichts, auch Witze verschieben Grenzen. Du musst nicht antworten, denn Melden und Blockieren reicht auch.",
+    replySrc: "BSAF 2025, S. 10 f. · Amadeu Antonio Stiftung, nichts-gegen-juden.de · AAS S. 31 · BSAF 2023, S. 29, 38 f.",
     parts: [
       { txt: "schon wieder dieses thema 🙄 ich war nicht dabei, also hört auf mit dem " },
       { mark: "schuldkult", lex: "Schuldkult",
@@ -572,8 +602,8 @@ const POSTS = [
     zeit: "vor 1 Std.",
     herzen: "1.093",
     antw: 48,
-    reply: "Israels Regierung zu kritisieren ist okay und passiert ständig, auch in Israel selbst. Hier wird allerdings nur das Wort ausgetauscht, weil „Zios“ im Netz als Schimpfwort für Jüdinnen und Juden dient. Wer behauptet, sie würden heimlich die Nachrichten steuern, erzählt den alten Mythos von der geheimen jüdischen Macht weiter. Und „Kindermörder“ holt eine Lüge aus dem Mittelalter zurück, die Ritualmordlegende.",
-    replySrc: "Amadeu Antonio Stiftung, nichts-gegen-juden.de · BSAF 2026a, S. 25, 50 · Schnabel & Berendsen 2024, S. 14, 29",
+    reply: "Israels Regierung zu kritisieren ist okay und passiert ständig, auch in Israel selbst. Hier wird allerdings nur das Wort ausgetauscht, weil „Zios“ im Netz als Schimpfwort für Jüdinnen und Juden dient. Wer behauptet, sie würden heimlich die Nachrichten steuern, erzählt den alten Mythos von der geheimen jüdischen Macht weiter. Dass im Krieg Kinder sterben, ist schrecklich, und das darf man sagen und kritisieren. „Kindermörder“ unterstellt aber, Israel töte Kinder mit Absicht, und holt damit eine Lüge aus dem Mittelalter zurück, die Ritualmordlegende. Du musst nicht antworten, denn Melden und Blockieren reicht auch.",
+    replySrc: "Amadeu Antonio Stiftung, nichts-gegen-juden.de · BSAF 2026a, S. 25, 50 · Schnabel & Berendsen 2024, S. 14, 29 · BfV S. 61, 67 · AAS S. 18 f. · BSAF 2023, S. 38 f.",
     parts: [
       { txt: "bevor jemand heult: hab kein problem mit juden, nur mit den " },
       { mark: "zios", lex: "Zionisten / ZiOS",
@@ -604,7 +634,7 @@ const POSTS = [
     zeit: "vor 3 Std.",
     herzen: "57",
     antw: 9,
-    reply: "Auf solche Codes musst du nicht inhaltlich antworten, weil es da nichts zu widerlegen gibt. Das Saftpäckchen steht für „Jews“, und die Person mit erhobener Hand steht für den Hitlergruß. Die 109 stellt Juden so hin, als seien sie überall schädlich und deshalb zu Recht vertrieben worden. Die mitgedachte 110 ist eine Drohung. Mach einen Screenshot und melde den Kommentar. Schreib der Person im Video ruhig etwas Nettes, das brauchen Betroffene nämlich zuerst.",
+    reply: "Auf solche Codes musst du nicht inhaltlich antworten, weil es da nichts zu widerlegen gibt. Das Saftpäckchen steht hier für „Jews“, und die Person mit erhobener Hand steht hier für den Hitlergruß. Die 109 stellt Juden so hin, als seien sie überall schädlich und deshalb zu Recht vertrieben worden. Die mitgedachte 110 ist eine Drohung. Mach einen Screenshot, dann reicht es, den Kommentar zu melden und den Account zu blockieren. Schreib der Person im Video ruhig etwas Nettes, das brauchen Betroffene nämlich zuerst.",
     replySrc: "BfV S. 19, 55 · BSAF 2023, S. 38 f. · BSAF 2026a, S. 53 · BSAF 2024a, S. 33",
     parts: [
       { txt: "omg die " },
@@ -615,7 +645,7 @@ const POSTS = [
         src: "BfV S. 55" },
       { txt: " länder können sich nicht irren 🤷 wer’s checkt, checkt’s " },
       { mark: "🙋", lex: "Person mit erhobener Hand / 🙋",
-        src: "BSAF 2024a, S. 33 · Lorenz 2025, S. 274" }
+        src: "BSAF 2024a, S. 33 · Lorenz 2025, S. 273 f." }
     ]
   }
 ];
@@ -638,9 +668,13 @@ const FAQ = [
     src: "Julia Bernstein, zit. n. nichts-gegen-juden.de" },
 
   { q: "Ist Antisemitismus nicht vor allem ein Problem von rechts?",
-    kurz: "Nein. Antisemitismus verbindet Rechtsextreme, Verschwörungsgläubige, Islamisten, christliche Fundamentalisten und Linke und reicht vom Rand bis in die Mitte.",
-    a: "Nein. Antisemitismus verbindet Gruppen, die sonst wenig teilen: Rechtsextreme, Verschwörungsgläubige, Islamisten, christliche Fundamentalisten und Linke. Er reicht vom Rand bis in die Mitte. Antisemitismus, der die Erinnerung an den Holocaust abwehrt, gibt es links wie rechts.",
-    src: "BfV S. 15–17 · Leipziger Autoritarismus-Studie 2024" },
+    /* 03.12.2026, Zusammenführung mit main: „a“ und „src“ von main
+       (fachliche Gegenprüfung, „Teile der linken Szene“, BfV-Lagebild
+       2022/23). „kurz“ aus dem Redesign an main angeglichen, die
+       „christlichen Fundamentalisten“ und „Linke“ sind gestrichen. */
+    kurz: "Nein. Antisemitismus verbindet Rechtsextreme, Verschwörungsgläubige, Islamisten und Teile der linken Szene und reicht vom Rand bis in die Mitte.",
+    a: "Nein. Antisemitismus verbindet Gruppen, die sonst wenig teilen: Rechtsextreme, Verschwörungsgläubige, Islamisten und Teile der linken Szene. Er reicht vom Rand bis in die Mitte. Antisemitismus, der die Erinnerung an den Holocaust abwehrt, gibt es links wie rechts.",
+    src: "BfV S. 15–17 · BfV, Lagebild Antisemitismus 2022/23, S. 7, 55, 101 · Leipziger Autoritarismus-Studie 2024" },
 
   { q: "Wird da nicht viel hineininterpretiert?",
     a: "Berechtigte Frage. Deshalb entscheidet nie ein einzelnes Wort. Es kommt darauf an, wo etwas steht, wer es sagt, an wen und was vorausgesetzt wird. Ein starkes Zeichen ist, wenn mehrere Codes zusammenkommen. Allein kommen sie fast nie.",
@@ -758,8 +792,8 @@ const QUIZ = [
     q: "Guter Goy. Macht genau, was man ihm sagt.",
     ctx: "Kommentar unter dem Post eines Politikers, der sich gegen Antisemitismus ausspricht",
     a: "code",
-    why: "„Goy“ ist das jiddische Wort für Nichtjuden. Im Netz wird es abwertend benutzt: Ein „guter Goy“ sei, wer sich von Juden lenken und täuschen lässt. Dahinter steckt die Erzählung einer heimlichen jüdischen Macht.",
-    src: "Jensen 2025, S. 26 · Salhi & Goldhorn 2025, S. 124"
+    why: "„Goy“ ist das hebräische und jiddische Wort für Nichtjuden. Im Netz wird es abwertend benutzt: Ein „guter Goy“ sei, wer sich von Juden lenken und täuschen lässt. Dahinter steckt die Erzählung einer heimlichen jüdischen Macht.",
+    src: "Jensen 2025, S. 26 · Salhi & Goldhorn 2025, S. 124 · BSAF 2026a, S. 36"
   },
   {
     q: "BlackRock hat enormen Einfluss auf die Finanzmärkte.",
