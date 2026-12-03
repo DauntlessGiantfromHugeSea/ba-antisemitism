@@ -178,6 +178,21 @@ const CODES = [
   /* 03.12.2026: „hebräisch und jiddisch“ nach BSAF (2026a, S. 36). */
   { t: "„Goy“ / „guter Goy“", c: "welt", f: "verschwoerung", w: "anspielung", src: "SG · DA · BSAF-G",
     d: "„Goy“ ist das hebräische und jiddische Wort für Nichtjuden. Im Netz wird es abwertend benutzt: Ein „guter Goy“ sei, wer sich von Juden lenken und täuschen lässt. Dahinter steckt die Erzählung einer heimlichen jüdischen Macht." },
+  /* Neu 03.12.2026: Beobachtung aus der Praxis (siehe SOURCES), aus einem
+     schriftlichen Experteninterview vom November 2026 für die Bachelorarbeit,
+     dort in Kapitel 4.1. Eine schriftliche Quelle beschreibt den Code bisher
+     nicht. Die Bedeutung steht nur so, wie sie die befragte Person selbst
+     erklärt, ohne Namen, weil die Freigabe nur für die Arbeit gilt.
+     Erzählung und Form wie bei „Goy“ und den Strippenziehern, weil der Code
+     eine heimliche jüdische Macht über Leben, Geld und Politik unterstellt.
+     Werkzeug vage Anspielung, weil „Admin“ mit einer Bitte wörtlich keinen
+     Sinn ergibt und erst mit Vorwissen verständlich wird. Kein lvl, weil es
+     in diesem Zusammenhang ein Code ist, harmlos ist es sonst (wie Feuer).
+     Fachlich gegengeprüft am 03.12.2026: „Lüge“ wie bei Illuminati, „Wunsch
+     oder Aufforderung“ wie in der Quelle, „fast überall im Netz“ für den
+     harmlosen Gebrauch, langer Satz geteilt. */
+  { t: "Admin", c: "welt", f: "verschwoerung", w: "anspielung", src: "Beobachtung aus der Praxis",
+    d: "Unter Beiträgen von meist orthodoxen Juden findet sich „Admin“ zusammen mit einem Wunsch oder einer Aufforderung. Damit soll die Lüge angedeutet werden, Juden hätten Einfluss auf das Leben und das Geld anderer Menschen. Auch auf Entscheidungen in der Politik und auf die Wirtschaft sollen sie angeblich Einfluss haben. In den meisten Fällen ist „Admin“ aber harmlos und meint wirklich die Person, die einen Account oder eine Gruppe verwaltet. Ein Code kann es erst in diesem Zusammenhang sein, also unter solchen Beiträgen und zusammen mit einem Wunsch oder einer Aufforderung." },
 
   /* ---------- KRANKHEIT & BLUT ---------- */
   /* Ritualmordlegende: 03.12.2026 Antike-Bezug gestrichen, weil er nur auf
@@ -456,6 +471,9 @@ const KURZ_LEXIKON = {
   "Geldjude / Wucherer": "Das Hetzbild zeigt Juden als gierige Ausbeuter. Dazu gehören Geldsäcke, Dollarzeichen und ein dicker Mann neben dünnen, ausgebeuteten Menschen.",
   "Großer Austausch / Umvolkung": "Behauptet, eine Elite wolle die weiße Bevölkerung durch Einwanderung ersetzen. Mit der Elite sind oft Juden gemeint.",
   "Illuminati": "Der Geheimbund wurde 1776 gegründet und 1785 verboten. Sein Name steht heute für eine erfundene, geheime Weltregierung. In antisemitischen Kreisen ist damit die Lüge gemeint, Juden würden sich heimlich verschwören, um die Welt zu beherrschen. Wer von Illuminati redet, meint aber nicht immer Juden. Es kommt auf den Zusammenhang an.",
+  /* 03.12.2026: „Admin“ hier und nicht in KURZ, weil das Wort meistens
+     harmlos ist und ohne Zusammenhang nicht in einem Laufband stehen soll. */
+  "Admin": "Unter Beiträgen von meist orthodoxen Juden kann „Admin“ zusammen mit einer Bitte stehen. Damit wird die Lüge angedeutet, Juden hätten Einfluss auf Geld, Politik und das Leben anderer. Fast überall im Netz meint „Admin“ aber einfach die Person, die einen Account oder eine Gruppe verwaltet. Es kommt also auf den Zusammenhang an.",
   "Protokolle der Weisen von Zion": "Der gefälschte Text wurde Anfang des 20. Jahrhunderts verbreitet. Er behauptet, Juden hätten einen Plan, die Welt zu beherrschen.",
   "QAnon / WWG1WGA": "Die Erzählung behauptet, eine Elite bete den Teufel an und entführe, quäle und töte Kinder. Das ist die alte Lüge vom Ritualmord in neuer Form, und mit der Elite sind oft Juden gemeint. Viele Anhänger streiten das allerdings ab.",
   "Kabale": "Das Wort kommt aus der jüdischen Mystik. Heute meint es böse „Drahtzieher“, die angeblich Kinder entführen und quälen. Antisemiten meinen damit Juden. Im Deutschen heißt Kabale aber auch einfach Intrige, und im Englischen heißt „cabal“ eine kleine, mächtige Gruppe. Ob Juden gemeint sind, zeigt deshalb erst der Zusammenhang.",
@@ -882,4 +900,8 @@ const SOURCES = [
     d: "Chapelan, A. & Bolton, M., in Decoding antisemitism, Palgrave Macmillan, 2024, S. 353–367." },
   { k: "ADL", t: "Coded Hate: Extremists weaponize seemingly innocuous content to promote bigotry",
     d: "Anti-Defamation League, Center on Extremism, 07.08.2025, aktualisiert 2026." },
+  /* Neu 03.12.2026 für „Admin“. Ohne Namen, weil die befragte Person nur
+     die Passagen der Bachelorarbeit freigegeben hat, keine Nennung hier. */
+  { k: "Beobachtung aus der Praxis", t: "Schriftliches Experteninterview",
+    d: "Schriftliches Experteninterview vom November 2026 für die Bachelorarbeit „Gegen den Strich. Antisemitismus sichtbar machen“. Erfahrungsbericht aus der Praxis, ohne Namen." },
 ];

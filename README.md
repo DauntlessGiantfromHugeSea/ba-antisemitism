@@ -69,9 +69,9 @@ so breit wie ihr Raster, ihre Treffer erscheinen an derselben Stelle wie die
 Codes einer Kachel. Wer tippt, hebt die Kachelauswahl auf, und ein Klick auf
 eine Kachel leert die Suche. Ein Klick auf eine Kachel zeigt darunter Satz und Quelle der
 Erzählung und ihre Codes als Lexikonkarten, ein zweiter Klick oder
-„Schließen“ macht sie wieder zu. Die Suche findet über alle 73 Einträge, auch
+„Schließen“ macht sie wieder zu. Die Suche findet über alle 74 Einträge, auch
 über die Art („Emoji“) und den Namen der Erzählung. Ohne Auswahl steht keine
-Karte da. Der Knopf „Alle 73 Einträge zeigen“ öffnet die ganze Liste, die
+Karte da. Der Knopf „Alle 74 Einträge zeigen“ öffnet die ganze Liste, die
 Plakat-Codes vorn, danach nach dem Alphabet. Die Filterleiste nach Art ist
 weg, das Werkzeug mit Zeichen steht weiter auf jeder Karte. Der Hinweis
 „Das hier ist keine vollständige Liste“ steht klein unter dem Lexikon. Der Sprung aus dem Scan öffnet die Erzählung der
@@ -261,7 +261,7 @@ geldsack/           je mit index.html
 schlange/
 assets/
   styles.css    Design-Tokens und Layout, Gestaltungskommentar oben
-  codes.js      Datenbasis: 73 Einträge mit Form (f) und Werkzeug (w),
+  codes.js      Datenbasis: 74 Einträge mit Form (f) und Werkzeug (w),
                 Formen, Werkzeuge, Kurzbedeutungen (KURZ), die vier
                 Plakate (PLAKATE), 7 Kacheln, Posts, Quiz, FAQ,
                 Wirkebenen, Zahlen, Schritte
@@ -352,8 +352,9 @@ Vollbild-Menü), kein horizontaler Scroll von 320 bis 2560 px.
 
 ## Datenbasis
 
-Alle 73 Einträge stammen aus Fachpublikationen; die Zuordnung steht an jedem
-Eintrag. Die sechs Einträge vom 07.11.2026 aus dem TikTok-Bericht der
+73 der 74 Einträge stammen aus Fachpublikationen; die Zuordnung steht an jedem
+Eintrag. Der Eintrag ~~„Admin“~~ (seit 03.12.2026) stützt sich auf eine
+Beobachtung aus der Praxis, siehe unten. Die sechs Einträge vom 07.11.2026 aus dem TikTok-Bericht der
 Bildungsstätte Anne Frank haben jeweils eine zweite, unabhängige Quelle.
 Seit dem 16.11.2026 stehen im Lexikon nur noch Codes, die eine Quelle auf
 Social Media belegt. Die 50 herausgenommenen Einträge liegen mit Grund in
@@ -383,6 +384,35 @@ Kontext an“ steht und nicht als Code gilt.
 | BSAF 2025 | Bildungsstätte Anne Frank: *Der Holocaust als Meme.* 2025 |
 | CB | Chapelan, A. & Bolton, M.: Affirmation of Nazis, Hitler and the Holocaust. In *Decoding antisemitism.* 2024, S. 353–367 |
 | ADL | Anti-Defamation League: *Coded Hate.* 2025 |
+| Beobachtung aus der Praxis | Schriftliches Experteninterview vom November 2026 für die Bachelorarbeit, ohne Namen |
+
+### ~~„Admin“~~ im Lexikon (03.12.2026)
+
+Der Code ~~„Admin“~~ kann mit einem Wunsch oder einer Aufforderung unter
+Beiträgen von meist orthodoxen Juden stehen und deutet dann die Lüge an, Juden hätten
+Einfluss auf Geld, Politik und das Leben anderer. Meistens ist das Wort
+harmlos und meint die Person, die einen Account oder eine Gruppe verwaltet.
+Eine schriftliche Quelle gibt es dafür bisher nicht. Grundlage ist ein
+schriftliches Experteninterview vom November 2026 für die Bachelorarbeit
+(Kapitel 4.1), das die befragte Person am 03.12.2026 freigegeben hat. Die
+Freigabe gilt den Passagen der Arbeit, deshalb steht auf der Website als
+Quelle „Beobachtung aus der Praxis“ und kein Name. Die Bedeutung ist nur aus
+der Erklärung der befragten Person formuliert und wurde fachlich
+gegengeprüft. Der Eintrag gehört zur Erzählung Weltverschwörung mit der Form
+Verschwörung, wie „Goy“ und die Strippenzieher, und zum Werkzeug „Vage
+Anspielung“, weil das Wort mit einer Bitte wörtlich keinen Sinn ergibt. Die
+Kurzbedeutung steht in `KURZ_LEXIKON`. Im Lexikon steht der Code wie alle
+Einträge ungestrichen, überall sonst nur gestrichen und mit Bedeutung.
+
+### Zusammengeführt am 2026-12-03
+
+Die ruhige Startseite (Branch `claude/startseite-ruhig-2026-12-02`) ist mit
+dem Stand von main (299e820) zusammengeführt. Fachliche Texte und Quellen
+kommen von main, vom Umbau kommen Aufbau, Gestaltung und Kürzungen. Die
+Kurzantwort zur Frage „Problem von rechts?“ nennt deshalb wie main
+„Teile der linken Szene“ und die Quelle BfV-Lagebild 2022/23. Der Hinweis
+„Nicht nur rechts.“ bleibt gestrichen, weil diese Frage dieselbe Aussage
+trägt. Cache-Bust in allen fünf HTML-Dateien: `?v=20261203u`.
 
 ## Offen (Stand 01.12.2026)
 
