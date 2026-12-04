@@ -4,9 +4,8 @@
 
    Anlass: Dustyn am 16.11.2026: „mach mal vllt andere codes wieder
    raus und mehr die codes rein, die auf social media sind.“ Grundlage
-   ist die Antwort von Mike Samuel Delberg (E-Mail vom 15.11.2026) und
-   die Prüfung in „BA – Codes auf Social Media nach Delberg
-   (2026-11-16)“ im Vault (3 Recherche).
+   ist ein Experteninterview (E-Mail vom 15.11.2026) und die Prüfung
+   der Social-Media-Codes vom 16.11.2026 im Vault (3 Recherche).
 
    Regel: Ein Eintrag bleibt im Lexikon, wenn eine Quelle im Vault ihn
    in Posts, Kommentaren, Memes, Emojis, Hashtags, Profilen oder Chats

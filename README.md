@@ -414,6 +414,14 @@ Kurzantwort zur Frage „Problem von rechts?“ nennt deshalb wie main
 „Nicht nur rechts.“ bleibt gestrichen, weil diese Frage dieselbe Aussage
 trägt. Cache-Bust in allen fünf HTML-Dateien: `?v=20261203u`.
 
+### Geändert am 2026-12-04
+
+Die Kommentare in `assets/codes.js` und `assets/codes-archiv-2026-11-16.js`
+nennen die Fachauskunft vom 15.11.2026 nur noch als Experteninterview, weil
+die Freigabe des Namens allein für die schriftliche Arbeit gilt. Der Zähltext
+der Suche lautet jetzt „74 Einträge, jeder mit Beleg.“ und rechnet die Zahl
+weiter aus der Liste. Cache-Bust in allen fünf HTML-Dateien: `?v=20261204a`.
+
 ## Offen (Stand 01.12.2026)
 
 - **Adobe-Fonts-Kit:** Webprojekt anlegen und den Link eintragen (siehe

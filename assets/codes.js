@@ -99,9 +99,9 @@ const WERKZEUGE = [
 ];
 
 /* Umbau am 16.11.2026 (Dustyn: „mehr die codes rein, die auf social media
-   sind“). Grundlage sind die Antwort von Mike Samuel Delberg (E-Mail vom
-   15.11.2026) und die Prüfung in „BA – Codes auf Social Media nach Delberg
-   (2026-11-16)“ im Vault. Im Lexikon bleibt nur, was eine Quelle auf Social
+   sind“). Grundlage sind ein Experteninterview (E-Mail vom
+   15.11.2026) und die Prüfung der Social-Media-Codes vom 16.11.2026
+   im Vault. Im Lexikon bleibt nur, was eine Quelle auf Social
    Media belegt, also in Posts, Kommentaren, Memes, Emojis, Hashtags, Profilen
    oder Chats. 48 Einträge ohne diesen Beleg und die zwei lebenden Personen
    stehen unverändert und mit Grund in codes-archiv-2026-11-16.js. Neu sind
@@ -173,7 +173,7 @@ const CODES = [
   { t: "„Inside-Job“ / „falsche Flagge“", c: "welt", f: "verschwoerung", w: "anspielung", src: "BSAF · BfV-L · DA",
     d: "Behauptet, Israel habe den Angriff vom 7. Oktober selbst inszeniert. So werden die Opfer zu Tätern gemacht, und eine angeblich jüdische Macht soll hinter allem stecken." },
   /* Neu 16.11.2026: auf TikTok und in Memes belegt (Salhi & Goldhorn, 2025,
-     S. 121, 124; Jensen, 2025, S. 26; Becker et al., 2024, S. 185), von Delberg
+     S. 121, 124; Jensen, 2025, S. 26; Becker et al., 2024, S. 185), im Experteninterview
      als „goy“ und „guter goy“ genannt (E-Mail vom 15.11.2026). */
   /* 03.12.2026: „hebräisch und jiddisch“ nach BSAF (2026a, S. 36). */
   { t: "„Goy“ / „guter Goy“", c: "welt", f: "verschwoerung", w: "anspielung", src: "SG · DA · BSAF-G",
@@ -240,8 +240,8 @@ const CODES = [
   /* Parasiten: 16.11.2026 Belege aus TikTok und Kommentaren ergänzt (BSAF, 2024a, S. 34; Becker et al., 2024, S. 77). */
   { t: "Parasiten / Flöhe / Ungeziefer", c: "tier", f: "koerper", w: "bild", src: "BfV · REG · BSAF-R · DA",
     d: "„Schmarotzer ohne eigene Schöpfungskraft“, die vom „Wirtsvolk“ lebten. Markiert jüdisches Leben als biologische Gefahr." },
-  /* Neu 16.11.2026: auf TikTok belegt (Salhi & Goldhorn, 2025, S. 125), von
-     Delberg als Emoji und Meme-Motiv genannt (E-Mail vom 15.11.2026). Die
+  /* Neu 16.11.2026: auf TikTok belegt (Salhi & Goldhorn, 2025, S. 125), im
+     Experteninterview als Emoji und Meme-Motiv genannt (E-Mail vom 15.11.2026). Die
      Bedeutung als Ungeziefer nach BfV S. 55. */
   { t: "Kakerlake / 🪳", c: "tier", f: "koerper", w: "bild", src: "SG · BfV",
     d: "Steht in Kommentaren statt des Wortes Juden. Wie Ratten und Ungeziefer setzt die Kakerlake Menschen mit Schädlingen gleich und spricht ihnen das Menschsein ab." },
@@ -268,7 +268,7 @@ const CODES = [
   { t: "Muh 6 Gorillion", c: "schuld", f: "schuld", w: "zahl", src: "BfV · SG",
     d: "Auf Imageboards verbreitete Verhöhnung der rund sechs Millionen Ermordeten. Die bewusste Falschschreibung soll die Opferzahl lächerlich machen." },
   /* 271k: 16.11.2026 Schreibweisen und Belege ergänzt (Salhi & Goldhorn, 2025,
-     S. 135–137; BSAF, 2025, S. 10–11; ADL, 2025). Von Delberg als 271,
+     S. 135–137; BSAF, 2025, S. 10–11; ADL, 2025). Im Experteninterview als 271,
      271000 und 271k genannt (E-Mail vom 15.11.2026). */
   { t: "271k / 271.000 / 271", c: "schuld", f: "schuld", w: "zahl", src: "BfV · SG · BSAF 2025 · ADL",
     d: "Behauptet, in den Konzentrations- und Vernichtungslagern seien „nur“ 271.000 Menschen gestorben. Holocaustleugnung in Zahlenform. Auf TikTok steht die Zahl oft ohne Erklärung unter Beiträgen jüdischer Creator:innen." },
@@ -284,7 +284,7 @@ const CODES = [
   /* ---------- ISRAELBEZOGEN ---------- */
   /* Zionisten bis Rotes Dreieck: 16.11.2026 Belege aus Social Media ergänzt
      (BSAF, 2026a, S. 20, 25; BSAF, 2024a, S. 34; Becker et al., 2024, S. 50, 54;
-     Bundesverband RIAS, 2026, S. 29, 37). ZOG nennt auch Delberg (E-Mail vom 15.11.2026). */
+     Bundesverband RIAS, 2026, S. 29, 37). ZOG nennt auch das Experteninterview (E-Mail vom 15.11.2026). */
   { t: "Zionisten / ZiOS", c: "israel", f: "israel", w: "ersetzung", src: "BfV · AAS · REG · BSAF-G",
     d: "Herabwürdigender Ersatzbegriff für „die Israelis“ oder „die Juden“. Der Zionismus selbst ist eine legitime politische Bewegung, der Code kippt ihn ins Feindbild. Im Netz auch kurz „Zios“." },
   { t: "ZOG / ZORG / JOG", c: "israel", f: "verschwoerung", w: "ersetzung", src: "BfV · AAS · REG · BSAF-R",
@@ -332,7 +332,7 @@ const CODES = [
     d: "Dreifache Klammern markieren Personen, Firmen, Organisationen oder Gruppen als „jüdisch“, ohne es auszusprechen. Verbreitet hat sich das Zeichen in Foren wie 4chan, heute steht es auch in TikTok-Kommentaren, etwa als „(((they)))“ für „die Juden“." },
   /* Juice, 109 und 6MWE: 16.11.2026 Belege aus TikTok und Kommentaren ergänzt
      (Bundesverband RIAS, 2026, S. 28; Salhi & Goldhorn, 2025, S. 122–126, 135–136;
-     ADL, 2025; Becker et al., 2024, S. 361). 🧃 und 6MWE nennt auch Delberg
+     ADL, 2025; Becker et al., 2024, S. 361). 🧃 und 6MWE nennt auch das Experteninterview
      (E-Mail vom 15.11.2026). */
   { t: "Saftpäckchen / Juice / 🧃", c: "zeichen", f: "kontext", w: "ersetzung", src: "BfV · RIAS · SG · ADL",
     d: "Phonetische Nähe zu „Jews“. Als Saftkarton-Emoji verschleiert der Code antisemitische Inhalte und umgeht automatische Moderation." },
@@ -340,35 +340,35 @@ const CODES = [
     d: "Behauptet, Jüdinnen und Juden seien aus 109 Ländern vertrieben worden. Die 110 ist eine offene Aufforderung, das aktuelle Wohnland folgen zu lassen." },
   { t: "6MWE", c: "zeichen", f: "koerper", w: "zahl", src: "BfV · DA · SG",
     d: "„6 Million Wasn't Enough“. Verhöhnt die Opfer des Holocaust und fordert offen einen erneuten Genozid." },
-  /* Neu 16.11.2026: von Delberg genannt (E-Mail vom 15.11.2026). Bedeutung nach
+  /* Neu 16.11.2026: im Experteninterview genannt (E-Mail vom 15.11.2026). Bedeutung nach
      Chapelan & Bolton (2024, S. 353–354), dort mit 88 als Zahlencode; online
      belegt bei Topor (2025, S. 44) und BSAF (2024a, S. 34). */
   { t: "88", c: "zeichen", f: "koerper", w: "zahl", src: "CB · BSAF-R",
     d: "Steht für „Heil Hitler“, weil H der achte Buchstabe des Alphabets ist. Wer Hitler unter Beiträgen zu Jüdinnen und Juden feiert, rechtfertigt damit den Völkermord an ihnen." },
   /* Neu 16.11.2026: auf TikTok belegt (Salhi & Goldhorn, 2025, S. 130–132;
-     ADL, 2025), von Delberg als „der Maler“ genannt (E-Mail vom 15.11.2026). */
+     ADL, 2025), im Experteninterview als „der Maler“ genannt (E-Mail vom 15.11.2026). */
   { t: "„der Maler“ / „Austrian Painter“", c: "zeichen", f: "koerper", w: "ersetzung", src: "SG · ADL · CB",
     d: "Deckname für Adolf Hitler, nach seiner frühen Tätigkeit als Maler. Er umgeht Filter, die den Namen erkennen würden, und wird auch als Emojis geschrieben, mit Österreich-Flagge und Malerpalette." },
   /* Neu 16.11.2026: Emoji-Code auf TikTok (BSAF, 2024a, S. 33; Lorenz, 2025,
-     S. 274, Tab. 1), von Delberg als erhobene Hand und Personen-Emojis genannt
+     S. 274, Tab. 1), im Experteninterview als erhobene Hand und Personen-Emojis genannt
      (E-Mail vom 15.11.2026). */
   { t: "Person mit erhobener Hand / 🙋", c: "zeichen", f: "koerper", w: "zeichen", src: "BSAF-R · LOR · CB",
     /* 03.12.2026: Vorbehalt „kann“ ergänzt, weil die Bedeutung von Emojis
        je nach Nutzung schwankt (Lorenz, 2025, S. 273). */
     d: "Die Person, die den rechten Arm hebt, kann in Kommentaren für den Hitlergruß stehen. Unter Beiträgen zu Jüdinnen und Juden feiert sie dann den Nationalsozialismus und damit den Holocaust. Was ein Emoji bedeutet, hängt aber vom Zusammenhang ab." },
   /* Neu 16.11.2026: auf TikTok belegt (Salhi & Goldhorn, 2025, S. 136, 141),
-     von Delberg als Emoji und Meme-Motiv genannt (E-Mail vom 15.11.2026). */
+     im Experteninterview als Emoji und Meme-Motiv genannt (E-Mail vom 15.11.2026). */
   { t: "Seife / 🧼", c: "zeichen", f: "koerper", w: "zeichen", src: "SG",
     d: "Verhöhnt die Ermordeten des Holocaust. Das Emoji spielt auf die Behauptung an, aus den Leichen sei Seife gemacht worden, und macht die Opfer zum Witz." },
   /* Neu 16.11.2026: auf TikTok belegt (Salhi & Goldhorn, 2025, S. 136, 141),
-     von Delberg genannt (E-Mail vom 15.11.2026). Nur im Zusammenhang ein Code,
+     im Experteninterview genannt (E-Mail vom 15.11.2026). Nur im Zusammenhang ein Code,
      das BfV liest das Feuer-Emoji in anderen Posts als bloßes Warnzeichen (S. 26). */
   { t: "Feuer / 🔥", c: "zeichen", f: "koerper", w: "zeichen", src: "SG",
     d: "Unter Beiträgen zu Jüdinnen und Juden steht das Feuer für die Lager des Holocaust und ihre Öfen. Für sich allein ist das Emoji harmlos, erst der Zusammenhang macht es zum Code." },
   /* Neu 16.11.2026: Bundesverband RIAS (2026, S. 29) belegt die Israelfahne
      neben Ratte, Sarg und rotem Dreieck in einer Drohnachricht, das BfV-Lagebild
      (2024, S. A34) ein KI-Bild aus Israelfahne und Schweinen. Dass die Fahne als
-     Emoji für Juden steht, schreiben Salhi & Goldhorn (2025, S. 122). Von Delberg
+     Emoji für Juden steht, schreiben Salhi & Goldhorn (2025, S. 122). Im Experteninterview
      als Flagge plus Emoji genannt (E-Mail vom 15.11.2026). Den Kothaufen neben
      dem Saftpäckchen belegt RIAS (S. 28), neben der Fahne nur Schnabel & Berendsen
      (2024, S. 13) ohne zweite Quelle, deshalb steht er hier nicht im Titel. */

@@ -713,7 +713,7 @@
         if (mode === "cat") countEl.textContent = plain(cat.label) + ": " + list.length + (list.length === 1 ? " Eintrag" : " Einträge");
         else if (mode === "search") countEl.textContent = list.length ? list.length + " von " + total + " Einträgen" : "Nichts gefunden. Versuch ein anderes Wort.";
         else if (mode === "all") countEl.textContent = "Alle " + total + " Einträge. Die Plakat-Codes stehen vorn, danach geht es nach dem Alphabet.";
-        else countEl.textContent = total + " Einträge aus Fachquellen, jeder mit Beleg.";
+        else countEl.textContent = total + " Einträge, jeder mit Beleg.";
       }
       if (allBtn) {
         allBtn.hidden = false;
