@@ -1,3 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M18 10h28a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10H30l-12 10v-10.2A10 10 0 0 1 8 32V20a10 10 0 0 1 10-10z"/><circle cx="22" cy="26" r="2.5" fill="currentColor"/><circle cx="32" cy="26" r="2.5" fill="currentColor"/><circle cx="42" cy="26" r="2.5" fill="currentColor"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="werkzeug-anspielung">
+    <path d="M6,3h12c2.209,0,4,1.791,4,4v6c0,2.209-1.791,4-4,4H7.5l-2.5,4-3-7.5v-6.5C2,4.791,3.791,3,6,3Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="8" cy="10" r="1"/>
+    <circle cx="12" cy="10" r="1"/>
+    <circle cx="16" cy="10" r="1"/>
+  </g>
 </svg>

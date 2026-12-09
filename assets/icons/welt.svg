@@ -1,3 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="6" y="9" width="52" height="46" rx="4"/><rect x="12" y="15" width="12" height="9" rx="1.5"/><rect x="40" y="23" width="12" height="9" rx="1.5"/><rect x="17" y="40" width="12" height="9" rx="1.5"/><path d="M24 21l16 5M42 32l-15 8M52 32l-3 15"/><circle cx="49" cy="48" r="1.5" fill="currentColor"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="welt">
+    <rect x="2" y="4" width="20" height="16" rx="2" ry="2" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="7" cy="9" r="1.5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="17" cy="10.5" r="1.5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="10" cy="15.5" r="1.5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <line x1="8.483" y1="9.222" x2="15.517" y2="10.278" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <line x1="15.779" y1="11.372" x2="11.221" y2="14.628" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
 </svg>

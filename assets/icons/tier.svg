@@ -1,3 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M32 11a11 11 0 0 0 0 22M32 38c-11 0-20 6-20 18"/><path d="M32 11a11 11 0 0 1 0 22M32 38c11 0 20 6 20 18" stroke-dasharray="0 6"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="tier">
+    <path d="M12,3c-2.485,0-4.5,2.015-4.5,4.5s2.015,4.5,4.5,4.5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path d="M12,3c2.485,0,4.5,2.015,4.5,4.5s-2.015,4.5-4.5,4.5" fill="none" stroke="#000" stroke-dasharray="0 3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path d="M12,14.5c-4.4,0-8,2.7-8,7" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path d="M12,14.5c4.4,0,8,2.7,8,7" fill="none" stroke="#000" stroke-dasharray="0 3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
 </svg>

@@ -1,3 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <circle cx="12" cy="32" r="3.5" fill="currentColor"/><circle cx="52" cy="32" r="3.5" fill="currentColor"/><path d="M16 26c6-14 26-14 32 0"/><path d="M49.6 18.2 48 26l-6.8-4.2"/><path d="M48 38c-6 14-26 14-32 0"/><path d="M14.4 45.8 16 38l6.8 4.2"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="schuld">
+    <path d="M4.749,8.619c1.315-2.818,4.142-4.619,7.251-4.619s5.936,1.801,7.251,4.619" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <polyline points="20.46 5.297 19.251 8.619 15.928 7.41" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path d="M19.251,15.381c-1.315,2.818-4.142,4.619-7.251,4.619s-5.936-1.801-7.251-4.619" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <polyline points="3.54 18.703 4.749 15.381 8.072 16.59" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
 </svg>

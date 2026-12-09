@@ -32,7 +32,14 @@
    runde Enden, currentColor), dazu werkzeug-<id>.svg und ebene-<name>.svg.
    Es sind Entwürfe von Claude nach Briefing und Icon-Liste, die Dustyn
    durch eigene Dateien mit demselben Namen ersetzen kann. sign bleibt nur
-   als Nachweis stehen, die Website zeigt es nicht mehr. */
+   als Nachweis stehen, die Website zeigt es nicht mehr.
+   Seit dem 09.12.2026 sind die sieben Zeichen der Erzählungen und die
+   sieben werkzeug-<id>.svg in Illustrator neu gebaut (BA, 5 Gestaltung,
+   Icons Lexikon (2026-12-09)). Regeln: viewBox 0 0 24 24, Innenabstand
+   2 px, Strich 1,5 px, runde Enden und Ecken, nur Schwarz, Punkte als
+   gefüllte Kreise mit 2 px Durchmesser, Pfeilspitzen offen mit 90 Grad.
+   Das Zeichen „israel“ ist eine Waage ohne Dreieck. Die ebene-*.svg
+   zeigt die Seite nicht und sind unverändert. */
 const CATEGORIES = [
   { id: "geld", label: "Geldmacht", claim: "„Sie kontrollieren das Geld.“", catSrc: "BfV Kap. 2.1 · AAS S. 10 f.",
     sign: { lead: "Das Zeichen zeigt eine Münze mit Währungszeichen, nah am Code", code: "Schekel" },

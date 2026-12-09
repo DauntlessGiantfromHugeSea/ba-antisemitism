@@ -212,7 +212,9 @@ mark.emo { margin-inline: .12em .2em; }
 
 /* ---------- Zeichen (Icons) ----------
    Ein System für alle Zeichen der Seite (21.11.2026): viewBox 64, Strich 3,
-   runde Enden und Ecken. Die SVG-Datei ist Maske, die Farbe kommt per
+   runde Enden und Ecken. Seit dem 09.12.2026 sind die Zeichen im Lexikon
+   und bei den Werkzeugen in Illustrator neu gebaut: viewBox 24,
+   Innenabstand 2 px, Strich 1,5 px, runde Enden und Ecken. Die SVG-Datei ist Maske, die Farbe kommt per
    currentColor aus der Umgebung. Die Größe setzt font-size, 1em = Kante. */
 .ico {
   display: inline-block; flex: none; width: 1em; height: 1em;

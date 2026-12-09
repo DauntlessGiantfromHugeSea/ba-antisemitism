@@ -1,3 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M8 18h48M8 34h17M47 34h9M8 50h32"/><rect x="29" y="27" width="14" height="14" rx="2"/><circle cx="36" cy="34" r="2.5" fill="currentColor"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="werkzeug-zeichen">
+    <line x1="2" y1="5" x2="22" y2="5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <line x1="2" y1="12" x2="7" y2="12" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <line x1="17" y1="12" x2="22" y2="12" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <line x1="2" y1="19" x2="15" y2="19" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <rect x="9.5" y="9.5" width="5" height="5" rx="1.5" ry="1.5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <circle cx="12" cy="12" r="1"/>
+  </g>
 </svg>

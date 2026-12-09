@@ -1,3 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M13 27l38-12M32 21v33M22 54h20"/><circle cx="32" cy="21" r="2.5" fill="currentColor"/><path d="M13 27v2M51 15v8"/><rect x="9.5" y="29" width="7" height="4.5" rx="1" fill="currentColor"/><rect x="9.5" y="35" width="7" height="4.5" rx="1" fill="currentColor"/><rect x="47.5" y="23" width="7" height="4.5" rx="1" fill="currentColor"/><path d="M4 41h18c-1.5 4.5-4.5 7-9 7s-7.5-2.5-9-7zM42 29h18c-1.5 4.5-4.5 7-9 7s-7.5-2.5-9-7z"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Zeichen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <g id="israel">
+    <line x1="4" y1="9.5" x2="20" y2="5.5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <line x1="12" y1="7.5" x2="12" y2="21" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <line x1="8" y1="21" x2="16" y2="21" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <line x1="5.5" y1="9.125" x2="5.5" y2="14" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <line x1="18.5" y1="5.875" x2="18.5" y2="10.5" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path d="M2,14h7c0,1.933-1.567,3.5-3.5,3.5S2,15.933,2,14Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path d="M15,10.5h7c0,1.933-1.567,3.5-3.5,3.5S15,12.433,15,10.5Z" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
 </svg>
