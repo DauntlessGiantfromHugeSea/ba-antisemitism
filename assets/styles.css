@@ -1500,3 +1500,26 @@ body.start {
 
 /* Fuß: eine Linie weniger. */
 .start .foot-grid { border-top: 0; padding-top: 0; }
+
+/* =========================================================
+   LEERER (09.12.2026)
+   Dustyn wollte die Seite „noch bisschen leerer“. Farben und Schriften
+   bleiben, wie sie sind. Weggenommen werden Linien, Scheiben und
+   Wiederholungen, damit je Bildschirm weniger Elemente stehen.
+   ========================================================= */
+
+/* Trennlinien: Die Abschnitte wechseln ohnehin die Fläche, deshalb
+   stehen die Köpfe, die Plakatkacheln, der Kopf der Erzählung und der
+   Fuß ohne Linie darüber. */
+.sec-head, .levels-head, .melden, .kap,
+.facts-band .eyebrow, .drill-head, .foot .shell > .big, .foot-bar {
+  border-top: 0; padding-top: 0;
+}
+.pk-tile { border-top: 0; padding-top: 0; }
+.hero-meta { border-bottom: 0; }
+
+/* Plakatseiten: zwischen Warum?, Und wann nicht?, Was tun? und Weiter
+   trennt der Abstand, die schwarze Linie fällt weg. */
+.pk-sec, .pk-next { border-top: 0; }
+.pk-sec, .pk-next { padding-block: clamp(2.5rem, 7vw, 4.5rem) 0; }
+.pk-quellen { padding-bottom: clamp(2rem, 5vw, 3rem); }
