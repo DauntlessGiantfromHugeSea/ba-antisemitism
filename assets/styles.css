@@ -1538,3 +1538,19 @@ body.start {
 }
 .gl-ico { font-size: clamp(34px, 3vw, 40px); }
 .tool-ico { font-size: 36px; margin-top: .3rem; }
+
+/* Quellen im Fuß zum Aufklappen (09.12.2026). */
+.foot-src summary {
+  cursor: pointer; list-style: none; font-size: var(--fs-xs); color: var(--ink-2);
+  display: inline-flex; gap: .5rem; align-items: baseline;
+}
+.foot-src summary::-webkit-details-marker { display: none; }
+.foot-src summary b { color: var(--ink); }
+.foot-src-n {
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: .06em;
+  text-transform: uppercase; text-decoration: underline; text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.foot-src[open] .foot-src-n { display: none; }
+.foot-src summary:hover .foot-src-n { color: var(--ink); text-decoration-color: var(--ink); }
+.foot-src p { margin-top: .6rem; }
