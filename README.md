@@ -53,13 +53,13 @@ nur das Laufband ist ganz weg.
 
 | # | Abschnitt | Anker | Was passiert |
 |---|-----------|-------|--------------|
-| Start | **Kopf** | `#top` | Schlagzeile „HASS SAGT NICHT MEHR, WIE ER HEISST.“, ein Satz, ein Knopf „Lexikon öffnen“ (seit 03.12.2026). Den Test startet der Knopf in der Kopfleiste. |
+| Start | **Kopf** | `#top` | Schlagzeile „HASS SAGT NICHT MEHR, WIE ER HEISST.“, ein Satz, ein Knopf „Lexikon öffnen“ (seit 03.12.2026). Zum Test führt seit dem 09.12.2026 der Eintrag „Test“ in der Navigation. |
 | Start | **Die vier Plakate** | `#plakate` | Überschrift und vier Kacheln mit gestrichenem Emoji, Label und Plakatsatz, jede führt auf ihre Plakatseite. |
 | 01 | **So geht’s** | `#so` | Drei Schritte, wie ein Code funktioniert, je eine Zeile mit Quelle. |
 | 02 | **Scan** | `#scan` | Vier ausgedachte Posts im TikTok-Stil im Karussell mit 14 Codes. Aus jeder Sprechblase führt „Im Lexikon: …“ zur passenden Karte. |
 | 03 | **Lexikon** | `#lexikon` | Ein Bereich aus Lexikon und Erzählungen (siehe unten). |
 | 04 | **Und jetzt?** | `#tun`, `#melden` | Fünf Handlungsschritte als Ablaufgrafik, je eine Zeile mit Quelle, direkt darunter Melden mit BfV-Hinweistelefon und RIAS-Meldestelle. |
-| + | **Mehr wissen** | `#mehr` | Kapitelkopf, danach der Test „Code oder nicht?“ (`#test`), „Wie das funktioniert.“ mit den sechs Werkzeugen, je Zeichen, Name und eine Zeile (`#mechanik`), zwei Zahlen zur Verbreitung (`#zahlen`) und drei offene Fragen (`#fragen`). Die Überschriften der vier Teile sind h3. |
+| + | **Mehr wissen** | `#mehr` | Der Test „Code oder nicht?“ (`#test`), „Wie das funktioniert.“ mit den sechs Werkzeugen, je Zeichen, Name und eine Zeile (`#mechanik`), zwei Zahlen zur Verbreitung (`#zahlen`) und drei offene Fragen (`#fragen`). Den Kapitelkopf gibt es seit dem 09.12.2026 nicht mehr, die Überschriften der Teile sind deshalb h2 in der bisherigen Größe. |
 
 **Lexikon und Erzählungen zusammengelegt.** Vorher gab es das Lexikon mit
 Suche und Filterleiste (Abschnitt 02) und weiter unten die sieben Kacheln der
@@ -163,6 +163,39 @@ Blockieren, Screenshots; seit dem 03.12.2026 endet jede Gegenrede mit dem
 Hinweis, dass man nicht antworten muss) und für zwei Sätze auf nichts-gegen-juden.de. Alle Seiten sind
 am 02.12.2026 am PDF-Text nachgelesen. Die Liste alt → neu steht im Vault:
 „Website – Neue Beispielposts im TikTok-Stil (2026-12-02)“.
+
+## Ausgeräumt am 2026-12-09
+
+Dustyn hat am 09.12.2026 einen Figma-Prototyp nach dem Vorbild „Chit Chart“
+gesehen und wollte am Ende doch lieber die bisherige Seite behalten, nur eben
+noch ein bisschen leerer. Farben und Schriften sind dabei ausdrücklich gleich
+geblieben, weggenommen wurden also nur Wiederholungen, Linien und Schmuck.
+Inhalte mit Beleg sind nicht gestrichen, die lange Quellenliste im Fuß ist
+lediglich eingeklappt. Bei 1280 px zeigt die Startseite jetzt 951 statt 1254
+Wörter (`document.body.innerText`) und ist 10238 statt 12435 px hoch.
+
+| Element | Vorher | Nachher | Warum |
+|---------|--------|---------|-------|
+| Kicker über den Abschnitten | Mono-Label mit Nummer über jeder Überschrift („01 So geht’s“, „02 Scan“, „Melden“, „Test“, „Werkzeuge“, „Fragen“, „Die vier Plakate“) | weg | Die große Überschrift darunter sagt im Grunde schon dasselbe, das Label hat sie also nur wiederholt. |
+| Kicker im Eingangshinweis | „Hinweis vor dem Start“ über „Studienprojekt“ | weg | Der Dialog selbst ist ja schon der Hinweis, und der Text zum Studienprojekt bleibt vollständig stehen. |
+| Zeile über der Schlagzeile | „Decoder für antisemitische Codes“ und „Kampagne „Gegen den Strich“ · BA Mediendesign“ mit Linie | weg | Kampagne und Studienprojekt stehen ohnehin im Hinweis und im Fuß, oben lenkt die Zeile eher von der Schlagzeile ab. |
+| Navigation | sechs Einträge mit Nummern (Plakate, So geht’s, Scan, Lexikon, Und jetzt?, Mehr wissen) und roter Knopf „Test starten“ | fünf Einträge ohne Nummern (Plakate, Scan, Lexikon, Und jetzt?, Test), kein roter Knopf | Der Knopf und der neue Eintrag führen zum selben Ziel, und auf dem Handy war der Knopf sowieso ausgeblendet. |
+| Plakatkacheln | Label, Satz und „Mehr dazu →“, Linie über jeder Kachel | Label und Satz, beim Überfahren wird der Satz unterstrichen | Die ganze Kachel ist der Link, deshalb hat „Mehr dazu“ viermal dasselbe gesagt. |
+| Unterzeilen | „Wenn du das einmal verstanden hast …“, „Drück auf „Codes markieren“ …“, „Such nach einem Code oder wähl eine Erzählung.“, „Fünf Dinge, die du tun kannst.“, „Sätze, die du oft hörst …“ | weg | Diese Sätze haben nur angekündigt, was direkt darunter ohnehin zu sehen ist, etwa der Knopf oder das Suchfeld. |
+| Kapitelkopf „Mehr wissen“ | eigener Bildschirm mit Label, Überschrift „Mehr wissen.“ und Unterzeile | weg, Test, Werkzeuge und Fragen sind jetzt h2 in der alten Größe | Der Kopf stand allein auf einer ganzen Fläche und hat bloß angekündigt, was danach kommt. |
+| Trennlinien | schwarze Linie über jedem Abschnittskopf, über Melden, dem Zahlenband, dem Kopf der Erzählung und im Fuß | ohne Linie, der Abstand und der Flächenwechsel trennen | Die Abschnitte wechseln schon die Fläche, eine Linie obendrauf war also doppelt. |
+| Zeichen auf Kacheln und bei den Werkzeugen | Zeichen auf grauer Scheibe, gewählte Kachel mit schwarzer Scheibe | Zeichen frei ohne Scheibe | Die Scheibe war eigentlich nur Schmuck, und die gewählte Kachel bleibt an Fläche und Kontur gut erkennbar. |
+| Kopf der gewählten Erzählung | Zeichen auf Scheibe, Satz, Quelle, Schließen | Satz, Quelle, Schließen | Dasselbe Zeichen steht direkt darüber auf der gewählten Kachel. |
+| Quellen im Fuß | lange Liste offen in der dritten Spalte | „Quellen anzeigen“ zum Aufklappen (`details`), Liste unverändert | Die Quellen bleiben vollständig unten auf der Seite, nur steht der Fuß nicht mehr als langer Block da. |
+| Plakatseiten, Weiter | Label „Weiter“, Knöpfe „Zurück zum Lexikon“ und „Zur Startseite“ | nur „Zurück zum Lexikon“ | Zur Startseite führt ohnehin die Wortmarke oben links. |
+| Plakatseiten, Abschnitte | schwarze Linie über Warum?, Und wann nicht?, Was tun? und Weiter | ohne Linie, etwas mehr Abstand | Die großen Überschriften gliedern die Seite schon allein. |
+| Lexikon-Zeichen | Entwürfe vom 21.11.2026, viewBox 64, Strich 3 | in Illustrator 2027 neu gebaut, viewBox 24, Strich 1,5 (siehe Zeichen) | Dustyn wollte die Zeichen in Illustrator haben, und dabei sind sie auch einheitlicher geworden. |
+
+Geblieben sind der Hinweis auf das Studienprojekt mit den Quellen, der
+Meldelink, die Markierung „ausgedacht“ an den Posts, der rote Strich über den
+Codes mit Bedeutung, der Weg zum Test und das ganze Lexikon mit Suche und
+Kacheln. Der Cache-Bust steht seit diesem Stand auf `20261209a`, auch an den
+Zeichen in `styles.css`.
 
 ## Gestaltung
 
@@ -318,15 +351,21 @@ Bis das Kit eingetragen ist, zeigt die Seite Archivo mit angepasster Breite.
 
 ### Zeichen (Icons)
 
-Alle Zeichen der Seite kommen aus einem System (Stand 21.11.2026).
+Alle Zeichen der Seite kommen aus einem System (Stand 21.11.2026). Seit dem
+09.12.2026 sind die 14 Zeichen, die im Lexikon und bei den Werkzeugen stehen,
+in Illustrator 2027 neu gebaut. Die Datei liegt im Vault unter
+`5 Gestaltung/Icons Lexikon (2026-12-09)/Icons Lexikon.ai` mit einer
+Zeichenfläche je Zeichen, die SVGs hier sind daraus exportiert.
 
 - Dateien in `assets/icons/`: `<id>.svg` für die Kacheln (`geld`, `welt`,
   `bio`, `tier`, `schuld`, `israel`, `zeichen`), `werkzeug-<id>.svg` für
   die Werkzeuge (`anspielung`, `person`, `ersetzung`, `bild`, `zahl`,
   `zeichen`, `offen`) und `ebene-<name>.svg` für die vier Wirkebenen.
-- Format: `viewBox="0 0 64 64"`, nur Linien mit `stroke="currentColor"`,
-  `stroke-width="3"`, runden Enden und Ecken, kleine gefüllte Punkte
-  erlaubt, etwa 4 bis 6 Einheiten Rand. Die Datei dient als Maske
+- Format seit dem 09.12.2026: `viewBox="0 0 24 24"` ohne feste Größe,
+  2 px Innenabstand bis zur Strichmitte, Strich 1,5 px in Schwarz, runde
+  Enden und Ecken, Punkte als gefüllte Kreise mit 2 px Durchmesser,
+  Pfeilspitzen offen mit 90 Grad. Die `ebene-<name>.svg` zeigt die Seite
+  nicht, sie haben noch das alte Format (`viewBox="0 0 64 64"`, Strich 3). Die Datei dient als Maske
   (Klasse `.ico` und `i-<name>` in `styles.css`), die Farbe kommt aus der
   Umgebung.
 - Die Motive folgen dem Briefing und der Icon-Liste im Vault. Es sind
