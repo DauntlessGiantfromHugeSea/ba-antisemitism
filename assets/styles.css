@@ -1523,3 +1523,18 @@ body.start {
 .pk-sec, .pk-next { border-top: 0; }
 .pk-sec, .pk-next { padding-block: clamp(2.5rem, 7vw, 4.5rem) 0; }
 .pk-quellen { padding-bottom: clamp(2rem, 5vw, 3rem); }
+
+/* Die Teile Test, Werkzeuge und Fragen sind seit dem Wegfall des
+   Kapitelkopfs „Mehr wissen“ h2, behalten aber ihre bisherige Größe. */
+.sec-head h2.h2s { font-size: var(--fs-h2s); }
+/* Plakatkacheln ohne „Mehr dazu“: die ganze Kachel ist der Link. */
+.pk-tile:hover .pk-satz { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+
+/* Zeichen ohne Scheibe: Kacheln und Werkzeuge zeigen das Zeichen frei,
+   die graue Scheibe dahinter war nur Schmuck. Die gewählte Kachel bleibt
+   an Fläche 2 und schwarzer Kontur erkennbar. */
+.ico-disc, .glyph-tile.is-on .ico-disc, .glyph-tile:hover .ico-disc {
+  width: 1em; height: 1em; background: none; color: inherit; box-shadow: none;
+}
+.gl-ico { font-size: clamp(34px, 3vw, 40px); }
+.tool-ico { font-size: 36px; margin-top: .3rem; }

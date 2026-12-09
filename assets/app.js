@@ -684,12 +684,13 @@
         t.classList.toggle("is-on", mode === "cat" && t.dataset.cat === curCat);
       });
 
-      /* Kopf der gewählten Erzählung: Zeichen, Satz, Quelle, Schließen. */
+      /* Kopf der gewählten Erzählung: Satz, Quelle, Schließen. Seit dem
+         09.12.2026 ohne Zeichen, weil dasselbe Zeichen direkt darüber auf
+         der gewählten Kachel steht. */
       headEl.innerHTML = "";
       headEl.hidden = mode !== "cat";
       var cat = mode === "cat" ? CAT_BY_ID[curCat] : null;
       if (cat) {
-        if (cat.icon) headEl.appendChild(discIco(cat.icon, "drill-ico"));
         var txt = el("div", "drill-txt");
         txt.appendChild(el("p", "drill-claim", cat.claim));
         if (cat.catSrc) txt.appendChild(el("span", "src", "Quelle: " + cat.catSrc));

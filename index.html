@@ -55,7 +55,10 @@
 
 
 <!-- ========== KOPFLEISTE ==========
-     Navigation in der Reihenfolge der Seite (02.12.2026). -->
+     Navigation in der Reihenfolge der Seite (02.12.2026). Seit dem
+     09.12.2026 fünf Einträge ohne Nummern. Der rote Knopf „Test starten“
+     ist weg, weil der Eintrag „Test“ in der Navigation dasselbe Ziel hat
+     und auf dem Handy ohnehin nur dieser Eintrag zu sehen war. -->
 <div class="progress-top" aria-hidden="true"><i id="readBar"></i></div>
 
 <header class="topbar" id="topbar">
@@ -65,14 +68,12 @@
       <span class="menu-lbl">Menü</span><span class="menu-ico" aria-hidden="true"><i></i><i></i></span>
     </button>
     <nav class="nav" id="nav" aria-label="Abschnitte">
-      <a href="#plakate"><span>→</span>Plakate</a>
-      <a href="#so"><span>01</span>So geht’s</a>
-      <a href="#scan"><span>02</span>Scan</a>
-      <a href="#lexikon"><span>03</span>Lexikon</a>
-      <a href="#tun"><span>04</span>Und jetzt?</a>
-      <a href="#mehr"><span>+</span>Mehr wissen</a>
+      <a href="#plakate">Plakate</a>
+      <a href="#scan">Scan</a>
+      <a href="#lexikon">Lexikon</a>
+      <a href="#tun">Und jetzt?</a>
+      <a href="#test">Test</a>
     </nav>
-    <a class="btn mark sm topbar-cta" href="#test">Test starten</a>
   </div>
 </header>
 
@@ -83,11 +84,9 @@
      jetzt klein im Lexikon. -->
 <section class="hero" id="top">
   <div class="shell">
-    <div class="hero-meta">
-      <span>Decoder für antisemitische Codes</span>
-      <span>Kampagne „Gegen den Strich“ · BA Mediendesign</span>
-    </div>
-
+    <!-- 09.12.2026: Die Zeile über der Schlagzeile (Decoder für
+         antisemitische Codes, Kampagne, BA Mediendesign) ist weg. Kampagne
+         und Studienprojekt stehen im Hinweis und im Fuß. -->
     <h1 class="d hero-title">
       <span class="ln"><span>Hass sagt nicht</span></span>
       <span class="ln"><span>mehr, wie er</span></span>
@@ -125,7 +124,6 @@
           <span class="pk-txt draw-after">
             <span class="pk-label">Begriffsersetzung</span>
             <span class="pk-satz">Im Netz kann das Saftpäckchen „Jews“ meinen, weil „juice“ fast gleich klingt.</span>
-            <span class="pk-more">Mehr dazu <span aria-hidden="true">→</span></span>
           </span>
         </a>
       </li>
@@ -135,7 +133,6 @@
           <span class="pk-txt draw-after">
             <span class="pk-label">Abwertendes Bild</span>
             <span class="pk-satz">Im Netz kann die Ratte Jüdinnen und Juden als Schädlinge darstellen.</span>
-            <span class="pk-more">Mehr dazu <span aria-hidden="true">→</span></span>
           </span>
         </a>
       </li>
@@ -145,7 +142,6 @@
           <span class="pk-txt draw-after">
             <span class="pk-label">Optisches Zeichen</span>
             <span class="pk-satz">Im Netz kann der Geldsack für das Bild vom geldgierigen Juden stehen.</span>
-            <span class="pk-more">Mehr dazu <span aria-hidden="true">→</span></span>
           </span>
         </a>
       </li>
@@ -155,7 +151,6 @@
           <span class="pk-txt draw-after">
             <span class="pk-label">Abwertendes Bild</span>
             <span class="pk-satz">Im Netz kann die Schlange Jüdinnen und Juden als hinterlistig darstellen.</span>
-            <span class="pk-more">Mehr dazu <span aria-hidden="true">→</span></span>
           </span>
         </a>
       </li>
@@ -171,7 +166,6 @@
   <div class="shell">
     <div class="sec-head rv">
       <h2 class="d">Drei Schritte.<br>Ein Code.</h2>
-      <p class="sub">Wenn du das einmal verstanden hast, erkennst du auch neue Codes.</p>
     </div>
     <ol class="how rv">
       <li class="how-step">
@@ -199,9 +193,6 @@
   <div class="shell">
     <div class="sec-head rv">
       <h2 class="d">Vier Posts.<br>Vierzehn Codes.</h2>
-      <p class="sub">
-        Drück auf „Codes markieren“ und schau, was drinsteckt.
-      </p>
       <!-- 02.12.2026: Beiträge im TikTok-Stil, Muster je Beitrag in assets/codes.js (POSTS) und im README. -->
       <span class="src">Muster nach Bildungsstätte Anne Frank 2023, 2024a, 2025, 2026a und Schnabel &amp; Berendsen 2024 · Beiträge, Namen und Zahlen ausgedacht</span>
     </div>
@@ -232,9 +223,6 @@
   <div class="shell">
     <div class="sec-head rv">
       <h2 class="d" id="lexikonTitle">Codes<br>nachschlagen.</h2>
-      <p class="sub">
-        Such nach einem Code oder wähl eine Erzählung.
-      </p>
       <span class="src">Quelle: BfV, Kap. 2 · Werkzeuge S. 71 f.</span>
     </div>
 
@@ -280,9 +268,6 @@
   <div class="shell">
     <div class="sec-head rv">
       <h2 class="d">Du siehst so was.<br>Und jetzt?</h2>
-      <p class="sub">
-        Fünf Dinge, die du tun kannst.
-      </p>
     </div>
 
     <!-- Ablauf als Grafik (Umbau 07.11.2026), Daten aus ACTIONS. -->
@@ -317,19 +302,15 @@
      Wirkebenen, Zahlen mit dem Hinweis zum Brückennarrativ und Fragen.
      Der frühere Block „Mehr“ mit Links auf weiter unten liegende
      Abschnitte ist weg. Die Überschriften der Teile sind h3. -->
-<section id="mehr" class="sec alt" aria-labelledby="mehrTitle">
+<section id="mehr" class="sec alt" aria-labelledby="testTitle">
   <div class="shell">
-    <div class="kap rv">
-      <p class="eyebrow"><span class="secnum">+</span>Mehr wissen</p>
-      <h2 class="d" id="mehrTitle">Mehr<br>wissen.</h2>
-      <p class="sub">
-        Für alle, die tiefer einsteigen wollen.
-      </p>
-    </div>
-
+    <!-- 09.12.2026: Der Kapitelkopf „Mehr wissen. Für alle, die tiefer
+         einsteigen wollen.“ ist weg. Er stand allein auf einem ganzen
+         Bildschirm und hat nur angekündigt, was danach kommt. Die Teile
+         darunter sind deshalb jetzt h2, in der Größe bleiben sie (.h2s). -->
     <div id="test" class="teil">
       <div class="sec-head rv">
-        <h3 class="d">Code<br>oder nicht?</h3>
+        <h2 class="d h2s" id="testTitle">Code<br>oder nicht?</h2>
         <p class="sub">
           Acht Sätze, drei Antworten. Oft ist „Kommt auf den Kontext an“ genau richtig.
         </p>
@@ -359,7 +340,7 @@
 <section id="mechanik" class="sec" aria-labelledby="mechTitle">
   <div class="shell">
     <div class="sec-head rv">
-      <h3 class="d" id="mechTitle">Wie das<br>funktioniert.</h3>
+      <h2 class="d h2s" id="mechTitle">Wie das<br>funktioniert.</h2>
       <p class="sub">
         Hinter den Codes stecken immer wieder dieselben sechs Werkzeuge.
       </p>
@@ -379,7 +360,7 @@
      der Hinweis zum Brückennarrativ, vorher bei den Erzählungen. -->
 <section id="zahlen" class="facts-band" aria-labelledby="zahlenTitle">
   <div class="shell">
-    <h3 class="eyebrow" id="zahlenTitle">So verbreitet ist das</h3>
+    <h2 class="eyebrow" id="zahlenTitle">So verbreitet ist das</h2>
     <!-- 03.12.2026: zwei Zahlen. „Links wie rechts“ und der Hinweis
          „Nicht nur rechts.“ sind gestrichen, dieselbe Aussage steht in
          der Frage „Problem von rechts?“. -->
@@ -393,10 +374,7 @@
 <section id="fragen" class="sec" aria-labelledby="fragenTitle">
   <div class="shell">
     <div class="sec-head rv">
-      <h3 class="d" id="fragenTitle">Häufig<br>gefragt.</h3>
-      <p class="sub">
-        Sätze, die du oft hörst, und was die Quellen dazu sagen.
-      </p>
+      <h2 class="d h2s" id="fragenTitle">Häufig<br>gefragt.</h2>
     </div>
     <!-- 03.12.2026: drei Fragen, offen, mit kurzer Antwort (FAQ.kurz). -->
     <div class="faq rv" id="faq"></div>
