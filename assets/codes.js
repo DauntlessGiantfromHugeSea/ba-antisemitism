@@ -148,7 +148,7 @@ const CODES = [
   /* Neu 07.11.2026: auf TikTok belegt, mit zweiter Quelle bestätigt
      (Schnabel & Berendsen, 2024, S. 26; Bundesverband RIAS, 2026, S. 28; Lorenz, 2025, S. 273–274). */
   { t: "Geldsack- und Geldbündel-Emojis", c: "geld", f: "geld", w: "zeichen", src: "BSAF; RIAS; LOR",
-    d: "Geldsäcke oder Geldbündel in Kommentaren zu Jüdinnen und Juden oder Israel spielen auf die alte Lüge an, Juden seien besonders gierig und reich." },
+    d: "Geldsäcke oder Geldbündel in Kommentaren zu Jüdinnen und Juden oder Israel spielen auf die alte Lüge an, Jüdinnen und Juden seien besonders gierig und reich." },
 
   /* ---------- WELTVERSCHWÖRUNG ---------- */
   { t: "Puppenspieler / Marionette", c: "welt", f: "verschwoerung", w: "anspielung", src: "BfV; AAS; REG",
@@ -426,7 +426,7 @@ const KURZ = {
   "Rothschild": "Der Name einer Bankiersfamilie aus dem 18. und 19. Jahrhundert steht für eine geheime „jüdische Elite“. Sie lenke angeblich Kriege, Krisen und Katastrophen.",
   "Rockefeller": "Die Familie ist nicht jüdisch, wird aber mit den Rothschilds gleichgesetzt. So soll ihr Name für eine angebliche jüdische Geldmacht in der Welt stehen.",
   "Schekel": "So heißt das Geld in Israel. Als Code steht es für „jüdisches“ Geld.",
-  "Geldsack- und Geldbündel-Emojis": "Spielen auf die alte Lüge an, Juden seien besonders gierig und reich.",
+  "Geldsack- und Geldbündel-Emojis": "Spielen auf die alte Lüge an, Jüdinnen und Juden seien besonders gierig und reich.",
   "Puppenspieler / Marionette": "Behauptet, alle in der Politik seien nur Marionetten. Sie folgten einem „jüdischen Willen“.",
   "Strippenzieher / Drahtzieher": "„Der Jude“ ziehe im Verborgenen die Fäden und lenke so das Weltgeschehen.",
   "Great Reset": "So nannte das Weltwirtschaftsforum einen Plan für die Zeit nach Corona. Umgedeutet wird daraus der Plan einer jüdisch gedachten „Elite“, die Menschheit zu versklaven oder zu vernichten. Ohne Bezug auf Juden oder Israel ist das Wort aber noch nicht antisemitisch. Es kommt auf den Zusammenhang an.",
@@ -522,7 +522,7 @@ const PLAKATE = [
     src: "BfV 2026, S. 55; Bundesverband RIAS 2026, S. 29; Becker et al. 2024, S. 77" },
   { t: "Geldsack- und Geldbündel-Emojis", seite: "geldsack/", emo: "💰",
     label: "Optisches Zeichen",
-    satz: "Im Netz kann der Geldsack für das Bild vom geldgierigen Juden stehen.",
+    satz: "Im Netz kann der Geldsack für das Bild von geldgierigen Jüdinnen und Juden stehen.",
     src: "Schnabel & Berendsen 2024, S. 26; Bundesverband RIAS 2026, S. 28; Lorenz 2025, S. 273–274" },
   { t: "Schlange / 🐍", seite: "schlange/", emo: "🐍",
     label: "Abwertendes Bild",
