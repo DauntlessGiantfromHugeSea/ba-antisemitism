@@ -7,7 +7,14 @@
   var $  = function (s, r) { return (r || document).querySelector(s); };
   /* Hinweis neben jeder Quelle zu einem Code: Codes zeigen ihre Bedeutung
      erst im Zusammenhang (BfV S. 21). */
-  var KONTEXT = " · Immer im Kontext zu betrachten.";
+  var KONTEXT = "Immer im Kontext zu betrachten.";
+  /* 12.12.2026: kein Mittelpunkt mehr als Trenner. Der Kontextsatz folgt
+     nach einem Punkt, der nicht doppelt steht, wenn die Quelle schon auf
+     Punkt endet (etwa „S. 10 f.“). */
+  function mitKontext(s) {
+    s = String(s).replace(/\s+$/, "");
+    return s + (/\.$/.test(s) ? " " : ". ") + KONTEXT;
+  }
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   function el(tag, cls, txt) {
@@ -247,7 +254,7 @@
       lx.addEventListener("click", function () { zumLexikon(x.t); });
       bubbleEl.appendChild(lx);
     }
-    if (part.src) bubbleEl.appendChild(el("span", "src", "Quelle: " + part.src + KONTEXT));
+    if (part.src) bubbleEl.appendChild(el("span", "src", mitKontext("Quelle: " + part.src)));
 
     var close = el("button", "bub-x", "×");
     close.type = "button";
@@ -294,7 +301,7 @@
     head.appendChild(el("span", "post-av", String(pi + 1)));
     var who = el("div");
     var line = el("span", "post-handle", post.handle);
-    if (post.zeit) line.appendChild(el("span", "post-time", " · " + post.zeit));
+    if (post.zeit) line.appendChild(el("span", "post-time", " " + post.zeit));
     who.appendChild(line);
     who.appendChild(el("span", "post-meta", post.meta));
     head.appendChild(who);
@@ -485,7 +492,7 @@
     var head = right ? "Richtig" : "Nicht ganz";
     v.appendChild(el("p", "head", head));
     v.appendChild(el("p", null, item.why));
-    v.appendChild(el("span", "src", "Quelle: " + item.src + KONTEXT));
+    v.appendChild(el("span", "src", mitKontext("Quelle: " + item.src)));
     qVerdict.appendChild(v);
 
     qScore.textContent = score + " richtig";
@@ -609,7 +616,7 @@
          (Zahlencode, Optisches Zeichen). */
       var toolTxt = tool ? tool.label : "";
       var showArt = !toolTxt || toolTxt.toLowerCase().indexOf(ART_LABEL[art].toLowerCase()) === -1;
-      top.appendChild(el("span", null, toolTxt + (toolTxt && showArt ? " · " : "") + (showArt ? ART_LABEL[art] : "")));
+      top.appendChild(el("span", null, toolTxt + (toolTxt && showArt ? ", " : "") + (showArt ? ART_LABEL[art] : "")));
       li.appendChild(top);
 
       var h = el("h3", "lx-t");
@@ -624,7 +631,7 @@
       var det = el("details", "lx-more");
       det.appendChild(el("summary", null, "Erklärung und Quelle"));
       det.appendChild(el("p", "lx-d", x.d));
-      det.appendChild(el("span", "src", "Quelle: " + (pk ? pk.src + " · " : "") + x.src + KONTEXT));
+      det.appendChild(el("span", "src", mitKontext("Quelle: " + (pk ? pk.src + "; " : "") + x.src)));
       li.appendChild(det);
       if (pk) {
         var a = el("a", "lx-pk", "Zur Plakatseite ");
