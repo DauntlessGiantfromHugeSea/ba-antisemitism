@@ -222,24 +222,24 @@ mark.emo { margin-inline: .12em .2em; }
   -webkit-mask: var(--ico) center / contain no-repeat;
   mask: var(--ico) center / contain no-repeat;
 }
-.i-geld { --ico: url("icons/geld.svg?v=20261215a"); }
-.i-welt { --ico: url("icons/welt.svg?v=20261215a"); }
-.i-bio { --ico: url("icons/bio.svg?v=20261215a"); }
-.i-tier { --ico: url("icons/tier.svg?v=20261215a"); }
-.i-schuld { --ico: url("icons/schuld.svg?v=20261215a"); }
-.i-israel { --ico: url("icons/israel.svg?v=20261215a"); }
-.i-zeichen { --ico: url("icons/zeichen.svg?v=20261215a"); }
-.i-werkzeug-anspielung { --ico: url("icons/werkzeug-anspielung.svg?v=20261215a"); }
-.i-werkzeug-person { --ico: url("icons/werkzeug-person.svg?v=20261215a"); }
-.i-werkzeug-ersetzung { --ico: url("icons/werkzeug-ersetzung.svg?v=20261215a"); }
-.i-werkzeug-bild { --ico: url("icons/werkzeug-bild.svg?v=20261215a"); }
-.i-werkzeug-zahl { --ico: url("icons/werkzeug-zahl.svg?v=20261215a"); }
-.i-werkzeug-zeichen { --ico: url("icons/werkzeug-zeichen.svg?v=20261215a"); }
-.i-werkzeug-offen { --ico: url("icons/werkzeug-offen.svg?v=20261215a"); }
-.i-ebene-emotional { --ico: url("icons/ebene-emotional.svg?v=20261215a"); }
-.i-ebene-kognitiv { --ico: url("icons/ebene-kognitiv.svg?v=20261215a"); }
-.i-ebene-moralisch { --ico: url("icons/ebene-moralisch.svg?v=20261215a"); }
-.i-ebene-handlung { --ico: url("icons/ebene-handlung.svg?v=20261215a"); }
+.i-geld { --ico: url("icons/geld.svg?v=20261215b"); }
+.i-welt { --ico: url("icons/welt.svg?v=20261215b"); }
+.i-bio { --ico: url("icons/bio.svg?v=20261215b"); }
+.i-tier { --ico: url("icons/tier.svg?v=20261215b"); }
+.i-schuld { --ico: url("icons/schuld.svg?v=20261215b"); }
+.i-israel { --ico: url("icons/israel.svg?v=20261215b"); }
+.i-zeichen { --ico: url("icons/zeichen.svg?v=20261215b"); }
+.i-werkzeug-anspielung { --ico: url("icons/werkzeug-anspielung.svg?v=20261215b"); }
+.i-werkzeug-person { --ico: url("icons/werkzeug-person.svg?v=20261215b"); }
+.i-werkzeug-ersetzung { --ico: url("icons/werkzeug-ersetzung.svg?v=20261215b"); }
+.i-werkzeug-bild { --ico: url("icons/werkzeug-bild.svg?v=20261215b"); }
+.i-werkzeug-zahl { --ico: url("icons/werkzeug-zahl.svg?v=20261215b"); }
+.i-werkzeug-zeichen { --ico: url("icons/werkzeug-zeichen.svg?v=20261215b"); }
+.i-werkzeug-offen { --ico: url("icons/werkzeug-offen.svg?v=20261215b"); }
+.i-ebene-emotional { --ico: url("icons/ebene-emotional.svg?v=20261215b"); }
+.i-ebene-kognitiv { --ico: url("icons/ebene-kognitiv.svg?v=20261215b"); }
+.i-ebene-moralisch { --ico: url("icons/ebene-moralisch.svg?v=20261215b"); }
+.i-ebene-handlung { --ico: url("icons/ebene-handlung.svg?v=20261215b"); }
 
 /* Scheibe hinter den großen Zeichen: seit dem 01.12.2026 neutral in
    Fläche 2, Zeichen in Schrift (12,5 : 1). Die Größe setzt font-size, die
@@ -604,6 +604,7 @@ mark.emo { margin-inline: .12em .2em; }
   border: 0; padding: .02em .12em; margin: 0 -.12em; background: transparent;
   color: inherit; font: inherit; cursor: default; position: relative;
   letter-spacing: inherit; line-height: 1.2; border-radius: 4px;
+  text-align: left;
   box-decoration-break: clone; -webkit-box-decoration-break: clone;
   transition: background .25s, color .25s, text-decoration-color .25s;
   text-decoration: line-through; text-decoration-color: transparent;
@@ -1453,6 +1454,15 @@ body.start {
 }
 
 /* Kopf: ein Satz, ein Knopf. */
+/* Seit dem 15.12.2026 füllt der Einstieg zusammen mit der Kopfleiste genau
+   einen Bildschirm. Die Schlagzeile steht oben, Satz und Knopf unten. */
+.start .hero {
+  display: flex; flex-direction: column;
+  min-height: calc(100vh - var(--head-h) - 1px);
+  min-height: calc(100svh - var(--head-h) - 1px);
+}
+.start .hero > .shell { flex: 1; display: flex; flex-direction: column; }
+.start .hero-foot { margin-top: auto; }
 .start .claim { font-size: clamp(1.25rem, 1.08rem + .7vw, 1.75rem); line-height: 1.3; max-width: 26ch; }
 
 /* So geht's: Satz und Quelle direkt unter der Zahl. */
