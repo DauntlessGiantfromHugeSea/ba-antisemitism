@@ -6,9 +6,9 @@
     <circle cx="3" cy="10" r="1"/>
     <circle cx="3" cy="14" r="1"/>
     <circle cx="4" cy="19.5" r="1"/>
-    <line x1="5.949" y1="5.624" x2="12.453" y2="9.377" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
-    <line x1="5.227" y1="10.318" x2="11.803" y2="11.257" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
-    <line x1="5.227" y1="13.682" x2="11.803" y2="12.743" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
-    <line x1="5.949" y1="18.376" x2="12.453" y2="14.623" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <line x1="5.949" y1="5.624" x2="13.535" y2="10.001" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <line x1="5.227" y1="10.318" x2="13.04" y2="11.434" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <line x1="5.227" y1="13.682" x2="13.04" y2="12.566" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <line x1="5.949" y1="18.376" x2="13.535" y2="13.999" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
   </g>
 </svg>
