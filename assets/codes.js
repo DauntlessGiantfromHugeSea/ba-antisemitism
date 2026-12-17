@@ -153,7 +153,7 @@ const CODES = [
   /* ---------- WELTVERSCHWÖRUNG ---------- */
   { t: "Puppenspieler / Marionette", c: "welt", f: "verschwoerung", w: "anspielung", src: "BfV; AAS; REG",
     d: "Fäden, Stöcke und Hände von oben: Politische Akteure seien nur willenlose Werkzeuge eines „jüdischen Willens“. Delegitimiert jede sichtbare Politik als Fassade." },
-  { t: "Strippenzieher / Drahtzieher", c: "welt", f: "verschwoerung", w: "anspielung", src: "AAS; REG",
+  { t: "Strippenzieher / Drahtzieher", c: "welt", f: "verschwoerung", w: "anspielung", src: "BfV; AAS",
     d: "„Der Jude“ ziehe im Verborgenen die Fäden und lenke so das Weltgeschehen. Verbindet alle Verschwörungsnarrative miteinander." },
   { t: "Großer Austausch / Umvolkung", c: "welt", f: "verschwoerung", w: "anspielung", src: "AAS; REG",
     d: "Behauptet, eine, jüdisch gedachte, globale Elite wolle die weiße Bevölkerung durch Einwanderung ersetzen. Bezugspunkt der Attentäter von Christchurch und Halle 2019." },
@@ -165,7 +165,7 @@ const CODES = [
     d: "1776 gegründeter, 1785 verbotener Geheimorden. Sein Name dient heute als Chiffre für eine fiktive, im Verborgenen agierende „Weltregierung“." },
   { t: "Protokolle der Weisen von Zion", c: "welt", f: "verschwoerung", w: "anspielung", src: "REG",
     d: "Anfang des 20. Jh. verbreitete Fälschung, die einen jüdischen Plan zur Weltherrschaft behauptet. Bis heute Grundtext antisemitischer Verschwörungsideologie." },
-  { t: "QAnon / WWG1WGA", c: "welt", f: "verschwoerung", w: "anspielung", src: "AAS; REG; DA",
+  { t: "QAnon / WWG1WGA", c: "welt", f: "verschwoerung", w: "anspielung", src: "AAS; REG",
     d: "Erzählung von einer satanistischen Elite, die Kinder entführe, foltere und töte. Strukturell die Ritualmordlegende in digitaler Form." },
   /* Kabale: 03.12.2026 „Kinderhandel“ ersetzt, weil die Quelle von Entführung
      und ritueller Folter spricht (BfV, 2026, S. 47); Mehrdeutigkeit von „cabal“
@@ -236,7 +236,7 @@ const CODES = [
   { t: "Spinne", c: "tier", f: "verschwoerung", w: "bild", src: "BfV; REG; BSAF-G",
     d: "Netz und lüsterner Blick verbinden das Motiv der Kontrolle mit einer unterstellten sexuellen Bedrohlichkeit." },
   /* Ratte: 16.11.2026 Ratten-Emoji ergänzt (Bundesverband RIAS, 2026, S. 28–29). */
-  { t: "Ratte / 🐀", c: "tier", f: "koerper", w: "bild", src: "BfV; BPB; RIAS",
+  { t: "Ratte / 🐀", c: "tier", f: "koerper", w: "bild", src: "BfV; RIAS",
     d: "Kernmetapher der NS-Propaganda: Jüdinnen und Juden als Krankheitsüberträger und ekelerregende Schädlinge. Als Emoji steht die Ratte heute in Kommentaren und Drohnachrichten, etwa neben der Israelfahne." },
   /* Schwein: 16.11.2026 Schweine-Emoji ergänzt (Bundesverband RIAS, 2026, S. 28). */
   { t: "Schwein / Judensau / 🐷", c: "tier", f: "glaube", w: "bild", src: "AAS; BPB; REG; RIAS",
@@ -250,12 +250,12 @@ const CODES = [
   /* Neu 16.11.2026: auf TikTok belegt (Salhi & Goldhorn, 2025, S. 125), im
      Experteninterview als Emoji und Meme-Motiv genannt (E-Mail vom 15.11.2026). Die
      Bedeutung als Ungeziefer nach BfV S. 55. */
-  { t: "Kakerlake / 🪳", c: "tier", f: "koerper", w: "bild", src: "SG; BfV",
+  { t: "Kakerlake / 🪳", c: "tier", f: "koerper", w: "bild", src: "SG",
     d: "Steht in Kommentaren statt des Wortes Juden. Wie Ratten und Ungeziefer setzt die Kakerlake Menschen mit Schädlingen gleich und spricht ihnen das Menschsein ab." },
   /* Neu 16.11.2026: Emoji-Code auf TikTok (BSAF, 2024a, S. 33). */
   { t: "Vampir / 🧛", c: "tier", f: "koerper", w: "bild", src: "BSAF-R",
     d: "Ruft das antisemitische Bild vom „Blutsauger“ auf, der von anderen lebt." },
-  { t: "Gharqad-Baum", c: "tier", f: "glaube", w: "anspielung", src: "BfV",
+  { t: "Gharqad-Baum", c: "tier", f: "glaube", w: "anspielung", src: "BfV; REG",
     d: "Aus einer Endzeit-Überlieferung: der „Baum der Juden“, der sie am Ende der Zeiten schütze. Wer davor platziert wird, gilt als Schutzschild „jüdischer Interessen“." },
 
   /* ---------- SCHULDABWEHR ---------- */
@@ -267,7 +267,7 @@ const CODES = [
     d: "Forderung, die Auseinandersetzung mit der NS-Vergangenheit zu beenden. Zentrale Form des Post-Shoah-Antisemitismus." },
   { t: "Holocaust-Religion", c: "schuld", f: "schuld", w: "anspielung", src: "BfV; REG",
     d: "Rahmt die Erinnerungskultur als dogmatischen, faktenfreien Glauben und stellt damit den Holocaust selbst infrage." },
-  { t: "Umerziehung", c: "schuld", f: "schuld", w: "anspielung", src: "BfV; REG",
+  { t: "Umerziehung", c: "schuld", f: "schuld", w: "anspielung", src: "BfV",
     d: "Kampfbegriff mit Gehirnwäsche-Assoziation: Die Deutschen würden bis heute manipuliert, um ihr „natürliches“ Nationalbewusstsein zu zerstören." },
   { t: "Psychologischer Völkermord", c: "schuld", f: "schuld", w: "anspielung", src: "BfV",
     d: "Erklärt das Erinnern zum eigentlichen Verbrechen, an „den Deutschen“. Klassische Täter-Opfer-Umkehr." },
@@ -300,7 +300,7 @@ const CODES = [
     d: "Kofferwort aus Israel und Hell. Dämonisiert den Staat als Ort des „absolut Bösen“." },
   /* Rotes Dreieck: 03.12.2026 Vorbehalt ergänzt (BfV, 2026, S. 68;
      Bundesverband RIAS, 2026, S. 29). */
-  { t: "Rotes Dreieck", c: "israel", f: "israel", w: "zeichen", src: "BfV; REG; RIAS; EH",
+  { t: "Rotes Dreieck", c: "israel", f: "israel", w: "zeichen", src: "BfV; RIAS; EH",
     d: "Seit Ende 2023 in HAMAS-Propaganda als Zielmarkierung verwendet. 2024 vom BMI als Kennzeichen in die Verbotsverfügung aufgenommen, die Verwendung kann strafbar sein. Als Emoji 🔻 steht es auch in Drohnachrichten an Jüdinnen und Juden. Manche benutzen es aber nur als Zeichen des Protests für die Palästinenser, weil es an deren Flagge erinnert. Deshalb kommt es auf den Zusammenhang an.", flag: "kennzeichenverbot" },
   { t: "Kindermörder Israel", c: "israel", f: "israel", w: "anspielung", src: "BfV; AAS; REG",
     d: "Aktualisiert die Ritualmordlegende: Israel vergieße das Blut palästinensischer Kinder mit Absicht. Aus dieser Vorstellung können Vernichtungswünsche folgen." },
@@ -354,12 +354,12 @@ const CODES = [
     d: "Steht für „Heil Hitler“, weil H der achte Buchstabe des Alphabets ist. Wer Hitler unter Beiträgen zu Jüdinnen und Juden feiert, rechtfertigt damit den Völkermord an ihnen." },
   /* Neu 16.11.2026: auf TikTok belegt (Salhi & Goldhorn, 2025, S. 130–132;
      ADL, 2025), im Experteninterview als „der Maler“ genannt (E-Mail vom 15.11.2026). */
-  { t: "„der Maler“ / „Austrian Painter“", c: "zeichen", f: "koerper", w: "ersetzung", src: "SG; ADL; CB",
+  { t: "„der Maler“ / „Austrian Painter“", c: "zeichen", f: "koerper", w: "ersetzung", src: "SG; ADL",
     d: "Deckname für Adolf Hitler, nach seiner frühen Tätigkeit als Maler. Er umgeht Filter, die den Namen erkennen würden, und wird auch als Emojis geschrieben, mit Österreich-Flagge und Malerpalette." },
   /* Neu 16.11.2026: Emoji-Code auf TikTok (BSAF, 2024a, S. 33; Lorenz, 2025,
      S. 274, Tab. 1), im Experteninterview als erhobene Hand und Personen-Emojis genannt
      (E-Mail vom 15.11.2026). */
-  { t: "Person mit erhobener Hand / 🙋", c: "zeichen", f: "koerper", w: "zeichen", src: "BSAF-R; LOR; CB",
+  { t: "Person mit erhobener Hand / 🙋", c: "zeichen", f: "koerper", w: "zeichen", src: "BSAF-R; LOR",
     /* 03.12.2026: Vorbehalt „kann“ ergänzt, weil die Bedeutung von Emojis
        je nach Nutzung schwankt (Lorenz, 2025, S. 273). */
     d: "Die Person, die den rechten Arm hebt, kann in Kommentaren für den Hitlergruß stehen. Unter Beiträgen zu Jüdinnen und Juden feiert sie dann den Nationalsozialismus und damit den Holocaust. Was ein Emoji bedeutet, hängt aber vom Zusammenhang ab." },
@@ -379,11 +379,11 @@ const CODES = [
      als Flagge plus Emoji genannt (E-Mail vom 15.11.2026). Den Kothaufen neben
      dem Saftpäckchen belegt RIAS (S. 28), neben der Fahne nur Schnabel & Berendsen
      (2024, S. 13) ohne zweite Quelle, deshalb steht er hier nicht im Titel. */
-  { t: "Israelfahne neben Ratte oder Schwein", c: "zeichen", f: "kontext", w: "zeichen", src: "RIAS; BfV-L; SG",
+  { t: "Israelfahne neben Ratte oder Schwein", c: "zeichen", f: "kontext", w: "zeichen", src: "RIAS; BfV-L",
     d: "Die Fahne steht in solchen Kommentaren für Jüdinnen und Juden, das Tier daneben wertet sie ab. Die Fahne allein ist kein Code, erst die Kombination macht sie dazu." },
   /* Hakennase: 16.11.2026 Nasen- und Pinocchio-Emoji ergänzt (Salhi & Goldhorn,
      2025, S. 122, 124–126; Lorenz, 2025, S. 274). */
-  { t: "Hakennase / 👃 / 🤥", c: "zeichen", f: "koerper", w: "zeichen", src: "AAS; BPB; REG; SG; LOR",
+  { t: "Hakennase / 👃 / 🤥", c: "zeichen", f: "koerper", w: "zeichen", src: "AAS; REG; SG; LOR",
     d: "Zentrales Merkmal fast jeder antisemitischen Darstellung, von Münzen des 17. Jh. bis zu Stürmer-Karikaturen und heutigen Memes. Macht zugeschriebene Minderwertigkeit körperlich sichtbar. In Kommentaren stehen dafür Nasen- und Pinocchio-Emojis, die auch das Bild vom lügenden Juden aufrufen." },
   /* Neu 07.11.2026: auf TikTok belegt, mit zweiter Quelle bestätigt
      (Schnabel & Berendsen, 2024, S. 14; Ebbrecht-Hartmann, 2024, S. 10). */
