@@ -292,8 +292,10 @@ const CODES = [
   /* Zionisten bis Rotes Dreieck: 16.11.2026 Belege aus Social Media ergänzt
      (BSAF, 2026a, S. 20, 25; BSAF, 2024a, S. 34; Becker et al., 2024, S. 50, 54;
      Bundesverband RIAS, 2026, S. 29, 37). ZOG nennt auch das Experteninterview (E-Mail vom 15.11.2026). */
+  /* 18.12.2026: Satz „Der Zionismus selbst ist eine legitime politische Bewegung …“ entfernt,
+     weil die Arbeit dafür keinen Beleg hat. */
   { t: "Zionisten / ZiOS", c: "israel", f: "israel", w: "ersetzung", src: "BfV; AAS; REG; BSAF-G",
-    d: "Herabwürdigender Ersatzbegriff für „die Israelis“ oder „die Juden“. Der Zionismus selbst ist eine legitime politische Bewegung, der Code kippt ihn ins Feindbild. Im Netz auch kurz „Zios“." },
+    d: "Herabwürdigender Ersatzbegriff für „die Israelis“ oder „die Juden“. Im Netz auch kurz „Zios“." },
   { t: "ZOG / ZORG / JOG", c: "israel", f: "verschwoerung", w: "ersetzung", src: "BfV; AAS; REG; BSAF-R",
     d: "„Zionist“ bzw. „Jewish Occupied Government“: Westliche Regierungen seien Marionetten einer zionistischen bzw. jüdischen Besatzung." },
   { t: "IsraHell", c: "israel", f: "israel", w: "bild", src: "BfV; BSAF-G; DA",
@@ -627,7 +629,10 @@ const POSTS = [
     zeit: "vor 1 Std.",
     herzen: "1.093",
     antw: 48,
-    reply: "Israels Regierung zu kritisieren ist okay und passiert ständig, auch in Israel selbst. Hier wird allerdings nur das Wort ausgetauscht, weil „Zios“ im Netz als Schimpfwort für Jüdinnen und Juden dient. Wer behauptet, sie würden heimlich die Nachrichten steuern, erzählt den alten Mythos von der geheimen jüdischen Macht weiter. Dass im Krieg Kinder sterben, ist schrecklich, und das darf man sagen und kritisieren. „Kindermörder“ unterstellt aber, Israel töte Kinder mit Absicht, und holt damit eine Lüge aus dem Mittelalter zurück, die Ritualmordlegende. Du musst nicht antworten, denn Melden und Blockieren reicht auch.",
+    /* 18.12.2026: „passiert ständig, auch in Israel selbst“ und „ist schrecklich“ entfernt,
+       weil die Arbeit dafür keinen Beleg hat. Kritik am militärischen Handeln Israels
+       ist nach der Arbeit kein Code (BA, S. 2 und 19). */
+    reply: "Israels Regierung zu kritisieren ist okay. Hier wird allerdings nur das Wort ausgetauscht, weil „Zios“ im Netz als Schimpfwort für Jüdinnen und Juden dient. Wer behauptet, sie würden heimlich die Nachrichten steuern, erzählt den alten Mythos von der geheimen jüdischen Macht weiter. Auch das militärische Handeln Israels darf man kritisieren. „Kindermörder“ unterstellt aber, Israel töte Kinder mit Absicht, und holt damit eine Lüge aus dem Mittelalter zurück, die Ritualmordlegende. Du musst nicht antworten, denn Melden und Blockieren reicht auch.",
     replySrc: "Amadeu Antonio Stiftung, nichts-gegen-juden.de; BSAF 2026a, S. 25, 50; Schnabel & Berendsen 2024, S. 14, 29; BfV S. 61, 67; AAS S. 18 f.; BSAF 2023, S. 38 f.",
     parts: [
       { txt: "bevor jemand heult: hab kein problem mit juden, nur mit den " },
